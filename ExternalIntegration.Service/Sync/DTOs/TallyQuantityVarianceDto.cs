@@ -12,6 +12,8 @@ namespace ExternalIntegration.Service.Sync.DTOs
         public string VoyageShippingLine { get; set; } = string.Empty;
         public string ShippingAgent { get; set; } = string.Empty;
         public string ShippingAgentIdNumber { get; set; } = string.Empty;
+        public bool IsApproved { get; set; }
+        public DateTime? ApprovedAt { get; set; }
         public bool IsApprovedByAgent { get; set; }
         public bool IsApprovedByOperator { get; set; }
         public List<TallyQuantityVarianceBillOfLadingDto> BillOfLadings { get; set; } = [];

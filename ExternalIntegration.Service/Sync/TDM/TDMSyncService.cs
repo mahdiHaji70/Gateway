@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 using ExternalIntegration.Service.Application.Abstractions;
 using ExternalIntegration.Service.Application.DTOs;
 using ExternalIntegration.Service.Application.Shared;
@@ -19,6 +19,7 @@ namespace ExternalIntegration.Service.Sync.TDM
         private readonly IVesselLoadingPermitRepository _vesselLoadingPermitRepository;
         private readonly IVesselLoadingListRepository _vesselLoadingListRepository;
         private readonly ILoadingPermitRepository _loadingPermitRepository;
+        private readonly ITallyQuantityVarianceRepository _tallyQuantityVarianceRepository;
         private readonly IUnitOfWork _unitOfWork;
 
         public TDMSyncService(IMapper mapper, IUnitOfWork unitOfWork,
@@ -31,6 +32,7 @@ namespace ExternalIntegration.Service.Sync.TDM
             , IManifestChangeRepository manifestChangeRepository
             , IVesselLoadingPermitRepository vesselLoadingPermitRepository
             , ILoadingPermitRepository loadingPermitRepository
+            , ITallyQuantityVarianceRepository tallyQuantityVarianceRepository
             , IVesselLoadingListRepository vesselLoadingListRepository)
         {
             _mapper = mapper;
@@ -44,6 +46,7 @@ namespace ExternalIntegration.Service.Sync.TDM
             _manifestChangeRepository = manifestChangeRepository;
             _vesselLoadingPermitRepository = vesselLoadingPermitRepository;
             _loadingPermitRepository = loadingPermitRepository;
+            _tallyQuantityVarianceRepository = tallyQuantityVarianceRepository;
             _vesselLoadingListRepository = vesselLoadingListRepository;
         }
         public async Task<Response<IEnumerable<GoodwayBillDto>>> GetGoodwayBillByStorageAgreementId(Guid storageAgreementId, string terminalCode)
@@ -99,6 +102,20 @@ namespace ExternalIntegration.Service.Sync.TDM
 
             return Response<StoreReceiptDto>.Success(_mapper.Map<StoreReceiptDto>(result));
 
+        }
+
+        public async Task<Response<IEnumerable<TallyQuantityVarianceDto>>> GetTallyQuantityVariance(
+            Guid voyageId,
+            CancellationToken cancellationToken = default)
+        {
+            var result = await _tallyQuantityVarianceRepository.GetByVoyageIdAsync(
+                voyageId, cancellationToken);
+
+            if (result.Count == 0)
+                return Response<IEnumerable<TallyQuantityVarianceDto>>.Error("No data found");
+
+            return Response<IEnumerable<TallyQuantityVarianceDto>>.Success(
+                _mapper.Map<IEnumerable<TallyQuantityVarianceDto>>(result));
         }
 
         public async Task<Response<VesselLoadingPermitResultDto>> GetVesselLoadingPermitRequest(Guid warehouseReceiptId)

@@ -142,6 +142,8 @@ namespace ExternalIntegration.Service.Sync.AutoMapper
             CreateMap<ThroughTransportGoodResponseDto, ThroughTransportGoodDto>();
 
             CreateMap<TallyQuantityVarianceResponseDto, TallyQuantityVarianceDto>()
+                .ForMember(dest => dest.IsApproved, opt => opt.Ignore())
+                .ForMember(dest => dest.ApprovedAt, opt => opt.Ignore())
                 .ForMember(dest => dest.TerminalCode, opt => opt.Ignore());
             CreateMap<TallyQuantityVarianceBillOfLadingResponseDto, TallyQuantityVarianceBillOfLadingDto>();
             CreateMap<TallyQuantityVarianceContainerResponseDto, TallyQuantityVarianceContainerDto>();

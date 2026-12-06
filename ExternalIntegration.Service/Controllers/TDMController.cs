@@ -1,4 +1,4 @@
-﻿using ExternalIntegration.Service.Application.DTOs;
+using ExternalIntegration.Service.Application.DTOs;
 using ExternalIntegration.Service.Application.Shared;
 using ExternalIntegration.Service.Sync.DTOs;
 using ExternalIntegration.Service.Sync.TDM;
@@ -48,6 +48,14 @@ namespace ExternalIntegration.Service.Controllers
         public async Task<Response<StoreReceiptDto>> GetStoreReceiptByNo([FromQuery] string no)
         {
             return await _tdmSyncService.GetStoreReceiptByNo(no);
+        }
+
+        [HttpGet("GetTallyQuantityVariance")]
+        public async Task<Response<IEnumerable<TallyQuantityVarianceDto>>> GetTallyQuantityVariance(
+            [FromQuery] Guid voyageId,
+            CancellationToken cancellationToken)
+        {
+            return await _tdmSyncService.GetTallyQuantityVariance(voyageId, cancellationToken);
         }
 
         [HttpGet("GetVesselLoadingPermitRequest")]
