@@ -10,6 +10,15 @@ namespace ExternalIntegration.Service.Infrastructure.Persistence.Repositories
     {
         public TallyQuantityVarianceRepository(GatewayDbContext context) : base(context) { }
 
+        public Task<List<TallyQuantityVariance>> GetByVoyageIdAsync(
+            Guid voyageId,
+            CancellationToken cancellationToken = default)
+        {
+            return _dbSet.AsNoTracking()
+                .Where(x => x.VoyageId == voyageId)
+                .ToListAsync(cancellationToken);
+        }
+
         public override async Task<List<TallyQuantityVariance>> FilterUnpersistedAsync<TId>(
             IEnumerable<TallyQuantityVariance> entities,
             Func<TallyQuantityVariance, TId> idSelector,

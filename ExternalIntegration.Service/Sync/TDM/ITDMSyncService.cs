@@ -1,4 +1,4 @@
-﻿using ExternalIntegration.Service.Application.DTOs;
+using ExternalIntegration.Service.Application.DTOs;
 using ExternalIntegration.Service.Application.Shared;
 using ExternalIntegration.Service.Sync.DTOs;
 using Microsoft.AspNetCore.Mvc;
@@ -26,6 +26,8 @@ namespace ExternalIntegration.Service.Sync.TDM
         Task<Response<ManifestDto>> GetManifestById(Guid id);
         Task<Response<bool>> ApproveManifestAsync(Guid id);
         Task<Response<IEnumerable<ManifestChangeDto>>> GetManifestChangesByTerminalCode(string terminalCode);
+        Task<Response<IEnumerable<TallyQuantityVarianceDto>>> GetTallyQuantityVariance(
+            Guid voyageId, CancellationToken cancellationToken = default);
         Task<Response<VesselLoadingPermitResultDto>> GetVesselLoadingPermitRequest(Guid warehouseReceiptId);
         Task<Response<LoadingPermitDto>> GetLoadingPermitRequest(Guid warehouseReceiptId);
         Task<Response<IEnumerable<VesselLoadingPermitDto>>> GetApprovedVesselLoadingPermits(Guid warehouseReceiptId);
