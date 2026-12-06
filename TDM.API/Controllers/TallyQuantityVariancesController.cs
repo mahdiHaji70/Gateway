@@ -1,3 +1,4 @@
+using TDM.Application.Doc.TallyQuantityVariances.Commands.ConfirmTallyQuantityVariance;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -16,6 +17,15 @@ namespace TDM.API.Controllers
         public TallyQuantityVariancesController(IMediator mediator)
         {
             _mediator = mediator;
+        }
+
+        [HttpPost("confirm")]
+        public async Task<IActionResult> Confirm(
+            [FromBody] ConfirmTallyQuantityVarianceCommand command,
+            CancellationToken cancellationToken)
+        {
+            var result = await _mediator.Send(command, cancellationToken);
+            return Ok(ApiResponse.Success(result));
         }
 
         [HttpGet("by-voyage/{voyageId:guid}")]

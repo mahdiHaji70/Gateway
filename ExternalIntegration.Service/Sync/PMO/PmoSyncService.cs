@@ -445,6 +445,11 @@ namespace ExternalIntegration.Service.Sync.PMO
         {
             var request = _mapper.Map<TallyQuantityVarianceConfirmationRequestDto>(dto);
             var response = await _client.ConfirmTallyQuantityVariance(request);
+            if (response.Status == ResponseStatuses.Success)
+            {
+                _tallyQuantityVarianceRepository.UpdateTallyQuantityVarianceApprovedAsync(dto.Id);
+                await _unitOfWork.SaveChangesAsync();
+            }
             return _mapper.Map<Response<bool>>(response);
         }
 

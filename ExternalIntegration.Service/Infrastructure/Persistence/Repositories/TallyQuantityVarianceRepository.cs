@@ -10,6 +10,17 @@ namespace ExternalIntegration.Service.Infrastructure.Persistence.Repositories
     {
         public TallyQuantityVarianceRepository(GatewayDbContext context) : base(context) { }
 
+        public void UpdateTallyQuantityVarianceApprovedAsync(Guid id)
+        {
+            var record = _dbSet.FirstOrDefault(x => x.Id == id);
+            if (record == null)
+                throw new Exception("Tally quantity variance was not found.");
+
+            record.IsApproved = true;
+            record.ApprovedAt = DateTime.UtcNow;
+            _dbSet.Update(record);
+        }
+
         public Task<List<TallyQuantityVariance>> GetByVoyageIdAsync(
             Guid voyageId,
             CancellationToken cancellationToken = default)
@@ -31,7 +42,11 @@ namespace ExternalIntegration.Service.Infrastructure.Persistence.Repositories
             foreach (var item in incoming)
             {
                 if (existing.TryGetValue(item.Id, out var record))
+                {
+                    item.IsApproved = record.IsApproved;
+                    item.ApprovedAt = record.ApprovedAt;
                     _context.Entry(record).CurrentValues.SetValues(item);
+                }
                 else
                     newData.Add(item);
             }

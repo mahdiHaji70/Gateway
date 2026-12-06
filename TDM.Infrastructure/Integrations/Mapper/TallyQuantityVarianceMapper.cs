@@ -19,6 +19,8 @@ namespace TDM.Infrastructure.Integrations.Mapper
                 VoyageShippingLine = source.VoyageShippingLine,
                 ShippingAgent = source.ShippingAgent,
                 ShippingAgentIdNumber = source.ShippingAgentIdNumber,
+                IsApproved = source.IsApproved,
+                ApprovedAt = source.ApprovedAt,
                 IsApprovedByAgent = source.IsApprovedByAgent,
                 IsApprovedByOperator = source.IsApprovedByOperator,
                 BillOfLadings = source.BillOfLadings.Select(Map).ToList(),

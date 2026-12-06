@@ -15,6 +15,18 @@ namespace TDM.Infrastructure.Integrations.Client
             _requestExecutor = requestExecutor;
         }
 
+        public async Task<bool> ConfirmTallyQuantityVariance(
+            Guid id,
+            string terminalCode,
+            CancellationToken cancellationToken = default)
+        {
+            var response = await _requestExecutor.PostAsync<bool>(
+                "PMO", "ConfirmTallyQuantityVariance", new { Id = id, TerminalCode = terminalCode }, cancellationToken);
+
+            ExternalResponseHelper.EnsureSuccess(response, "ConfirmTallyQuantityVariance");
+            return response.Data;
+        }
+
         public async Task<IEnumerable<TallyQuantityVarianceDto>> GetTallyQuantityVariance(
             Guid voyageId,
             CancellationToken cancellationToken = default)
