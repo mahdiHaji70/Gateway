@@ -269,7 +269,11 @@ namespace ExternalIntegration.Service.Sync.PMO
             var clientResult = await _client.GetStoreReceipts(pmoDateDto);
             var syncMappingDto = _mapper.Map<Response<IEnumerable<StoreReceiptDto>>>(clientResult);
 
-            var sourceById = syncMappingDto.Data.ToDictionary(storeReceipt => storeReceipt.Id);
+            if (syncMappingDto.Status == ResponseStatuses.Error || syncMappingDto.Data == null)
+                return syncMappingDto;
+
+            var sourceById = syncMappingDto.Data.GroupBy(x => x.Id)
+                .ToDictionary(x => x.Key, x => x.OrderByDescending(item => item.LastRevisedAt).First());
             var storeReceipts = _mapper.Map<List<StoreReceipt>>(sourceById.Values);
 
             foreach (var storeReceipt in storeReceipts)

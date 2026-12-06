@@ -276,7 +276,7 @@ namespace ExternalIntegration.Service.Infrastructure.Integrations.PMO.Client
                 Status = response.Status,
                 Message = response.Message,
                 Errors = response.Errors,
-                Data = response.Data.Items
+                Data = response.Data?.Items
             };
 
             return finalResult;

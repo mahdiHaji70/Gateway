@@ -1,8 +1,9 @@
-﻿using ExternalIntegration.Service.Application.Abstractions;
+using ExternalIntegration.Service.Application.Abstractions;
 using ExternalIntegration.Service.Domain.Entities;
 using ExternalIntegration.Service.Infrastructure.Persistence.Context;
 using ExternalIntegration.Service.Sync.DTOs;
 using Microsoft.AspNetCore.Mvc;
+using System.Linq.Expressions;
 using Microsoft.EntityFrameworkCore;
 
 namespace ExternalIntegration.Service.Infrastructure.Persistence.Repositories
@@ -16,6 +17,50 @@ namespace ExternalIntegration.Service.Infrastructure.Persistence.Repositories
         {
             _storeReceiptDbSet = _context.Set<StoreReceipt>();
             _issueRequestDbSet = _context.Set<IssueRequest>();
+        }
+
+        public override async Task<List<StoreReceipt>> FilterUnpersistedAsync<TId>(
+            IEnumerable<StoreReceipt> entities,
+            Func<StoreReceipt, TId> idSelector,
+            Expression<Func<StoreReceipt, TId>> dbIdSelector)
+        {
+            var incoming = entities.GroupBy(x => x.Id)
+                .Select(x => x.OrderByDescending(item => item.LastRevisedAt).First()).ToList();
+            if (incoming.Count == 0)
+                return new List<StoreReceipt>();
+
+            var ids = incoming.Select(x => x.Id).ToList();
+            var existing = await _storeReceiptDbSet.Include(x => x.ManifestItemLinks)
+                .Where(x => ids.Contains(x.Id)).ToDictionaryAsync(x => x.Id);
+            var newData = new List<StoreReceipt>();
+            foreach (var item in incoming)
+            {
+                if (!existing.TryGetValue(item.Id, out var record))
+                {
+                    newData.Add(item);
+                    continue;
+                }
+                if (!item.LastRevisedAt.HasValue ||
+                    (record.LastRevisedAt.HasValue && item.LastRevisedAt <= record.LastRevisedAt))
+                    continue;
+
+                item.IsIssued = record.IsIssued;
+                _context.Entry(record).CurrentValues.SetValues(item);
+
+                var incomingBillOfLadingIds = item.ManifestItemLinks.Select(x => x.BillOfLadingId).ToHashSet();
+                foreach (var link in record.ManifestItemLinks
+                    .Where(x => !incomingBillOfLadingIds.Contains(x.BillOfLadingId)).ToList())
+                    record.ManifestItemLinks.Remove(link);
+
+                var existingBillOfLadingIds = record.ManifestItemLinks.Select(x => x.BillOfLadingId).ToHashSet();
+                foreach (var billOfLadingId in incomingBillOfLadingIds.Except(existingBillOfLadingIds))
+                    record.ManifestItemLinks.Add(new StoreReceiptManifestItem
+                    {
+                        StoreReceiptId = record.Id,
+                        BillOfLadingId = billOfLadingId
+                    });
+            }
+            return newData;
         }
 
         public async Task<DateTime> GetLastDateAsync(string terminalCode)

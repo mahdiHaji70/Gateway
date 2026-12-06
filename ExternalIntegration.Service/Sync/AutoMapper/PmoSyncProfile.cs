@@ -108,7 +108,9 @@ namespace ExternalIntegration.Service.Sync.AutoMapper
             .ReverseMap()
             .ForMember(dest => dest.BillOfLadingId, opt => opt.MapFrom(src => src.billOfLadingId))
             .ForMember(dest => dest.Goods, opt => opt.MapFrom(src => src.Goods));
-            CreateMap<StoreReceiptContainerGoodDto, StoreReceiptContainerGoodResponseDto>().ReverseMap();
+            CreateMap<StoreReceiptContainerGoodDto, StoreReceiptContainerGoodResponseDto>()
+                .ReverseMap()
+                .ForMember(dest => dest.Weight, opt => opt.MapFrom(src => src.GrossWeight));
             CreateMap<DangerousSpecificationDto, DangerousSpecificationResponseDto>().ReverseMap();
 
 

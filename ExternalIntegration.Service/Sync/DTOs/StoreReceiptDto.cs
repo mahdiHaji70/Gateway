@@ -1,4 +1,4 @@
-﻿namespace ExternalIntegration.Service.Sync.DTOs
+namespace ExternalIntegration.Service.Sync.DTOs
 {
     public class StoreReceiptDto
     {
@@ -8,6 +8,10 @@
         public string Port { get; set; }
         public string Terminal { get; set; }
         public string No { get; set; }
+        public int? CreationOperationType { get; set; }
+        public string? CreationOperationTypeName { get; set; }
+        public string? SourceWarehouseReceiptNos { get; set; }
+        public DateTime? LastRevisedAt { get; set; }
         public DateTime Date { get; set; }
         public DateTime? CreationDate { get; set; }
         public string? TrackingId { get; set; }
