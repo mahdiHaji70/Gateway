@@ -4,6 +4,7 @@ using TDM.Application.Common.Exceptions;
 using TDM.Application.Common.Interfaces;
 using TDM.Domain.Entities;
 using TDM.Domain.Enums;
+using TDM.Domain.Exceptions;
 
 namespace TDM.Application.Doc.StoreReceipts.Commands.CreateStoreExitDocument
 {
@@ -54,16 +55,21 @@ namespace TDM.Application.Doc.StoreReceipts.Commands.CreateStoreExitDocument
             if (authorizedTerminalCode.Length != 3 || authorizedTerminalCode.Any(character => !char.IsDigit(character)))
                 throw new InvalidOperationException("The current user's terminal code must contain exactly three digits.");
 
-            var parentDischarge = await _storeReceiptOperationRepository
-                .GetEarliestDischargeOperationAsync(
+            var dischargeCapacities = await _storeReceiptOperationRepository
+                .GetDischargeOperationsForExitAsync(
                     request.StoreReceiptId,
                     authorizedTerminalCode,
                     cancellationToken);
 
-            if (parentDischarge == null)
+            if (dischargeCapacities.Count == 0)
                 throw new NotFoundException($"Discharge operation for store receipt '{request.StoreReceiptId}'");
 
-            var terminalCode = parentDischarge.StoreReceiptHead.TerminalCode.Trim();
+            var firstDischarge = dischargeCapacities[0].DischargeOperation;
+            var terminalCode = firstDischarge.StoreReceiptHead.TerminalCode.Trim();
+            var isBulk = firstDischarge.StoreReceiptHead.CargoTypeId == CargoTypes.Bulk;
+            var allocations = isBulk
+                ? AllocateBulkExit(dischargeCapacities, request.PackNb, request.Weight)
+                : AllocateCountableExit(dischargeCapacities, request.PackNb, request.Weight);
 
             var operationTypeCode = OperationTypeCode.EFS.ToString();
             var operationType = (await _operationTypeRepository.GetByCodesAsync(
@@ -96,34 +102,148 @@ namespace TDM.Application.Doc.StoreReceipts.Commands.CreateStoreExitDocument
                 LoadingPermitId = request.LoadingPermitId
             };
 
-            var operation = new StoreReceiptOperation(
-                parentId: parentDischarge.Id,
-                storeReceiptHeadId: request.StoreReceiptId,
-                storeReceiptContainerId: parentDischarge.StoreReceiptContainerId,
-                operationTypeId: operationType.Id,
-                serviceId: service.Id,
-                storeId: parentDischarge.StoreId,
-                date: request.Date,
-                packNb: request.PackNb,
-                weight: request.Weight,
-                volume: 0,
-                isNonPalletized: false,
-                isDamaged: false,
-                isVoluminous: false,
-                isDangerous: false,
-                dangerousCode: string.Empty,
-                classification: string.Empty,
-                ignitionTemperature: 0,
-                ignitionTemperatureUnit: string.Empty,
-                unitWeight: 0,
-                storeReceiptGoodId: parentDischarge.StoreReceiptGoodId);
-            operation.AttachToStoreExitDocument(storeExitDocument);
-
             await _storeExitDocumentRepository.InsertAsync(storeExitDocument);
-            await _storeReceiptOperationRepository.InsertAsync(operation);
+
+            foreach (var allocation in allocations)
+            {
+                var parentDischarge = allocation.Capacity.DischargeOperation;
+                var operation = new StoreReceiptOperation(
+                    parentId: parentDischarge.Id,
+                    storeReceiptHeadId: request.StoreReceiptId,
+                    storeReceiptContainerId: parentDischarge.StoreReceiptContainerId,
+                    operationTypeId: operationType.Id,
+                    serviceId: service.Id,
+                    storeId: parentDischarge.StoreId,
+                    date: request.Date,
+                    packNb: allocation.PackNb,
+                    weight: allocation.Weight,
+                    volume: 0,
+                    isNonPalletized: false,
+                    isDamaged: false,
+                    isVoluminous: false,
+                    isDangerous: false,
+                    dangerousCode: string.Empty,
+                    classification: string.Empty,
+                    ignitionTemperature: 0,
+                    ignitionTemperatureUnit: string.Empty,
+                    unitWeight: allocation.UnitWeight,
+                    storeReceiptGoodId: parentDischarge.StoreReceiptGoodId);
+                operation.AttachToStoreExitDocument(storeExitDocument);
+                await _storeReceiptOperationRepository.InsertAsync(operation);
+            }
+
             await _unitOfWork.SaveChangesAsync(cancellationToken);
 
             return storeExitDocument.Id;
         }
+
+        private static List<ExitAllocation> AllocateBulkExit(
+            IReadOnlyList<StoreExitDischargeCapacity> dischargeCapacities,
+            long requestedPackNb,
+            decimal requestedWeight)
+        {
+            if (requestedPackNb != 0)
+                throw new DomainValidationException("Bulk store exits must be entered by weight only; PackNb must be zero.");
+
+            var allocations = new List<ExitAllocation>();
+            var remainingWeight = requestedWeight;
+
+            foreach (var capacity in dischargeCapacities)
+            {
+                var availableWeight = Math.Max(
+                    0,
+                    capacity.DischargeOperation.Weight - capacity.PreviouslyExitedWeight);
+                var allocatedWeight = Math.Min(remainingWeight, availableWeight);
+
+                if (allocatedWeight <= 0)
+                    continue;
+
+                allocations.Add(new ExitAllocation(capacity, 0, allocatedWeight, 0));
+                remainingWeight -= allocatedWeight;
+
+                if (remainingWeight == 0)
+                    break;
+            }
+
+            if (remainingWeight > 0)
+                throw new DomainValidationException(
+                    "The requested exit weight exceeds the remaining discharged bulk cargo.");
+
+            return allocations;
+        }
+
+        private static List<ExitAllocation> AllocateCountableExit(
+            IReadOnlyList<StoreExitDischargeCapacity> dischargeCapacities,
+            long requestedPackNb,
+            decimal requestedWeight)
+        {
+            if (requestedPackNb <= 0)
+                throw new DomainValidationException("PackNb must be greater than zero for countable cargo.");
+
+            var requestedUnitWeight = requestedWeight / requestedPackNb;
+            var matchingDischarges = dischargeCapacities
+                .Where(capacity => GetUnitWeight(capacity.DischargeOperation) == requestedUnitWeight)
+                .ToList();
+
+            if (matchingDischarges.Count == 0)
+                throw new DomainValidationException(
+                    "No discharge operation has the same unit weight as the requested store exit.");
+
+            var allocations = new List<ExitAllocation>();
+            var remainingPackNb = requestedPackNb;
+            var remainingWeight = requestedWeight;
+
+            foreach (var capacity in matchingDischarges)
+            {
+                var discharge = capacity.DischargeOperation;
+                var availablePackNb = Math.Max(0, discharge.PackNb - capacity.PreviouslyExitedPackNb);
+                var availableWeight = Math.Max(0, discharge.Weight - capacity.PreviouslyExitedWeight);
+                var packCapacityByWeight = decimal.Floor(availableWeight / requestedUnitWeight);
+                var allocatedPackNb = (long)Math.Min(
+                    remainingPackNb,
+                    Math.Min(availablePackNb, packCapacityByWeight));
+
+                if (allocatedPackNb <= 0)
+                    continue;
+
+                var allocatedWeight = allocatedPackNb == remainingPackNb
+                    ? remainingWeight
+                    : allocatedPackNb * requestedUnitWeight;
+
+                allocations.Add(new ExitAllocation(
+                    capacity,
+                    allocatedPackNb,
+                    allocatedWeight,
+                    requestedUnitWeight));
+
+                remainingPackNb -= allocatedPackNb;
+                remainingWeight -= allocatedWeight;
+
+                if (remainingPackNb == 0 && remainingWeight == 0)
+                    break;
+            }
+
+            if (remainingPackNb > 0 || remainingWeight > 0)
+                throw new DomainValidationException(
+                    "The requested exit quantity exceeds the remaining capacity of discharges with the same unit weight.");
+
+            return allocations;
+        }
+
+        private static decimal GetUnitWeight(StoreReceiptOperation dischargeOperation)
+        {
+            if (dischargeOperation.UnitWeight > 0)
+                return dischargeOperation.UnitWeight;
+
+            return dischargeOperation.PackNb > 0
+                ? dischargeOperation.Weight / dischargeOperation.PackNb
+                : 0;
+        }
+
+        private sealed record ExitAllocation(
+            StoreExitDischargeCapacity Capacity,
+            long PackNb,
+            decimal Weight,
+            decimal UnitWeight);
     }
 }
