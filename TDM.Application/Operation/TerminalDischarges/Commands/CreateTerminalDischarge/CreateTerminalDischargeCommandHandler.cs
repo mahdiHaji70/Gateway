@@ -1,4 +1,4 @@
-﻿using MediatR;
+using MediatR;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -48,7 +48,10 @@ namespace TDM.Application.Operation.TerminalDischarges.Commands.CreateTerminalDi
                                           request.DangerousCode,
                                           request.Classification,
                                           request.IgnitionTemperature,
-                                          request.IgnitionTemperatureUnit
+                                          request.IgnitionTemperatureUnit,
+                                          width: request.Width,
+                                          height: request.Height,
+                                          length: request.Length
                                       );
 
             await _TerminalDischargeRepository.InsertAsync(terminalDischarge);

@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using TDM.Domain.Entities;
 
@@ -35,6 +35,10 @@ namespace TDM.Infrastructure.Persistence.Configurations
             builder.Property(x => x.Volume)
                 .IsRequired()
                 .HasPrecision(18, 3);
+
+            builder.Property(x => x.Width).HasPrecision(18, 3);
+            builder.Property(x => x.Height).HasPrecision(18, 3);
+            builder.Property(x => x.Length).HasPrecision(18, 3);
 
             builder.Property(x => x.UnitWeight)
                 .IsRequired()
