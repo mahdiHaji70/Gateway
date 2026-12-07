@@ -1,4 +1,4 @@
-﻿using MediatR;
+using MediatR;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -75,6 +75,9 @@ namespace TDM.Application.Doc.StoreReceipts.Commands.CreateStoreReceipt
                     $"Store receipt with IPAS number '{request.IPASStoreReceiptNo}' has already been inserted.");
             }
 
+            var parents = await GetParentReceiptsAsync(
+                request.TerminalCode, request.SourceWarehouseReceiptNos, cancellationToken);
+
             var consigneeId = await ResolveCompanyIdAsync(request.ConsigneeId, request.ConsigneeNationalId, "consignee", cancellationToken);
             var consigneeRepId = await ResolveCompanyIdAsync(request.ConsigneeRepId, request.ConsigneeRepNationalId, "consignee representative", cancellationToken);
             var trafficId = await ResolveTrafficIdAsync(request.TrafficId, request.TrafficCode, cancellationToken);
@@ -121,6 +124,8 @@ namespace TDM.Application.Doc.StoreReceipts.Commands.CreateStoreReceipt
                 arrivalTypeId,
                 request.DeclarationId,
                 request.ManifestItemId);
+
+            receipt.SetOrigin(request.StoreReceiptStatusId, request.SourceWarehouseReceiptNos, parents);
 
             var storeReceiptContainerIdsByContainerNo = new Dictionary<string, Guid>(StringComparer.OrdinalIgnoreCase);
 
@@ -193,10 +198,37 @@ namespace TDM.Application.Doc.StoreReceipts.Commands.CreateStoreReceipt
                 storeReceiptContainerIdsByContainerNo,
                 cancellationToken);
 
+            foreach (var parent in parents)
+                parent.MarkAsParent(request.StoreReceiptStatusId);
+
             await _storeReceiptHeadRepository.InsertAsync(receipt);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
 
             return receipt.Id;
+        }
+
+        private async Task<List<StoreReceiptHead>> GetParentReceiptsAsync(
+            string terminalCode, string? sourceWarehouseReceiptNos, CancellationToken cancellationToken)
+        {
+            if (string.IsNullOrWhiteSpace(sourceWarehouseReceiptNos))
+                return new List<StoreReceiptHead>();
+
+            var numbers = sourceWarehouseReceiptNos
+                .Split(new[] { ',', '،', ';', '؛', '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                .Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+
+            var parents = await _storeReceiptHeadRepository.GetParentsAsync(
+                terminalCode, numbers, cancellationToken);
+
+            foreach (var number in numbers)
+            {
+                var count = parents.Count(x => string.Equals(x.IPASStoreReceiptNo, number, StringComparison.OrdinalIgnoreCase));
+                if (count == 0)
+                    throw new Exception($"Parent store receipt '{number}' was not found in TDM for this terminal.");
+                if (count > 1)
+                    throw new Exception($"Parent store receipt number '{number}' is ambiguous.");
+            }
+            return parents;
         }
 
         private async Task AddStoreReceiptOperationsAsync(

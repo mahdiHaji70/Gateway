@@ -1,6 +1,7 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
+using TDM.Domain.Enums;
 using TDM.Domain.Common;
 using TDM.Domain.Exceptions;
 
@@ -8,9 +9,15 @@ namespace TDM.Domain.Entities
 {
     public class StoreReceiptHead : BaseEntity
     {
+        private readonly List<StoreReceiptParent> _parents = [];
         private readonly List<StoreReceiptGood> _storeReceiptGoods = [];
         private readonly List<StoreReceiptContainer> _storeReceiptContainers = [];
         private readonly List<StoreReceiptOperation> _storeReceiptOperations = [];
+
+        public string? SourceWarehouseReceiptNos { get; private set; }
+        public Guid StoreReceiptStatusId { get; private set; } = StoreReceiptStatuses.Active;
+        public StoreReceiptState StoreReceiptStatus { get; private set; } = null!;
+        public IReadOnlyCollection<StoreReceiptParent> Parents => _parents.AsReadOnly();
 
         public Guid IPASStoreReceiptId { get; private set; }
         public string TerminalCode { get; private set; }
@@ -84,6 +91,43 @@ namespace TDM.Domain.Entities
                 arrivalTypeId,
                 declarationId,
                 manifestItemId);
+        }
+
+        public void SetOrigin(
+            Guid storeReceiptStatusId,
+            string? sourceWarehouseReceiptNos,
+            IEnumerable<StoreReceiptHead> parents)
+        {
+            if (!StoreReceiptStatuses.IsValid(storeReceiptStatusId))
+                throw new DomainValidationException("Invalid store receipt status.");
+            var parentList = parents.GroupBy(x => x.Id).Select(x => x.First()).ToList();
+            if (parentList.Any(x => x.Id == Guid.Empty || x == this
+                || (IPASStoreReceiptId != Guid.Empty && x.IPASStoreReceiptId == IPASStoreReceiptId)
+                || x.IPASStoreReceiptNo == IPASStoreReceiptNo))
+                throw new DomainValidationException("A store receipt cannot be its own parent.");
+            if (parentList.Any(x => x.TerminalCode != TerminalCode))
+                throw new DomainValidationException("Parent receipts must belong to the same terminal.");
+            if (parentList.Count > 0 && storeReceiptStatusId == StoreReceiptStatuses.Active)
+                throw new DomainValidationException("A derived receipt must specify the parent receipt status.");
+            if (storeReceiptStatusId != StoreReceiptStatuses.Active && storeReceiptStatusId != StoreReceiptStatuses.Renamed
+                && parentList.Count == 0)
+                throw new DomainValidationException("Parent receipts are required for this receipt status.");
+            if (storeReceiptStatusId != StoreReceiptStatuses.Consolidated && parentList.Count > 1)
+                throw new DomainValidationException("Only consolidation can have multiple parent receipts.");
+
+            SourceWarehouseReceiptNos = sourceWarehouseReceiptNos;
+            _parents.Clear();
+            foreach (var parent in parentList)
+                _parents.Add(new StoreReceiptParent(this, parent));
+        }
+
+        public void MarkAsParent(Guid storeReceiptStatusId)
+        {
+            if (!StoreReceiptStatuses.IsValid(storeReceiptStatusId) || storeReceiptStatusId == StoreReceiptStatuses.Active)
+                throw new DomainValidationException("Invalid parent receipt status.");
+
+            StoreReceiptStatusId = storeReceiptStatusId;
+            SetUpdatedAudit();
         }
 
         public void Update(

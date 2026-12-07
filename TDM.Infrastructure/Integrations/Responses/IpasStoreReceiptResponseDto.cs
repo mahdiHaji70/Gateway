@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using TDM.Application.Doc.StoreReceipts.DTOs;
@@ -7,6 +7,9 @@ namespace TDM.Infrastructure.Integrations.Responses
 {
     public class IpasStoreReceiptResponseDto
     {
+        public int? CreationOperationType { get; set; }
+        public string? CreationOperationTypeName { get; set; }
+        public string? SourceWarehouseReceiptNos { get; set; }
         public Guid Id { get; set; }
         public string terminalCode { get; set; }
         public Guid PortId { get; set; }

@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -15,6 +15,16 @@ namespace TDM.Infrastructure.Persistence.Repositories
 
         }
 
+        public Task<List<StoreReceiptHead>> GetParentsAsync(
+            string terminalCode, IEnumerable<string> receiptNos,
+            CancellationToken cancellationToken = default)
+        {
+            var numbers = receiptNos.ToList();
+            return _dbSet.Where(x => x.TerminalCode == terminalCode
+                && numbers.Contains(x.IPASStoreReceiptNo))
+                .ToListAsync(cancellationToken);
+        }
+
         public async Task<bool> ExistsByIpasStoreReceiptNoAsync(
             string ipasStoreReceiptNo,
             CancellationToken cancellationToken = default)
@@ -29,9 +39,11 @@ namespace TDM.Infrastructure.Persistence.Repositories
         {
             var query = _dbSet
            .AsNoTracking()
-           .Include(x => x.Consignee)
+           .Include(x => x.Parents)
+                .Include(x => x.Consignee)
            .Include(x => x.ArrivalType)
-           .Include(x => x.StoreReceiptState)
+           .Include(x => x.StoreReceiptStatus)
+                .Include(x => x.StoreReceiptState)
            .Include(x => x.CargoType)
            .Include(x => x.Traffic)
            .Include(x => x.Declaration)
@@ -59,9 +71,11 @@ namespace TDM.Infrastructure.Persistence.Repositories
             Guid? consigneeId, Guid? consigneeRepId, Guid? trafficId, Guid? cargoTypeId, string? arrivalTypeCode)
         {
             IQueryable<StoreReceiptHead> query = _dbSet.AsNoTracking()
+                .Include(x => x.Parents)
                 .Include(x => x.Consignee)
                 .Include(x => x.ConsigneeRep)
                 .Include(x => x.ArrivalType)
+                .Include(x => x.StoreReceiptStatus)
                 .Include(x => x.StoreReceiptState)
                 .Include(x => x.CargoType)
                 .Include(x => x.Traffic)
@@ -101,9 +115,11 @@ namespace TDM.Infrastructure.Persistence.Repositories
         {
             return await _dbSet
                         .AsNoTracking()
-                        .Include(x => x.Consignee)
+                        .Include(x => x.Parents)
+                .Include(x => x.Consignee)
                        .Include(x => x.ArrivalType)
-                       .Include(x => x.StoreReceiptState)
+                       .Include(x => x.StoreReceiptStatus)
+                .Include(x => x.StoreReceiptState)
                        .Include(x => x.CargoType)
                        .Include(x => x.Traffic)
                        .Include(x => x.Declaration)

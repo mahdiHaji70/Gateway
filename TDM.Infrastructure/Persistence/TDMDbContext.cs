@@ -28,6 +28,7 @@ namespace TDM.Infrastructure.Persistence
         public DbSet<TerminalDischarge> TerminalDischarges => Set<TerminalDischarge>();
         public DbSet<Gate> Gates => Set<Gate>();
         public DbSet<WeightBridge> WeightBridges => Set<WeightBridge>();
+        public DbSet<StoreReceiptParent> StoreReceiptParents => Set<StoreReceiptParent>();
         public DbSet<StoreReceiptHead> StoreReceiptHeads => Set<StoreReceiptHead>();
         public DbSet<StoreReceiptGood> StoreReceiptGoods => Set<StoreReceiptGood>();
         public DbSet<StoreReceiptContainer> StoreReceiptContainers => Set<StoreReceiptContainer>();

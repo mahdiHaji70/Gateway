@@ -1,4 +1,4 @@
-﻿using FluentValidation;
+using FluentValidation;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -13,6 +13,10 @@ namespace TDM.Application.Doc.StoreReceipts.Commands.CreateStoreReceipt
     {
         public CreateStoreReceiptCommandValidator()
         {
+            RuleFor(x => x.StoreReceiptStatusId)
+                .Must(StoreReceiptStatuses.IsValid)
+                .WithMessage("Invalid store receipt status.");
+
             RuleFor(x => x.TerminalCode)
          .NotEmpty()
          .MaximumLength(50)

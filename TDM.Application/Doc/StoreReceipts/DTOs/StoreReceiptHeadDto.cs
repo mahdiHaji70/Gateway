@@ -1,6 +1,7 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
+using TDM.Domain.Enums;
 using TDM.Domain.Entities;
 
 namespace TDM.Application.Doc.StoreReceipts.DTOs
@@ -8,6 +9,11 @@ namespace TDM.Application.Doc.StoreReceipts.DTOs
     public class StoreReceiptHeadDto
     {
         public Guid Id { get; set; }
+        public string? SourceWarehouseReceiptNos { get; set; }
+        public Guid StoreReceiptStatusId { get; set; } = StoreReceiptStatuses.Active;
+        public string? StoreReceiptStatusCode { get; set; }
+        public string? StoreReceiptStatusName { get; set; }
+        public List<Guid> ParentIds { get; set; } = [];
         public Guid IPASStoreReceiptId { get; set; }
         public string TerminalCode { get; set; }
         public string IPASStoreReceiptNo { get; set; }
