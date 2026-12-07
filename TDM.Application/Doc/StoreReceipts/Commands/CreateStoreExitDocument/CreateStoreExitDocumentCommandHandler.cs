@@ -117,7 +117,10 @@ namespace TDM.Application.Doc.StoreReceipts.Commands.CreateStoreExitDocument
                 ignitionTemperature: 0,
                 ignitionTemperatureUnit: string.Empty,
                 unitWeight: 0,
-                storeReceiptGoodId: parentDischarge.StoreReceiptGoodId);
+                storeReceiptGoodId: parentDischarge.StoreReceiptGoodId,
+                width: parentDischarge.Width,
+                height: parentDischarge.Height,
+                length: parentDischarge.Length);
             operation.AttachToStoreExitDocument(storeExitDocument);
 
             await _storeExitDocumentRepository.InsertAsync(storeExitDocument);

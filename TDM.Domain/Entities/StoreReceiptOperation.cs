@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using TDM.Domain.Common;
 using TDM.Domain.Exceptions;
@@ -42,6 +42,9 @@ namespace TDM.Domain.Entities
         public string Classification { get; private set; }
         public decimal IgnitionTemperature { get; private set; }
         public string IgnitionTemperatureUnit { get; private set; }
+        public decimal? Width { get; private set; }
+        public decimal? Height { get; private set; }
+        public decimal? Length { get; private set; }
         public decimal UnitWeight { get; private set; } = 0;
 
         protected StoreReceiptOperation()
@@ -68,7 +71,10 @@ namespace TDM.Domain.Entities
             decimal ignitionTemperature,
             string ignitionTemperatureUnit,
             decimal unitWeight,
-            Guid? storeReceiptGoodId = null)
+            Guid? storeReceiptGoodId = null,
+            decimal? width = null,
+            decimal? height = null,
+            decimal? length = null)
         {
             SetProperty(
                 parentId,
@@ -90,7 +96,10 @@ namespace TDM.Domain.Entities
                 ignitionTemperature,
                 ignitionTemperatureUnit,
                 unitWeight,
-                storeReceiptGoodId);
+                storeReceiptGoodId,
+                width,
+                height,
+                length);
         }
 
         public void Update(
@@ -113,7 +122,10 @@ namespace TDM.Domain.Entities
             decimal ignitionTemperature,
             string ignitionTemperatureUnit,
             decimal unitWeight,
-            Guid? storeReceiptGoodId = null)
+            Guid? storeReceiptGoodId = null,
+            decimal? width = null,
+            decimal? height = null,
+            decimal? length = null)
         {
             SetProperty(
                 parentId,
@@ -135,7 +147,10 @@ namespace TDM.Domain.Entities
                 ignitionTemperature,
                 ignitionTemperatureUnit,
                 unitWeight,
-                storeReceiptGoodId);
+                storeReceiptGoodId,
+                width,
+                height,
+                length);
         }
 
         public void AttachToStoreExitDocument(StoreExitDocument storeExitDocument)
@@ -163,7 +178,10 @@ namespace TDM.Domain.Entities
             decimal ignitionTemperature,
             string ignitionTemperatureUnit,
             decimal unitWeight,
-            Guid? storeReceiptGoodId = null)
+            Guid? storeReceiptGoodId = null,
+            decimal? width = null,
+            decimal? height = null,
+            decimal? length = null)
         {
             Validate(
                 parentId,
@@ -200,6 +218,9 @@ namespace TDM.Domain.Entities
             Classification = classification;
             IgnitionTemperature = ignitionTemperature;
             IgnitionTemperatureUnit = ignitionTemperatureUnit;
+            Width = width;
+            Height = height;
+            Length = length;
             UnitWeight = unitWeight;
         }
 

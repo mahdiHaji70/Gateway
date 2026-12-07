@@ -289,7 +289,10 @@ namespace TDM.Application.Doc.StoreReceipts.Commands.CreateStoreReceipt
                         ignitionTemperature: discharge.IgnitionTemperature,
                         ignitionTemperatureUnit: discharge.IgnitionTemperatureUnit,
                         unitWeight: 0,
-                        storeReceiptGoodId: good.Id);
+                        storeReceiptGoodId: good.Id,
+                        width: discharge.Width,
+                        height: discharge.Height,
+                        length: discharge.Length);
                 }
 
                 return;
@@ -342,7 +345,10 @@ namespace TDM.Application.Doc.StoreReceipts.Commands.CreateStoreReceipt
                     ignitionTemperature: discharge.IgnitionTemperature ?? 0,
                     ignitionTemperatureUnit: discharge.IgnitionTemperatureUnit,
                     unitWeight: discharge.UnitWeight,
-                    storeReceiptGoodId: storeReceiptGoodId);
+                    storeReceiptGoodId: storeReceiptGoodId,
+                    width: discharge.Width,
+                    height: discharge.Height,
+                    length: discharge.Length);
             }
         }
 
