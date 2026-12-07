@@ -26,6 +26,9 @@ namespace TDM.Application.Operation.VesselDischarges.Commands.SendVesselDischarg
                 CargoTypeId = vesselDischarge.ManifestItem?.CargoTypeId ?? Guid.Empty,
                 PackNB = vesselDischarge.PackNB,
                 Weight = vesselDischarge.Weight,
+                Width = vesselDischarge.Width,
+                Height = vesselDischarge.Height,
+                Length = vesselDischarge.Length,
                 Volume = vesselDischarge.Volume,
                 UnitWeight = vesselDischarge.UnitWeight,
 

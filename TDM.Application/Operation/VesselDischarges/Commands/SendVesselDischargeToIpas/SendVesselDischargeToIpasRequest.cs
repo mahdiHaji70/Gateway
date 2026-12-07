@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -14,6 +14,9 @@ namespace TDM.Application.Operation.VesselDischarges.Commands.SendVesselDischarg
         public Guid CargoTypeId { get; set; }
         public long PackNB { get; set; }
         public decimal Weight { get; set; }
+        public decimal? Width { get; set; }
+        public decimal? Height { get; set; }
+        public decimal? Length { get; set; }
         public decimal Volume { get; set; }
         public string HSCode { get; set; } = null!;
         public string CommodityName { get; set; } = null!;
