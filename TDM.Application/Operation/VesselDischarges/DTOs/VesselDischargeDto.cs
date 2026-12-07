@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using TDM.Domain.Entities;
@@ -38,6 +38,10 @@ namespace TDM.Application.Operation.VesselDischarges.DTOs
 
         public Guid? IpasVesselDischargeId { get; private set; }
         public DateTime? IpasVesselDischargeReceivedAt { get; private set; }
+
+        public decimal? Width { get; private set; }
+        public decimal? Height { get; private set; }
+        public decimal? Length { get; private set; }
 
         public decimal UnitWeight { get; private set; }
 

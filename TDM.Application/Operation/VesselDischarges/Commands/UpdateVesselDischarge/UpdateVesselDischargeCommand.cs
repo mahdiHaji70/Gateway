@@ -1,4 +1,4 @@
-﻿using MediatR;
+using MediatR;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -30,6 +30,10 @@ namespace TDM.Application.Operation.VesselDischarges.Commands.UpdateVesselDischa
 
         public decimal IgnitionTemperature { get; set; }
         public string? IgnitionTemperatureUnit { get; set; }
+
+        public decimal? Width { get; set; }
+        public decimal? Height { get; set; }
+        public decimal? Length { get; set; }
 
         public decimal UnitWeight { get; set; }
     }

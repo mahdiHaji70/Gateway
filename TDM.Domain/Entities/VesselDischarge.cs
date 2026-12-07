@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using TDM.Domain.Common;
 using TDM.Domain.Exceptions;
 
@@ -36,6 +36,10 @@ namespace TDM.Domain.Entities
         public Guid? IpasVesselDischargeId { get; private set; }
         public DateTime? IpasVesselDischargeReceivedAt { get; private set; }
 
+        public decimal? Width { get; private set; }
+        public decimal? Height { get; private set; }
+        public decimal? Length { get; private set; }
+
         public decimal UnitWeight { get; private set; }
 
         public VesselDischarge()
@@ -61,7 +65,10 @@ namespace TDM.Domain.Entities
             string? ignitionTemperatureUnit = null,
             Guid? ipasVesselDischargeId = null,
             DateTime? ipasVesselDischargeReceivedAt = null,
-            decimal unitWeight = 0)
+            decimal unitWeight = 0,
+            decimal? width = null,
+            decimal? height = null,
+            decimal? length = null)
         {
             SetProperties(
                 terminalCode,
@@ -82,7 +89,10 @@ namespace TDM.Domain.Entities
                 ignitionTemperatureUnit,
                 ipasVesselDischargeId,
                 ipasVesselDischargeReceivedAt,
-                unitWeight);
+                unitWeight,
+                width,
+                height,
+                length);
         }
 
         public void Update(
@@ -104,7 +114,10 @@ namespace TDM.Domain.Entities
             string? ignitionTemperatureUnit = null,
             Guid? ipasVesselDischargeId = null,
             DateTime? ipasVesselDischargeReceivedAt = null,
-            decimal unitWeight = 0)
+            decimal unitWeight = 0,
+            decimal? width = null,
+            decimal? height = null,
+            decimal? length = null)
         {
             SetProperties(
                 terminalCode,
@@ -125,7 +138,10 @@ namespace TDM.Domain.Entities
                 ignitionTemperatureUnit,
                 ipasVesselDischargeId,
                 ipasVesselDischargeReceivedAt,
-                unitWeight);
+                unitWeight,
+                width,
+                height,
+                length);
         }
 
         public void SetIpasReceived(Guid ipasVesselDischargeId, DateTime receivedAt)
@@ -159,7 +175,10 @@ namespace TDM.Domain.Entities
             string? ignitionTemperatureUnit,
             Guid? ipasVesselDischargeId,
             DateTime? ipasVesselDischargeReceivedAt,
-            decimal unitWeight)
+            decimal unitWeight,
+            decimal? width,
+            decimal? height,
+            decimal? length)
         {
             Validate(
                 terminalCode,
@@ -199,6 +218,9 @@ namespace TDM.Domain.Entities
 
             IpasVesselDischargeId = ipasVesselDischargeId;
             IpasVesselDischargeReceivedAt = ipasVesselDischargeReceivedAt;
+            Width = width;
+            Height = height;
+            Length = length;
             UnitWeight = unitWeight;
         }
 

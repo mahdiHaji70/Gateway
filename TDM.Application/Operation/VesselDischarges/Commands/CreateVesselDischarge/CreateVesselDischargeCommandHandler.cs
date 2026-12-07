@@ -1,4 +1,4 @@
-﻿using MediatR;
+using MediatR;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -46,7 +46,10 @@ namespace TDM.Application.Operation.VesselDischarges.Commands.CreateVesselDischa
                classification: request.Classification,
                ignitionTemperature: request.IgnitionTemperature,
                ignitionTemperatureUnit: request.IgnitionTemperatureUnit,
-               unitWeight: request.UnitWeight);
+               unitWeight: request.UnitWeight,
+               width: request.Width,
+               height: request.Height,
+               length: request.Length);
 
             await _vesselDischargeRepository.InsertAsync(vesselDischarge);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
