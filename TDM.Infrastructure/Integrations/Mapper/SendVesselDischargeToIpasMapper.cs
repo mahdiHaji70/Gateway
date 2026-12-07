@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using TDM.Application.Operation.VesselDischarges.Commands.SendVesselDischargeToIpas;
@@ -56,9 +56,9 @@ namespace TDM.Infrastructure.Integrations.Mapper
                 NetWeight = request.Weight,
                 IsNonPalletized = request.IsNonPalletized,
                 IsDamaged = request.IsDamaged,
-                Width = 1,
-                Height = 1,
-                Length = 1,
+                Width = request.Width,
+                Height = request.Height,
+                Length = request.Length,
                 IsVoluminous = request.IsVoluminous,
                 IsHeavy = false,
                 NoBrandName = true,

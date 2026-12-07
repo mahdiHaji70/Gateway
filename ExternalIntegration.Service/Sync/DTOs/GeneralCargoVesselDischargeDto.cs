@@ -1,4 +1,4 @@
-﻿
+
 namespace ExternalIntegration.Service.Sync.DTOs
 {
     public class GeneralCargoVesselDischargeDto
@@ -13,9 +13,9 @@ namespace ExternalIntegration.Service.Sync.DTOs
         public decimal NetWeight { get; set; }
         public bool IsNonPalletized { get; set; }
         public bool IsDamaged { get; set; }
-        public decimal Width { get; set; }
-        public decimal Height { get; set; }
-        public decimal Length { get; set; }
+        public decimal? Width { get; set; }
+        public decimal? Height { get; set; }
+        public decimal? Length { get; set; }
         public bool IsVoluminous { get; set; }
         public bool IsHeavy { get; set; }
         public bool NoBrandName { get; set; }

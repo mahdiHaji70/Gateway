@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using TDM.Application.Operation.TerminalDischarges.Commands.SendIpasTerminalDischarge;
@@ -54,9 +54,9 @@ namespace TDM.Infrastructure.Integrations.Mapper
                 IsDangerous = sendIpasTerminalDischargeRequest.IsDangerous,
                 IsNonPalletized = sendIpasTerminalDischargeRequest.IsNonPalletized,
                 IsDamaged = sendIpasTerminalDischargeRequest.IsDamaged,
-                Width = 1,
-                Height = 1,
-                Length = 1,
+                Width = (float?)sendIpasTerminalDischargeRequest.Width,
+                Height = (float?)sendIpasTerminalDischargeRequest.Height,
+                Length = (float?)sendIpasTerminalDischargeRequest.Length,
                 IsVoluminous = sendIpasTerminalDischargeRequest.IsVoluminous,
                 DangerousSpecification = new SendDangerousSpecificationTerminalDischargeToIpasDto
                 {

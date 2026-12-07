@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using TDM.Domain.Entities;
@@ -27,6 +27,9 @@ namespace TDM.Application.Operation.TerminalDischarges.Commands.SendIpasTerminal
                 PackageName = terminalDischarge.DeclarationItem.Package.Name,
                 PackNB = terminalDischarge.PackNB,
                 Weight = terminalDischarge.Weight,
+                Width = terminalDischarge.Width,
+                Height = terminalDischarge.Height,
+                Length = terminalDischarge.Length,
                 Volume = terminalDischarge.Volume,
                 IsVoluminous= terminalDischarge.IsVoluminous,
                 IsDangerous = terminalDischarge.IsDangerous,
