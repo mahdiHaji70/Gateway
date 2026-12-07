@@ -353,7 +353,10 @@ namespace TDM.Domain.Entities
             decimal ignitionTemperature,
             string ignitionTemperatureUnit,
             decimal unitWeight,
-            Guid? storeReceiptGoodId = null)
+            Guid? storeReceiptGoodId = null,
+            decimal? width = null,
+            decimal? height = null,
+            decimal? length = null)
         {
             var operation = new StoreReceiptOperation(
                 parentId,
@@ -375,7 +378,10 @@ namespace TDM.Domain.Entities
                 ignitionTemperature,
                 ignitionTemperatureUnit,
                 unitWeight,
-                storeReceiptGoodId);
+                storeReceiptGoodId,
+                width,
+                height,
+                length);
 
             _storeReceiptOperations.Add(operation);
 

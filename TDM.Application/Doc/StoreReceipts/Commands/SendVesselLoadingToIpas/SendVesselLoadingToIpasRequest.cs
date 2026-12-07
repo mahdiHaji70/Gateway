@@ -32,9 +32,9 @@ namespace TDM.Application.Doc.StoreReceipts.Commands.SendVesselLoadingToIpas
         public bool IsNonPalletized { get; set; }
         public bool IsDamaged { get; set; }
         public bool IsDangerous { get; set; }
-        public decimal Width { get; set; }
-        public decimal Height { get; set; }
-        public decimal Length { get; set; }
+        public decimal? Width { get; set; }
+        public decimal? Height { get; set; }
+        public decimal? Length { get; set; }
         public bool IsVoluminous { get; set; }
         public string? Remark { get; set; }
     }

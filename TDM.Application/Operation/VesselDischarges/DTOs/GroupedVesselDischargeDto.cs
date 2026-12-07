@@ -15,6 +15,9 @@ namespace TDM.Application.Operation.VesselDischarges.DTOs
         public DateTime DischargeDate { get; set; }
         public long PackNB { get; set; }
         public decimal Weight { get; set; }
+        public decimal? Width { get; set; }
+        public decimal? Height { get; set; }
+        public decimal? Length { get; set; }
         public decimal Volume { get; set; }
         public bool IsNonPalletized { get; set; }
         public bool IsDamaged { get; set; }

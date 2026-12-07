@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -143,6 +143,9 @@ namespace TDM.Infrastructure.Persistence.Repositories
                         ? null
                         : x.ManifestContainer.Container.No,
                     x.DischargeDate,
+                    x.Width,
+                    x.Height,
+                    x.Length,
                     x.IsNonPalletized,
                     x.IsDamaged,
                     x.IsVoluminous,
@@ -169,6 +172,9 @@ namespace TDM.Infrastructure.Persistence.Repositories
                     PackNB = group.Sum(x => x.PackNB),
                     Weight = group.Sum(x => x.Weight),
                     Volume = group.Sum(x => x.Volume),
+                    Width = group.Key.Width,
+                    Height = group.Key.Height,
+                    Length = group.Key.Length,
                     IsNonPalletized = group.Key.IsNonPalletized,
                     IsDamaged = group.Key.IsDamaged,
                     IsVoluminous = group.Key.IsVoluminous,

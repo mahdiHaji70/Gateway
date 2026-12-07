@@ -10,6 +10,10 @@ namespace TDM.Infrastructure.Persistence.Configurations
         {
             builder.ToTable("StoreReceiptOperations", schema: "doc");
 
+            builder.Property(x => x.Width).HasPrecision(18, 3);
+            builder.Property(x => x.Height).HasPrecision(18, 3);
+            builder.Property(x => x.Length).HasPrecision(18, 3);
+
             builder.HasKey(x => x.Id);
 
             builder.HasOne(x => x.StoreReceiptHead)
