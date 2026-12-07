@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System;
 using System.Collections.Generic;
@@ -31,6 +31,10 @@ namespace TDM.Infrastructure.Persistence.Configurations
             builder.Property(x => x.Weight)
               .IsRequired();
 
+
+            builder.Property(x => x.Width).HasPrecision(18, 3);
+            builder.Property(x => x.Height).HasPrecision(18, 3);
+            builder.Property(x => x.Length).HasPrecision(18, 3);
 
             builder.HasOne(c => c.DeclarationItem)
           .WithMany(cn => cn.TerminalDischarges)

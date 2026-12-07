@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Reflection.Metadata;
 using System.Text;
@@ -34,6 +34,9 @@ namespace TDM.Domain.Entities
         public Guid? IpasTerminalDischargeId { get; private set; }
         public DateTime? IpasTerminalDischargeReceivedAt { get; private set; }
         public Guid? IssueRequestId { get;  set; }
+        public decimal? Width { get; private set; }
+        public decimal? Height { get; private set; }
+        public decimal? Length { get; private set; }
         public decimal UnitWeight { get; private set; } = 0;
 
         public TerminalDischarge()
@@ -62,11 +65,14 @@ namespace TDM.Domain.Entities
      decimal ignitionTemperature = 0,
      string ignitionTemperatureUnit = null,
      Guid? issueRequestId = null,
-     decimal unitWeight = 0)
+     decimal unitWeight = 0,
+     decimal? width = null,
+     decimal? height = null,
+     decimal? length = null)
      => SetProperty(terminalCode, storeId, declarationItemId, wayBillNo,
                     wayBillId, dischargeDate, vehicleNumber, packNB, weight, volume, cargoTypeId,
                     isNonPalletized, isDamaged, isVoluminous, isDangerous,
-                    dangerousCode, classification, ignitionTemperature, ignitionTemperatureUnit, issueRequestId, unitWeight);
+                    dangerousCode, classification, ignitionTemperature, ignitionTemperatureUnit, issueRequestId, unitWeight, width, height, length);
 
         public void Update(
             string terminalCode,
@@ -89,11 +95,14 @@ namespace TDM.Domain.Entities
             decimal ignitionTemperature = 0,
             string ignitionTemperatureUnit = null,
             Guid? issueRequestId = null,
-            decimal unitWeight = 0)
+            decimal unitWeight = 0,
+            decimal? width = null,
+            decimal? height = null,
+            decimal? length = null)
             => SetProperty(terminalCode, storeId, declarationItemId, wayBillNo,
                            wayBillId, dischargeDate, vehicleNumber, packNB, weight, volume, cargoTypeId,
                            isNonPalletized, isDamaged, isVoluminous, isDangerous,
-                           dangerousCode, classification, ignitionTemperature, ignitionTemperatureUnit, issueRequestId, unitWeight);
+                           dangerousCode, classification, ignitionTemperature, ignitionTemperatureUnit, issueRequestId, unitWeight, width, height, length);
 
         private void SetProperty(
             string terminalCode,
@@ -116,7 +125,10 @@ namespace TDM.Domain.Entities
             decimal ignitionTemperature,
             string ignitionTemperatureUnit,
             Guid? issueRequestId,
-            decimal unitWeight= 0)
+            decimal unitWeight = 0,
+            decimal? width = null,
+            decimal? height = null,
+            decimal? length = null)
         {
             Validate(terminalCode, storeId, declarationItemId,
                      wayBillNo, wayBillId, dischargeDate, vehicleNumber,
@@ -142,6 +154,9 @@ namespace TDM.Domain.Entities
             IgnitionTemperature = ignitionTemperature;
             IgnitionTemperatureUnit = ignitionTemperatureUnit;
             IssueRequestId = issueRequestId;
+            Width = width;
+            Height = height;
+            Length = length;
             UnitWeight = unitWeight;
         }
 
