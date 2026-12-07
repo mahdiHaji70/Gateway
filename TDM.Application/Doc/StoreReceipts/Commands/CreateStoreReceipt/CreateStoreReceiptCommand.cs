@@ -1,13 +1,16 @@
-﻿using MediatR;
+using MediatR;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using TDM.Domain.Enums;
 using TDM.Domain.Entities;
 
 namespace TDM.Application.Doc.StoreReceipts.Commands.CreateStoreReceipt
 {
     public class CreateStoreReceiptCommand : IRequest<Guid>
     {
+        public Guid StoreReceiptStatusId { get; set; } = StoreReceiptStatuses.Active;
+        public string? SourceWarehouseReceiptNos { get; set; }
         public Guid IPASStoreReceiptId { get; set; }
         public string TerminalCode { get; set; }
         public string IPASStoreReceiptNo { get; set; }

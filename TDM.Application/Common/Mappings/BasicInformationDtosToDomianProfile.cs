@@ -92,7 +92,10 @@ namespace TDM.Application.Common.Mappings
             CreateMap<ContainerTypeAndSize, ContainerTypeAndSizeDto>();
             CreateMap<CargoType, CargoTypeDto>();
 
-            CreateMap<StoreReceiptHead, StoreReceiptHeadDto>();
+            CreateMap<StoreReceiptHead, StoreReceiptHeadDto>()
+                .ForMember(x => x.ParentIds, o => o.MapFrom(x => x.Parents.Select(p => p.ParentStoreReceiptHeadId)))
+                .ForMember(x => x.StoreReceiptStatusCode, o => o.MapFrom(x => x.StoreReceiptStatus.Code))
+                .ForMember(x => x.StoreReceiptStatusName, o => o.MapFrom(x => x.StoreReceiptStatus.Name));
             CreateMap<StoreReceiptGood, StoreReceiptGoodDto>()
                 .ForMember(x => x.CommodityName, o => o.MapFrom(x => x.Commodity.Name))
                 .ForMember(x => x.HsCode, o => o.MapFrom(x => x.Commodity.HsCode))

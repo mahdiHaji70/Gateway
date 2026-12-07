@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using TDM.Application.Common.Models;
@@ -8,6 +8,9 @@ namespace TDM.Application.Common.Interfaces
 {
     public interface IStoreReceiptHeadRepository:IRepository<StoreReceiptHead>
     {
+        Task<List<StoreReceiptHead>> GetParentsAsync(
+            string terminalCode, IEnumerable<string> receiptNos,
+            CancellationToken cancellationToken = default);
         Task<bool> ExistsByIpasStoreReceiptNoAsync(string ipasStoreReceiptNo, CancellationToken cancellationToken = default);
         Task<PagedResult<StoreReceiptHead>?> GetPagedFilteredAsync(
             int pageNumber, int pageSize, string? search, DateTime? dateFrom, DateTime? dateTo,

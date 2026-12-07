@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using TDM.Application.Doc.IssueRequestStoreReceipt.Queries.GetIssueRequestByStorageAgreementNo;
@@ -16,8 +16,14 @@ namespace TDM.Infrastructure.Integrations.Mapper
             if (dto == null)
                 return null;
 
+            var status = MapStatus(dto.CreationOperationType);
+
             return new StoreReceiptHeadDto
             {
+                StoreReceiptStatusId = status.Id,
+                StoreReceiptStatusCode = status.Code,
+                StoreReceiptStatusName = dto.CreationOperationTypeName ?? status.Name,
+                SourceWarehouseReceiptNos = dto.SourceWarehouseReceiptNos,
                 IPASStoreReceiptId = dto.Id,
                 TerminalCode = dto.terminalCode,
                 IPASStoreReceiptNo = dto.No,
@@ -42,6 +48,20 @@ namespace TDM.Infrastructure.Integrations.Mapper
                 StoreReceiptContainers = MapContainers(dto)
             };
 
+        }
+
+        private static (Guid Id, string Code, string Name) MapStatus(int? operationType)
+        {
+            return (StoreReceiptCreationOperationType)(operationType ?? 0) switch
+            {
+                StoreReceiptCreationOperationType.None => (StoreReceiptStatuses.Active, "TDM_ACTIVE", "فعال"),
+                StoreReceiptCreationOperationType.OwnerRequest => (StoreReceiptStatuses.Renamed, "TDM_RENAMED", "تغییر نام یافته"),
+                StoreReceiptCreationOperationType.ForwarderProcess => (StoreReceiptStatuses.Forwarded, "TDM_FORWARDED", "فورواردری شده"),
+                StoreReceiptCreationOperationType.TransferDocument => (StoreReceiptStatuses.Transferred, "TDM_TRANSFERRED", "صلح‌نامه شده"),
+                StoreReceiptCreationOperationType.Consolidation => (StoreReceiptStatuses.Consolidated, "TDM_CONSOLIDATED", "تجمیع شده"),
+                StoreReceiptCreationOperationType.Splitting => (StoreReceiptStatuses.Split, "TDM_SPLIT", "تفکیک شده"),
+                _ => (Guid.Empty, string.Empty, string.Empty)
+            };
         }
 
         private static List<StoreReceiptGoodDto> MapGoods(IpasStoreReceiptResponseDto dto)

@@ -1,8 +1,9 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using TDM.Domain.Enums;
 using TDM.Domain.Entities;
 
 namespace TDM.Infrastructure.Persistence.Configurations
@@ -13,6 +14,11 @@ namespace TDM.Infrastructure.Persistence.Configurations
         public void Configure(EntityTypeBuilder<StoreReceiptHead> builder)
         {
             builder.ToTable("StoreReceiptHeads", schema: "doc");
+
+            builder.Property(x => x.StoreReceiptStatusId).HasDefaultValue(StoreReceiptStatuses.Active);
+            builder.HasOne(x => x.StoreReceiptStatus)
+                .WithMany(x => x.StoreReceiptStatusStoreReceiptHeads)
+                .HasForeignKey(x => x.StoreReceiptStatusId).OnDelete(DeleteBehavior.Restrict);
 
             builder.HasKey(x => x.Id);
 

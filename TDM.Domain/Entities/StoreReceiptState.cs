@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Xml.Linq;
@@ -12,6 +12,8 @@ namespace TDM.Domain.Entities
         public string Name { get; private set; }
         public string Code { get; private set; }
         public ICollection<StoreReceiptHead> StoreReceiptStateStoreReceiptHeads { get; private set; } = new List<StoreReceiptHead>();
+
+        public ICollection<StoreReceiptHead> StoreReceiptStatusStoreReceiptHeads { get; private set; } = new List<StoreReceiptHead>();
 
         public StoreReceiptState(string name, string code) => SetProperty(name, code);
 
