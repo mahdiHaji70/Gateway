@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using TDM.Application.Common.Models;
+using TDM.Application.Doc.StoreExitDocuments.DTOs;
 using TDM.Domain.Entities;
 
 namespace TDM.Application.Common.Interfaces
@@ -15,7 +16,7 @@ namespace TDM.Application.Common.Interfaces
         Task<PagedResult<StoreReceiptHead>?> GetPagedFilteredAsync(
             int pageNumber, int pageSize, string? search, DateTime? dateFrom, DateTime? dateTo,
             Guid? consigneeId, Guid? consigneeRepId, Guid? trafficId, Guid? cargoTypeId, string? arrivalTypeCode);
-        Task<PagedResult<StoreReceiptHead>> GetForStoreExitLookupAsync(
+        Task<PagedResult<StoreExitReceiptLookupDto>> GetForStoreExitLookupAsync(
             string terminalCode,
             string? search,
             int pageNumber,

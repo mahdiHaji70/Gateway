@@ -54,7 +54,7 @@ export class StoreExitDocumentComponent {
           items.map(item => [item.id, item] as const));
         this.storeReceiptOptions = items.map(item => {
           const reference = item.ipasDeclarationNo || item.voyageNoticeNo;
-          const label = [item.ipasStoreReceiptNo, reference, item.consigneeName]
+          const label = [item.ipasStoreReceiptNo, item.consigneeName]
             .filter(Boolean)
             .join(' / ');
           return new DropdownOption(item.id, label || item.id);

@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Text;
 using TDM.Application.Common.Interfaces;
 using TDM.Application.Common.Models;
+using TDM.Application.Doc.StoreExitDocuments.DTOs;
 using TDM.Domain.Entities;
 
 namespace TDM.Infrastructure.Persistence.Repositories
@@ -111,7 +112,7 @@ namespace TDM.Infrastructure.Persistence.Repositories
             { Items = items, TotalCount = totalCount, PageNumber = pageNumber, PageSize = pageSize };
         }
 
-        public async Task<PagedResult<StoreReceiptHead>> GetForStoreExitLookupAsync(
+        public async Task<PagedResult<StoreExitReceiptLookupDto>> GetForStoreExitLookupAsync(
             string terminalCode,
             string? search,
             int pageNumber,
@@ -120,12 +121,7 @@ namespace TDM.Infrastructure.Persistence.Repositories
         {
             IQueryable<StoreReceiptHead> query = _dbSet
                 .AsNoTracking()
-                .Where(x => x.TerminalCode == terminalCode)
-                .Include(x => x.Consignee)
-                .Include(x => x.ArrivalType)
-                .Include(x => x.CargoType)
-                .Include(x => x.Declaration)
-                .Include(x => x.ManifestItem);
+                .Where(x => x.TerminalCode == terminalCode);
 
             if (!string.IsNullOrWhiteSpace(search))
             {
@@ -139,14 +135,52 @@ namespace TDM.Infrastructure.Persistence.Repositories
             }
 
             var totalCount = await query.CountAsync(cancellationToken);
-            var items = await query
+            var pagedReceipts = query
                 .OrderByDescending(x => x.IssueDate)
                 .ThenByDescending(x => x.CreatedAt)
                 .Skip((pageNumber - 1) * pageSize)
-                .Take(pageSize)
+                .Take(pageSize);
+
+            var pageReceiptIds = pagedReceipts.Select(receipt => receipt.Id);
+            var storeNamesByReceipt = _context.Set<StoreReceiptOperation>()
+                .AsNoTracking()
+                .Where(operation => pageReceiptIds.Contains(operation.StoreReceiptHeadId))
+                .Select(operation => new
+                {
+                    operation.StoreReceiptHeadId,
+                    StoreName = operation.Store.Name
+                })
+                .Distinct()
+                .GroupBy(operation => operation.StoreReceiptHeadId)
+                .Select(group => new
+                {
+                    StoreReceiptHeadId = group.Key,
+                    StoreNames = string.Join(", ", group.Select(operation => operation.StoreName))
+                });
+
+            var items = await (
+                from receipt in pagedReceipts
+                join storeGroup in storeNamesByReceipt
+                    on receipt.Id equals storeGroup.StoreReceiptHeadId into receiptStores
+                from storeNames in receiptStores.DefaultIfEmpty()
+                select new StoreExitReceiptLookupDto
+                {
+                    Id = receipt.Id,
+                    IpasStoreReceiptId = receipt.IPASStoreReceiptId,
+                    IpasStoreReceiptNo = receipt.IPASStoreReceiptNo,
+                    ArrivalTypeCode = receipt.ArrivalType.Code,
+                    ArrivalTypeName = receipt.ArrivalType.Name,
+                    ConsigneeName = receipt.Consignee.Name,
+                    StoreNames = storeNames == null ? null : storeNames.StoreNames,
+                    CargoTypeName = receipt.CargoType.Name,
+                    IpasDeclarationNo = receipt.Declaration == null
+                        ? null
+                        : receipt.Declaration.IpasDeclarationNo,
+                    VoyageNoticeNo = receipt.VoyageNoticeNo
+                })
                 .ToListAsync(cancellationToken);
 
-            return new PagedResult<StoreReceiptHead>
+            return new PagedResult<StoreExitReceiptLookupDto>
             {
                 Items = items,
                 TotalCount = totalCount,

@@ -8,6 +8,7 @@ namespace TDM.Application.Doc.StoreExitDocuments.DTOs
         public string ArrivalTypeCode { get; set; } = string.Empty;
         public string ArrivalTypeName { get; set; } = string.Empty;
         public string? ConsigneeName { get; set; }
+        public string? StoreNames { get; set; }
         public string? CargoTypeName { get; set; }
         public string? IpasDeclarationNo { get; set; }
         public string? VoyageNoticeNo { get; set; }
