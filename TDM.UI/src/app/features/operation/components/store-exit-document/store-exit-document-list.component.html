@@ -1,0 +1,97 @@
+<p-toolbar styleClass="mb-4 menu-list-toolbar">
+  <ng-template pTemplate="left">
+    <p-button severity="success" [label]="'common.new' | translate" icon="pi pi-plus" (onClick)="onAdd()" />
+    <p-button severity="info" class="ml-2" [label]="'common.refresh' | translate" icon="pi pi-refresh"
+      (onClick)="loadDocuments()" />
+    <p-button severity="secondary" class="ml-2"
+      [label]="(showFilters ? 'common.hideFilters' : 'common.filters') | translate"
+      [icon]="showFilters ? 'pi pi-filter-slash' : 'pi pi-filter'" (onClick)="toggleFilters()" />
+  </ng-template>
+  <ng-template pTemplate="right">
+    <input type="text" class="p-inputtext p-component" [formControl]="filtersForm.controls.search"
+      [placeholder]="'common.search' | translate" (keyup.enter)="applyFilters()" />
+    <p-button severity="secondary" [label]="'common.search' | translate" icon="pi pi-search"
+      (onClick)="applyFilters()" />
+  </ng-template>
+</p-toolbar>
+
+<div *ngIf="showFilters" class="group-box mb-3">
+  <div class="grid p-fluid">
+    <div class="col-12 md:col-6 lg:col-4">
+      <app-input [formGroup]="filtersForm" [controlName]="'search'" [labelKey]="'common.search'"></app-input>
+      <small class="text-secondary">{{ 'storeExitDocument.searchHint' | translate }}</small>
+    </div>
+    <div class="col-12 md:col-6 lg:col-4">
+      <app-calender [formGroup]="filtersForm" [controlName]="'dateFrom'" [labelKey]="'fields.dateFrom'"></app-calender>
+    </div>
+    <div class="col-12 md:col-6 lg:col-4">
+      <app-calender [formGroup]="filtersForm" [controlName]="'dateTo'" [labelKey]="'fields.dateTo'"></app-calender>
+    </div>
+    <div class="col-12 md:col-6 lg:col-4">
+      <app-drop-down [options]="storeReceiptOptions" [formGroup]="filtersForm" [controlName]="'storeReceipt'"
+        [labelKey]="'fields.storeReceipt'" (filterChange)="loadStoreReceipts($event)"></app-drop-down>
+    </div>
+    <div class="col-12 md:col-6 lg:col-4">
+      <app-drop-down [options]="stateOptions" [formGroup]="filtersForm" [controlName]="'state'"
+        [labelKey]="'common.status'" (filterChange)="loadStates($event)"></app-drop-down>
+    </div>
+    <div class="col-12 flex justify-content-end gap-2">
+      <button pButton type="button" [label]="'common.clear' | translate" icon="pi pi-times"
+        severity="secondary" (click)="clearFilters()"></button>
+      <button pButton type="button" [label]="'common.applyFilters' | translate" icon="pi pi-filter"
+        (click)="applyFilters()"></button>
+    </div>
+  </div>
+</div>
+
+<p-table [value]="documents" styleClass="p-datatable-gridlines"
+  [lazy]="true" [paginator]="true" [rows]="pageSize" [totalRecords]="totalRecords"
+  [rowsPerPageOptions]="[10, 20, 50]" [loading]="isLoading" (onLazyLoad)="onPageChange($event)">
+  <ng-template pTemplate="header">
+    <tr>
+      <th>{{ 'storeExitDocument.serial' | translate }}</th>
+      <th>{{ 'fields.storeReceipt' | translate }}</th>
+      <th>{{ 'fields.vehicleNumber' | translate }}</th>
+      <th>{{ 'fields.date' | translate }}</th>
+      <th>{{ 'fields.packNb' | translate }}</th>
+      <th>{{ 'fields.weight' | translate }}</th>
+      <th>{{ 'common.status' | translate }}</th>
+      <th>{{ 'common.actions' | translate }}</th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-document>
+    <tr>
+      <td>{{ document.serial }}</td>
+      <td>{{ document.ipasStoreReceiptNo }}</td>
+      <td>{{ document.vehicleNumber }}</td>
+      <td>{{ document.issueDate | date:'yyyy/MM/dd HH:mm' }}</td>
+      <td>{{ document.packNb }}</td>
+      <td>{{ document.weight }}</td>
+      <td>
+        <span class="state-pill" [ngClass]="'state-' + document.stateCode.toLowerCase()">
+          {{ ('storeExitDocument.states.' + document.stateCode) | translate }}
+        </span>
+        <small *ngIf="document.ipasDeliverySerialNo" class="ipas-serial">
+          {{ 'storeExitDocument.ipasSerial' | translate }}: {{ document.ipasDeliverySerialNo }}
+        </small>
+      </td>
+      <td class="actions-cell">
+        <button *ngIf="document.stateCode === 'Issued'" pButton type="button" icon="pi pi-check"
+          class="p-button-rounded p-button-text p-button-success"
+          [title]="'storeExitDocument.validate' | translate" (click)="onValidate(document)"></button>
+        <button *ngIf="canSendToIpas(document)" pButton type="button" icon="pi pi-send"
+          class="p-button-rounded p-button-text p-button-info"
+          [title]="'storeExitDocument.sendToIpas' | translate" (click)="sendToIpas(document)"></button>
+        <button *ngIf="canCancel(document)" pButton type="button" icon="pi pi-ban"
+          class="p-button-rounded p-button-text p-button-danger"
+          [title]="'storeExitDocument.cancel' | translate" (click)="cancel(document)"></button>
+      </td>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="emptymessage">
+    <tr><td colspan="8">{{ 'common.noRecords' | translate }}</td></tr>
+  </ng-template>
+</p-table>
+
+<p-toast />
+<p-confirmDialog />

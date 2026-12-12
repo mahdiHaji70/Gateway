@@ -36,6 +36,7 @@ export class ApiEndpoints {
   public static readonly Operation_Aggregation = `${this.BASE_URL}/OperationAggregation`;    
   public static readonly Store_Receipt_Request = `${this.BASE_URL}/StoreReceiptRequest`;    
   public static readonly Store_Receipt = `${this.BASE_URL}/StoreReceipt`;    
+  public static readonly Store_Exit_Documents = `${this.BASE_URL}/StoreExitDocuments`;
   public static readonly Stuff = `${this.BASE_URL}/Stuff`; 
   public static readonly LoadingPermit = `${this.BASE_URL}/LoadingPermits`;
   public static readonly VesselLoadingPermit = `${this.BASE_URL}/VesselLoadingPermits`; 

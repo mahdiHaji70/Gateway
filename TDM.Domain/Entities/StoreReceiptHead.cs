@@ -11,6 +11,7 @@ namespace TDM.Domain.Entities
         private readonly List<StoreReceiptGood> _storeReceiptGoods = [];
         private readonly List<StoreReceiptContainer> _storeReceiptContainers = [];
         private readonly List<StoreReceiptOperation> _storeReceiptOperations = [];
+        private readonly List<StoreExitDocument> _storeExitDocuments = [];
 
         public Guid IPASStoreReceiptId { get; private set; }
         public string TerminalCode { get; private set; }
@@ -44,6 +45,9 @@ namespace TDM.Domain.Entities
 
         public IReadOnlyCollection<StoreReceiptOperation> StoreReceiptOperations
             => _storeReceiptOperations.AsReadOnly();
+
+        public IReadOnlyCollection<StoreExitDocument> StoreExitDocuments
+            => _storeExitDocuments.AsReadOnly();
 
         protected StoreReceiptHead()
         {

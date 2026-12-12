@@ -24,6 +24,9 @@ import { VesselDischargeListComponent } from './components/vessel-discharge/vess
 import { SendVesselDischargeComponent } from './components/vessel-discharge/send-vessel-discharge/send-vessel-discharge.component';
 import { LoadingPermitComponent } from './components/loading-permit/loading-permit.component';
 import { VesselLoadingPermitComponent } from './components/vessel-loading-permit/vessel-loading-permit.component';
+import { StoreExitDocumentComponent } from './components/store-exit-document/store-exit-document.component';
+import { StoreExitDocumentListComponent } from './components/store-exit-document/store-exit-document-list.component';
+import { ValidateStoreExitDocumentComponent } from './components/store-exit-document/validate-store-exit-document.component';
 
 const routes: Routes = [  
   { path: 'gate-in-list', component: GateInListComponent},
@@ -65,6 +68,9 @@ const routes: Routes = [
   { path: 'exit-from-store/:id', component: ExitFromStoreComponent},
   
   { path: 'send-discharge', component: SendDischargeComponent},
+  { path: 'store-exit-document/new', component: StoreExitDocumentComponent},
+  { path: 'store-exit-document/validate/:id', component: ValidateStoreExitDocumentComponent},
+  { path: 'store-exit-document', component: StoreExitDocumentListComponent},
   { path: 'loading-permit/:id/:srNo', component: LoadingPermitComponent},
   { path: 'vessel-loading-permit/:id/:srNo', component: VesselLoadingPermitComponent},
 ];

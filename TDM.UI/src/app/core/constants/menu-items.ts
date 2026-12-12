@@ -4,6 +4,7 @@ export const MenuLabelKeys: Record<string, string> = {
     Operation: 'menu.operation',
     Discharge: 'menu.discharge',
     'Vessel Discharge': 'menu.vesselDischarge',
+    'Store Exit Document': 'menu.storeExitDocument',
     Document: 'menu.document',
     Manifest: 'menu.manifest',
     Declaration: 'menu.declaration',
@@ -24,6 +25,7 @@ export const MenuLabelKeys: Record<string, string> = {
     Terminal: 'menu.terminal',
     'User Terminal': 'menu.userTerminal',
     'Operation Type': 'menu.operationType',
+    'Store Exit Document State': 'menu.storeExitDocumentState',
     Service: 'menu.service'
 };
 
@@ -43,6 +45,7 @@ export const MenuItems = [
             // { label: 'Weigh Bridge', path: 'operation/weigh-bridge-list' },
              { label: 'Discharge', path: 'operation/discharge-list' },
              { label: 'Vessel Discharge', path: 'operation/vessel-discharge-list' },
+             { label: 'Store Exit Document', path: 'operation/store-exit-document' },
             // { label: 'Operation Planning', path: 'operation/operation-planning-list' },
             // { label: 'Operation Aggregation', path: 'operation/operation-aggregation-list' },
             // { label: 'Change Package', path: 'operation/change-package' },
@@ -82,6 +85,7 @@ export const MenuItems = [
             { label: 'Terminal', path: 'terminal-list' },
             { label: 'User Terminal', path: 'user-terminal-list' },
             { label: 'Operation Type', path: 'operation-type-list' },
+            { label: 'Store Exit Document State', path: 'store-exit-document-state-list' },
             { label: 'Service', path: 'service-list' },
             //{ label: 'Container Size', path: 'container-size-list' },
             //{ label: 'Terminal', path: 'terminal-list' },

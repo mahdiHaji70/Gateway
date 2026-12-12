@@ -52,6 +52,9 @@ import { VesselLoadingPermitComponent } from './components/vessel-loading-permit
 import { VesselLoadingPermitService } from './services/vessel-loading-permit.service';
 import { BasicInformationService } from '../basic-information/services/basic-information.service';
 import { I18nModule } from '../../core/i18n/i18n.module';
+import { StoreExitDocumentComponent } from './components/store-exit-document/store-exit-document.component';
+import { StoreExitDocumentListComponent } from './components/store-exit-document/store-exit-document-list.component';
+import { ValidateStoreExitDocumentComponent } from './components/store-exit-document/validate-store-exit-document.component';
 
 @NgModule({
   declarations: [    
@@ -78,7 +81,10 @@ import { I18nModule } from '../../core/i18n/i18n.module';
     VesselDischargeListComponent,
     SendVesselDischargeComponent,
     LoadingPermitComponent,
-    VesselLoadingPermitComponent
+    VesselLoadingPermitComponent,
+    StoreExitDocumentComponent,
+    StoreExitDocumentListComponent,
+    ValidateStoreExitDocumentComponent
   ],
   imports: [
     CommonModule,

@@ -12,6 +12,12 @@ namespace TDM.Application.Common.Interfaces
         Task<PagedResult<StoreReceiptHead>?> GetPagedFilteredAsync(
             int pageNumber, int pageSize, string? search, DateTime? dateFrom, DateTime? dateTo,
             Guid? consigneeId, Guid? consigneeRepId, Guid? trafficId, Guid? cargoTypeId, string? arrivalTypeCode);
+        Task<PagedResult<StoreReceiptHead>> GetForStoreExitLookupAsync(
+            string terminalCode,
+            string? search,
+            int pageNumber,
+            int pageSize,
+            CancellationToken cancellationToken = default);
         Task<StoreReceiptHead?> GetForAllocationAsync(Guid id);
     }
 }

@@ -22,6 +22,19 @@ namespace TDM.Infrastructure.Persistence.Configurations
             builder.Property(x => x.VehicleNumber)
                 .HasMaxLength(100)
                 .IsRequired();
+
+            builder.HasOne(x => x.StoreReceiptHead)
+                .WithMany(x => x.StoreExitDocuments)
+                .HasForeignKey(x => x.StoreReceiptHeadId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            builder.HasOne(x => x.StoreExitDocumentState)
+                .WithMany(x => x.StoreExitDocuments)
+                .HasForeignKey(x => x.StoreExitDocumentStateId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            builder.HasIndex(x => x.StoreReceiptHeadId);
+            builder.HasIndex(x => x.StoreExitDocumentStateId);
         }
     }
 }

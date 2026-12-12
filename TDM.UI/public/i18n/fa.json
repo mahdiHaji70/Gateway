@@ -20,6 +20,8 @@
     "signOut": "خروج"
   },
   "menu": {
+    "storeExitDocumentState": "وضعیت سند خروج انبار",
+    "storeExitDocument": "سند خروج از انبار",
     "welcome": "خوش آمدید",
     "user": "کاربر",
     "dashboard": "پیشخوان",
@@ -57,6 +59,11 @@
   "common": {
     "new": "جدید",
     "refresh": "به‌روزرسانی",
+    "back": "بازگشت",
+    "cancel": "انصراف",
+    "status": "وضعیت",
+    "loading": "در حال بارگذاری...",
+    "noRecords": "رکوردی یافت نشد.",
     "filters": "فیلترها",
     "hideFilters": "بستن فیلترها",
     "search": "جستجو",
@@ -85,6 +92,8 @@
     "recordDeleted": "رکورد حذف شد"
   },
   "fields": {
+    "storeReceipt": "قبض انبار",
+    "loadingPermit": "مجوز بارگیری",
     "number": "شماره",
     "date": "تاریخ",
     "dateFrom": "از تاریخ",
@@ -262,6 +271,39 @@
     "ipasNo": "شماره آیپس",
     "issueReceipt": "صدور قبض انبار",
     "searchHint": "جستجو بر اساس شماره رسید، اعلامیه سفر یا شماره اظهارنامه آیپس."
+  },
+  "storeExitDocument": {
+    "searchHint": "جستجو بر اساس شماره سند خروج، وسیله نقلیه، شماره قبض، شماره اظهارنامه یا شماره اعلامیه سفر.",
+    "title": "سند خروج از انبار",
+    "create": "ثبت سند خروج",
+    "createdSuccessfully": "سند خروج از انبار با موفقیت ثبت شد.",
+    "serial": "شماره سند خروج",
+    "validateTitle": "معتبرسازی سند خروج از انبار",
+    "validate": "معتبرسازی",
+    "validatedSuccessfully": "سند خروج از انبار با موفقیت معتبر شد.",
+    "onlyIssuedCanBeValidated": "فقط اسناد صادرشده قابل معتبرسازی هستند.",
+    "cancel": "ابطال سند",
+    "cancelTitle": "ابطال سند خروج از انبار",
+    "cancelConfirm": "آیا این سند خروج ابطال شود؟ ظرفیت تخلیه تخصیص‌یافته به آن آزاد می‌شود.",
+    "cancelledSuccessfully": "سند خروج از انبار با موفقیت ابطال شد.",
+    "sendToIpas": "ارسال به آیپس",
+    "sendTitle": "ارسال سند خروج به آیپس",
+    "sendConfirm": "این سند خروج معتبرشده به آیپس ارسال شود؟",
+    "sentSuccessfully": "سند خروج با موفقیت به آیپس ارسال شد.",
+    "sendFailed": "ارسال سند خروج به آیپس انجام نشد.",
+    "ipasSerial": "شماره آیپس",
+    "states": {
+      "Issued": "صادرشده",
+      "Validated": "معتبر",
+      "Cancelled": "ابطال‌شده"
+    },
+    "exitDirection": "مسیر خروج",
+    "vesselExit": "خروج از راه دریا",
+    "landExit": "خروج از راه خشکی",
+    "loadingPermits": "در حال دریافت مجوزهای تأییدشده...",
+    "noApprovedPermits": "مجوز بارگیری تأییدشده‌ای برای این قبض انبار وجود ندارد.",
+    "unsupportedArrivalType": "نوع ورود این قبض انبار پشتیبانی نمی‌شود.",
+    "missingIpasReceiptId": "شناسه قبض آیپس برای قبض انبار انتخاب‌شده وجود ندارد."
   },
   "sync": {
     "title": "یکپارچه‌سازی‌های همگام‌سازی درگاه",

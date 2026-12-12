@@ -97,6 +97,50 @@ namespace TDM.Infrastructure.Persistence.Repositories
             { Items = items, TotalCount = totalCount, PageNumber = pageNumber, PageSize = pageSize };
         }
 
+        public async Task<PagedResult<StoreReceiptHead>> GetForStoreExitLookupAsync(
+            string terminalCode,
+            string? search,
+            int pageNumber,
+            int pageSize,
+            CancellationToken cancellationToken = default)
+        {
+            IQueryable<StoreReceiptHead> query = _dbSet
+                .AsNoTracking()
+                .Where(x => x.TerminalCode == terminalCode)
+                .Include(x => x.Consignee)
+                .Include(x => x.ArrivalType)
+                .Include(x => x.CargoType)
+                .Include(x => x.Declaration)
+                .Include(x => x.ManifestItem);
+
+            if (!string.IsNullOrWhiteSpace(search))
+            {
+                var term = search.Trim();
+                query = query.Where(x => x.IPASStoreReceiptNo.Contains(term)
+                    || x.VoyageNoticeNo.Contains(term)
+                    || (x.Declaration != null
+                        && x.Declaration.IpasDeclarationNo != null
+                        && x.Declaration.IpasDeclarationNo.Contains(term))
+                    || (x.ManifestItem != null && x.ManifestItem.ManifestNo.Contains(term)));
+            }
+
+            var totalCount = await query.CountAsync(cancellationToken);
+            var items = await query
+                .OrderByDescending(x => x.IssueDate)
+                .ThenByDescending(x => x.CreatedAt)
+                .Skip((pageNumber - 1) * pageSize)
+                .Take(pageSize)
+                .ToListAsync(cancellationToken);
+
+            return new PagedResult<StoreReceiptHead>
+            {
+                Items = items,
+                TotalCount = totalCount,
+                PageNumber = pageNumber,
+                PageSize = pageSize
+            };
+        }
+
         public async override Task<StoreReceiptHead?> GetAsync(Guid id)
         {
             return await _dbSet

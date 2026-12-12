@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using TDM.Application.Common.Interfaces;
 using TDM.Application.Common.Models;
-using TDM.Application.Doc.StoreReceipts.Commands.CreateStoreExitDocument;
+using TDM.Application.Doc.StoreExitDocuments.Commands.ValidateStoreExitDocument;
 using TDM.Domain.Entities;
 using TDM.Domain.Enums;
 
@@ -41,13 +41,16 @@ namespace TDM.Infrastructure.Persistence.Repositories
 
             var exitOperationTypeCode = OperationTypeCode.EFS.ToString();
             var exitServiceCode = ServiceCode.STRG.ToString();
+            var validatedStateCode = StoreExitDocumentStateCode.Validated.ToString();
 
             var previousExitRows = await _dbSet
                 .AsNoTracking()
                 .Where(x => x.ParentId.HasValue
                     && dischargeOperationIds.Contains(x.ParentId.Value)
                     && x.OperationType.Code == exitOperationTypeCode
-                    && x.Service.Code == exitServiceCode)
+                    && x.Service.Code == exitServiceCode
+                    && x.StoreExitDocument != null
+                    && x.StoreExitDocument.StoreExitDocumentState.Code == validatedStateCode)
                 .Select(x => new
                 {
                     ParentId = x.ParentId!.Value,

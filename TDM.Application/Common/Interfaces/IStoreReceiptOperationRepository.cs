@@ -1,5 +1,5 @@
 using TDM.Domain.Entities;
-using TDM.Application.Doc.StoreReceipts.Commands.CreateStoreExitDocument;
+using TDM.Application.Doc.StoreExitDocuments.Commands.ValidateStoreExitDocument;
 
 namespace TDM.Application.Common.Interfaces
 {

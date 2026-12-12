@@ -1,0 +1,75 @@
+<div class="p-fluid p-formgrid grid">
+  <div class="col-12 group-box">
+    <p-toolbar styleClass="mb-4">
+      <ng-template pTemplate="left">
+        <span class="text-xl font-semibold">{{ 'storeExitDocument.title' | translate }}</span>
+      </ng-template>
+      <ng-template pTemplate="right">
+        <p-button severity="secondary" icon="pi pi-arrow-left"
+          [label]="'common.back' | translate" routerLink="/operation/store-exit-document" />
+      </ng-template>
+    </p-toolbar>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" ngNativeValidate>
+      <div class="grid">
+        <div class="col-12 md:col-6 lg:col-4">
+          <app-drop-down
+            [options]="storeReceiptOptions"
+            [formGroup]="form"
+            [controlName]="'storeReceipt'"
+            [labelKey]="'fields.storeReceipt'"
+            [required]="true"
+            (filterChange)="loadStoreReceipts($event)"
+            (selectionChange)="onStoreReceiptSelected($event)">
+          </app-drop-down>
+        </div>
+
+        <div class="col-12 md:col-6 lg:col-4" *ngIf="selectedStoreReceipt">
+          <app-drop-down
+            [options]="permitOptions"
+            [formGroup]="form"
+            [controlName]="'loadingPermit'"
+            [labelKey]="'fields.loadingPermit'"
+            [required]="true"
+            (selectionChange)="onPermitSelected($event)">
+          </app-drop-down>
+          <small *ngIf="isLoadingPermits" class="text-secondary">
+            {{ 'storeExitDocument.loadingPermits' | translate }}
+          </small>
+          <small *ngIf="!isLoadingPermits && permitOptions.length === 0" class="text-secondary">
+            {{ 'storeExitDocument.noApprovedPermits' | translate }}
+          </small>
+        </div>
+      </div>
+
+      <div *ngIf="selectedStoreReceipt" class="receipt-summary">
+        <span><strong>{{ 'fields.number' | translate }}:</strong> {{ selectedStoreReceipt.ipasStoreReceiptNo }}</span>
+        <span><strong>{{ 'fields.arrivalTypeName' | translate }}:</strong> {{ selectedStoreReceipt.arrivalTypeName }}</span>
+        <span *ngIf="selectedStoreReceipt.cargoTypeName"><strong>{{ 'fields.cargoTypeName' | translate }}:</strong> {{ selectedStoreReceipt.cargoTypeName }}</span>
+        <span *ngIf="exitDirectionKey"><strong>{{ 'storeExitDocument.exitDirection' | translate }}:</strong> {{ exitDirectionKey | translate }}</span>
+      </div>
+
+      <div class="grid mt-2">
+        <div class="col-12 sm:col-6 md:col-4 lg:col-3">
+          <app-input [formGroup]="form" [controlName]="'vehicleNumber'" [labelKey]="'fields.vehicleNumber'" [required]="true"></app-input>
+        </div>
+        <div class="col-12 sm:col-6 md:col-4 lg:col-3">
+          <app-calender [formGroup]="form" [controlName]="'date'" [labelKey]="'fields.date'" [required]="true" [showTime]="true"></app-calender>
+        </div>
+      </div>
+
+      <div class="col-12 md:col-6 lg:col-4 flex justify-self-center mt-3">
+        <button
+          pButton
+          type="submit"
+          [label]="'storeExitDocument.create' | translate"
+          icon="pi pi-check"
+          [loading]="isSaving"
+          [disabled]="form.invalid || !selectedPermit || isLoadingPermits || isSaving">
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<p-toast />
