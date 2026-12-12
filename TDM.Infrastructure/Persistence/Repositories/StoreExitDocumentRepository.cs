@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using TDM.Application.Common.Interfaces;
 using TDM.Application.Common.Models;
+using TDM.Application.Doc.StoreExitDocuments.DTOs;
 using TDM.Domain.Entities;
 
 namespace TDM.Infrastructure.Persistence.Repositories
@@ -73,20 +74,59 @@ namespace TDM.Infrastructure.Persistence.Repositories
             };
         }
 
-        public Task<StoreExitDocument?> GetByIdForTerminalAsync(
+        public async Task<StoreExitDocumentDto?> GetByIdForTerminalAsync(
             Guid id,
             string terminalCode,
             CancellationToken cancellationToken = default)
         {
-            return _dbSet
+            var documentQuery = _dbSet
                 .AsNoTracking()
-                .Include(x => x.StoreExitDocumentState)
-                .Include(x => x.StoreReceiptHead).ThenInclude(x => x!.ArrivalType)
-                .Include(x => x.StoreReceiptHead).ThenInclude(x => x!.CargoType)
-                .Include(x => x.StoreReceiptOperations)
-                .FirstOrDefaultAsync(
-                    x => x.Id == id && x.StoreReceiptHead.TerminalCode == terminalCode,
-                    cancellationToken);
+                .Where(x => x.Id == id && x.StoreReceiptHead.TerminalCode == terminalCode);
+
+            var receiptIds = documentQuery.Select(document => document.StoreReceiptHeadId);
+            var storeNamesByReceipt = _context.Set<StoreReceiptOperation>()
+                .AsNoTracking()
+                .Where(operation => receiptIds.Contains(operation.StoreReceiptHeadId))
+                .Select(operation => new
+                {
+                    operation.StoreReceiptHeadId,
+                    StoreName = operation.Store.Name
+                })
+                .Distinct()
+                .GroupBy(operation => operation.StoreReceiptHeadId)
+                .Select(group => new
+                {
+                    StoreReceiptHeadId = group.Key,
+                    StoreNames = string.Join(", ", group.Select(operation => operation.StoreName))
+                });
+
+            return await (
+                from document in documentQuery
+                join storeGroup in storeNamesByReceipt
+                    on document.StoreReceiptHeadId equals storeGroup.StoreReceiptHeadId into receiptStores
+                from storeNames in receiptStores.DefaultIfEmpty()
+                select new StoreExitDocumentDto
+                {
+                    Id = document.Id,
+                    Serial = document.Serial,
+                    VehicleNumber = document.VehicleNumber,
+                    IssueDate = document.IssueDate,
+                    LoadingPermitId = document.LoadingPermitId,
+                    StoreReceiptId = document.StoreReceiptHeadId,
+                    IpasStoreReceiptNo = document.StoreReceiptHead.IPASStoreReceiptNo,
+                    StoreNames = storeNames == null ? null : storeNames.StoreNames,
+                    ArrivalTypeCode = document.StoreReceiptHead.ArrivalType.Code,
+                    ArrivalTypeName = document.StoreReceiptHead.ArrivalType.Name,
+                    CargoTypeId = document.StoreReceiptHead.CargoTypeId,
+                    CargoTypeName = document.StoreReceiptHead.CargoType.Name,
+                    StateCode = document.StoreExitDocumentState.Code,
+                    StateName = document.StoreExitDocumentState.Name,
+                    PackNb = document.StoreReceiptOperations.Sum(operation => operation.PackNb),
+                    Weight = document.StoreReceiptOperations.Sum(operation => operation.Weight),
+                    IpasDeliveryId = document.IpasDeliveryId,
+                    IpasDeliverySerialNo = document.IpasDeliverySerialNo
+                })
+                .FirstOrDefaultAsync(cancellationToken);
         }
 
         public Task<StoreExitDocument?> GetForValidationAsync(

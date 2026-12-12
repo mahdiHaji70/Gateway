@@ -9,6 +9,7 @@ namespace TDM.Application.Doc.StoreExitDocuments.DTOs
         public Guid? LoadingPermitId { get; set; }
         public Guid? StoreReceiptId { get; set; }
         public string? IpasStoreReceiptNo { get; set; }
+        public string? StoreNames { get; set; }
         public string? ArrivalTypeCode { get; set; }
         public string? ArrivalTypeName { get; set; }
         public Guid? CargoTypeId { get; set; }

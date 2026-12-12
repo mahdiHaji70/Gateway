@@ -39,6 +39,7 @@ export interface StoreExitDocument {
   loadingPermitId?: string | null;
   storeReceiptId?: string | null;
   ipasStoreReceiptNo?: string | null;
+  storeNames?: string | null;
   arrivalTypeCode?: string | null;
   arrivalTypeName?: string | null;
   cargoTypeId?: string | null;

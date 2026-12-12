@@ -1,21 +1,12 @@
 <div class="p-fluid p-formgrid grid">
-  <div class="col-12 group-box">
-    <p-toolbar styleClass="mb-4">
-      <ng-template pTemplate="left">
-        <span class="text-xl font-semibold">{{ 'storeExitDocument.validateTitle' | translate }}</span>
-      </ng-template>
-      <ng-template pTemplate="right">
-        <button pButton type="button" severity="secondary" icon="pi pi-arrow-left"
-          [label]="'common.back' | translate" routerLink="/operation/store-exit-document"></button>
-      </ng-template>
-    </p-toolbar>
-
+  <div class="col-12 group-box">    
     <div *ngIf="isLoading" class="p-3">{{ 'common.loading' | translate }}</div>
 
     <ng-container *ngIf="document && !isLoading">
       <div class="document-summary">
         <span><strong>{{ 'storeExitDocument.serial' | translate }}:</strong> {{ document.serial }}</span>
         <span><strong>{{ 'fields.storeReceipt' | translate }}:</strong> {{ document.ipasStoreReceiptNo }}</span>
+        <span *ngIf="document.storeNames"><strong>{{ 'fields.storeName' | translate }}:</strong> {{ document.storeNames }}</span>
         <span><strong>{{ 'fields.vehicleNumber' | translate }}:</strong> {{ document.vehicleNumber }}</span>
         <span><strong>{{ 'fields.date' | translate }}:</strong> {{ document.issueDate | date:'yyyy/MM/dd HH:mm' }}</span>
         <span *ngIf="document.cargoTypeName"><strong>{{ 'fields.cargoTypeName' | translate }}:</strong> {{ document.cargoTypeName }}</span>

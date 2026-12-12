@@ -1,5 +1,6 @@
 using TDM.Domain.Entities;
 using TDM.Application.Common.Models;
+using TDM.Application.Doc.StoreExitDocuments.DTOs;
 
 namespace TDM.Application.Common.Interfaces
 {
@@ -15,7 +16,7 @@ namespace TDM.Application.Common.Interfaces
             Guid? storeReceiptId,
             Guid? stateId,
             CancellationToken cancellationToken = default);
-        Task<StoreExitDocument?> GetByIdForTerminalAsync(
+        Task<StoreExitDocumentDto?> GetByIdForTerminalAsync(
             Guid id,
             string terminalCode,
             CancellationToken cancellationToken = default);
