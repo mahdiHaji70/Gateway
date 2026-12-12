@@ -54,7 +54,7 @@ namespace TDM.Application.Doc.StoreReceipts.Commands.SendSeaExitDeliveryToIpas
             var response = await _externalService.SendSeaExitDeliveryToIpas(delivery, cancellationToken);
             if (response.IsSent)
             {
-                document.IpasDeliveryId = response.IpasDeliveryId;
+                document.SetIpasDelivery(response.IpasDeliveryId, null);
                 await _unitOfWork.SaveChangesAsync(cancellationToken);
             }
 

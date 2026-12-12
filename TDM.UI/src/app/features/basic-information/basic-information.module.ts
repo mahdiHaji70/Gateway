@@ -56,6 +56,8 @@ import { CargoTypeListComponent } from './components/cargo-type/cargo-type-list/
 import { UserTerminalComponent } from './components/user-terminal/user-terminal.component';
 import { UserTerminalListComponent } from './components/user-terminal/user-terminal-list/user-terminal-list.component';
 import { UserService } from './services/user.service';
+import { StoreExitDocumentStateComponent } from './components/store-exit-document-state/store-exit-document-state.component';
+import { StoreExitDocumentStateListComponent } from './components/store-exit-document-state/store-exit-document-state-list/store-exit-document-state-list.component';
 
 
 @NgModule({
@@ -101,7 +103,9 @@ import { UserService } from './services/user.service';
     CargoTypeComponent,
     CargoTypeListComponent,
     UserTerminalComponent,
-    UserTerminalListComponent
+    UserTerminalListComponent,
+    StoreExitDocumentStateComponent,
+    StoreExitDocumentStateListComponent
   ],
   imports: [
     CommonModule,

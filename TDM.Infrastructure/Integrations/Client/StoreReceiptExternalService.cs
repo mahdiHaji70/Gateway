@@ -1,6 +1,5 @@
-﻿using TDM.Application.Doc.StoreReceipts.Commands.SendVesselLoadingToIpas;
+using TDM.Application.Doc.StoreReceipts.Commands.SendVesselLoadingToIpas;
 using TDM.Application.Doc.StoreReceipts.Commands.SendSeaExitDeliveryToIpas;
-using TDM.Application.Doc.StoreReceipts.Commands.SendLandExitDeliveryToIpas;
 using TDM.Application.Common.Interfaces;
 using TDM.Application.Doc.StoreReceipts.Commands.SendIpasStoreAllocation;
 using TDM.Application.Doc.StoreReceipts.DTOs;
@@ -14,21 +13,22 @@ namespace TDM.Infrastructure.Integrations.Client
     public class StoreReceiptExternalService : IStoreReceiptExternalService
     {
         private readonly IRequestExecutor _requestExecutor;
+
         public StoreReceiptExternalService(IRequestExecutor requestExecutor)
         {
             _requestExecutor = requestExecutor;
         }
-        public async Task<List<StoreReceiptHeadDto>> GetStoreReceipts(string ipasDeclarationNo, CancellationToken cancellationToken)
+
+        public async Task<List<StoreReceiptHeadDto>> GetStoreReceipts(
+            string ipasDeclarationNo,
+            CancellationToken cancellationToken)
         {
-            var response = await _requestExecutor.GetAsync<List<IpasStoreReceiptResponseDto>>("TDM", "GetStoreReceiptByStorageAgreementNo",
-            new
-            {
-                storageAgreementNo = ipasDeclarationNo
-            });
+            var response = await _requestExecutor.GetAsync<List<IpasStoreReceiptResponseDto>>(
+                "TDM", "GetStoreReceiptByStorageAgreementNo",
+                new { storageAgreementNo = ipasDeclarationNo }, cancellationToken);
 
             ExternalResponseHelper.EnsureSuccess(response, "GetStoreReceiptByStorageAgreementNo");
-            var IpasStoreReceipts = StoreReceiptMapper.Map(response.Data!);
-            return IpasStoreReceipts;
+            return StoreReceiptMapper.Map(response.Data!);
         }
 
         public async Task<List<StoreReceiptHeadDto>> GetStoreReceiptByBillOfLadingId(
@@ -36,18 +36,12 @@ namespace TDM.Infrastructure.Integrations.Client
             CancellationToken cancellationToken = default)
         {
             var response = await _requestExecutor.GetAsync<List<IpasStoreReceiptResponseDto>>(
-                "TDM",
-                "GetStoreReceiptByBillOfLadingId",
-                new { billOfLadingId },
-                cancellationToken);
+                "TDM", "GetStoreReceiptByBillOfLadingId", new { billOfLadingId }, cancellationToken);
 
             ExternalResponseHelper.EnsureSuccess(response, "GetStoreReceiptByBillOfLadingId");
-
             var receipts = StoreReceiptMapper.Map(response.Data!);
             foreach (var receipt in receipts)
-            {
                 receipt.DeclarationId = null;
-            }
 
             return receipts;
         }
@@ -98,51 +92,27 @@ namespace TDM.Infrastructure.Integrations.Client
             return SendSeaExitDeliveryToIpasMapper.Map(response.Data, request.StoreExitDocumentId);
         }
 
-        public async Task<SendLandExitDeliveryToIpasResponse> SendLandExitDeliveryToIpas(
-            SendLandExitDeliveryToIpasRequest request,
-            CancellationToken cancellationToken = default)
-        {
-            var dto = SendLandExitDeliveryToIpasMapper.Map(request);
-
-            var response = await _requestExecutor.PostAsync<SendLandExitDeliveryResultDto>(
-                "PMO", "SendDelivery", dto, cancellationToken);
-
-            var result = new SendLandExitDeliveryToIpasResponse
-            {
-                StoreExitDocumentId = request.StoreExitDocumentId
-            };
-
-            if (!ExternalResponseHelper.TryEnsureSuccess(response, "Send IPAS Land Exit Delivery", out var errorMessage))
-            {
-                result.ErrorMessage = errorMessage;
-                return result;
-            }
-
-            return SendLandExitDeliveryToIpasMapper.Map(response.Data, request.StoreExitDocumentId);
-        }
-
         public async Task<SendIpasStoreAllocationResponse> SendIpasStoreAllocation(
             SendIpasStoreAllocationRequest request,
             CancellationToken cancellationToken = default)
         {
             var dto = SendStoreAllocationToIpasMapper.Map(request);
-
             var response = await _requestExecutor.PostAsync<bool>("PMO", "WReceiptsAllocation", dto, cancellationToken);
             if (!ExternalResponseHelper.TryEnsureSuccess(response, "Send IPAS Store Allocation", out var errorMessage))
-                return new()
+            {
+                return new SendIpasStoreAllocationResponse
                 {
                     StoreReceiptId = request.StoreReceiptId,
                     ErrorMessage = errorMessage,
                     IsSent = false
                 };
+            }
 
-            return new()
+            return new SendIpasStoreAllocationResponse
             {
                 StoreReceiptId = request.StoreReceiptId,
                 IsSent = response.Data
             };
         }
-
-
     }
 }

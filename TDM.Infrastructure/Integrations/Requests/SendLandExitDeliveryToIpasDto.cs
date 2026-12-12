@@ -1,4 +1,4 @@
-using TDM.Application.Doc.StoreReceipts.Commands.SendLandExitDeliveryToIpas;
+using TDM.Application.Doc.StoreExitDocuments.Commands.SendLandExitDeliveryToIpas;
 
 namespace TDM.Infrastructure.Integrations.Requests
 {

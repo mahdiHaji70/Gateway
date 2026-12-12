@@ -53,6 +53,8 @@ namespace TDM.Infrastructure
             services.AddScoped<IIssueRequestStoreReceiptExternalService, IssueRequestStoreReceiptExternalService>();
             services.AddScoped<IStoreReceiptHeadRepository, StoreReceiptHeadRepository>();
             services.AddScoped<IStoreExitDocumentRepository, StoreExitDocumentRepository>();
+            services.AddScoped<IStoreExitDocumentStateRepository, StoreExitDocumentStateRepository>();
+            services.AddScoped<IStoreExitDocumentExternalService, StoreExitDocumentExternalService>();
             services.AddScoped<IStoreReceiptGoodRepository, StoreReceiptGoodRepository>();
 
             services.AddScoped<IStoreReceiptOperationRepository, StoreReceiptOperationRepository>();

@@ -1,17 +1,15 @@
-﻿using TDM.Application.Doc.StoreReceipts.Commands.SendVesselLoadingToIpas;
+using TDM.Application.Doc.StoreReceipts.Commands.SendVesselLoadingToIpas;
 using TDM.Application.Doc.StoreReceipts.Commands.SendSeaExitDeliveryToIpas;
-using TDM.Application.Doc.StoreReceipts.Commands.SendLandExitDeliveryToIpas;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TDM.API.Common.Models;
 using TDM.Application.Doc.StoreReceipts.Commands.CreateStoreReceipt;
-using TDM.Application.Doc.StoreReceipts.Commands.CreateStoreExitDocument;
-using TDM.Application.Doc.StoreReceipts.Queries.GetStoreReceiptByStorageAgreementNo;
 using TDM.Application.Doc.StoreReceipts.Commands.SendIpasStoreAllocation;
-using TDM.Application.Doc.StoreReceipts.Queries.GetStoreReceipts;
-using TDM.Application.Doc.StoreReceipts.Queries.GetStoreReceiptWarehouses;
 using TDM.Application.Doc.StoreReceipts.Queries.GetStoreReceiptByBillOfLadingId;
+using TDM.Application.Doc.StoreReceipts.Queries.GetStoreReceiptByStorageAgreementNo;
+using TDM.Application.Doc.StoreReceipts.Queries.GetStoreReceiptWarehouses;
+using TDM.Application.Doc.StoreReceipts.Queries.GetStoreReceipts;
 
 namespace TDM.API.Controllers
 {
@@ -22,10 +20,12 @@ namespace TDM.API.Controllers
     public class StoreReceiptController : Controller
     {
         private readonly IMediator _mediator;
+
         public StoreReceiptController(IMediator mediator)
         {
             _mediator = mediator;
         }
+
         [HttpGet("storeReceipt-by-ipasDeclarationNo/{ipasDeclarationNo}")]
         public async Task<IActionResult> GetStoreReceiptByStorageAgreementNo(string ipasDeclarationNo)
         {
@@ -39,22 +39,13 @@ namespace TDM.API.Controllers
             CancellationToken cancellationToken)
         {
             var result = await _mediator.Send(
-                new GetStoreReceiptByBillOfLadingIdQuery(billOfLadingId),
-                cancellationToken);
-
+                new GetStoreReceiptByBillOfLadingIdQuery(billOfLadingId), cancellationToken);
             return Ok(ApiResponse.Success(result));
         }
 
         [HttpPost("create-storeReceipt")]
-        public async Task<IActionResult> CreateStoreReceipt(CreateStoreReceiptCommand command)
-        {
-            var result = await _mediator.Send(command);
-            return Ok(ApiResponse.Success(result));
-        }
-
-        [HttpPost("store-exit")]
-        public async Task<IActionResult> CreateStoreExitDocument(
-            CreateStoreExitDocumentCommand command,
+        public async Task<IActionResult> CreateStoreReceipt(
+            CreateStoreReceiptCommand command,
             CancellationToken cancellationToken)
         {
             var result = await _mediator.Send(command, cancellationToken);
@@ -74,10 +65,9 @@ namespace TDM.API.Controllers
             [FromQuery] Guid? cargoTypeId = null,
             [FromQuery] string? arrivalTypeCode = null)
         {
-            var result = await _mediator.Send(
-                new GetStoreReceiptsQuery(pageNumber, pageSize, search, dateFrom, dateTo,
-                    consigneeId, consigneeRepId, trafficId, cargoTypeId, arrivalTypeCode));
-
+            var result = await _mediator.Send(new GetStoreReceiptsQuery(
+                pageNumber, pageSize, search, dateFrom, dateTo,
+                consigneeId, consigneeRepId, trafficId, cargoTypeId, arrivalTypeCode));
             return Ok(ApiResponse.Success(result));
         }
 
@@ -111,17 +101,11 @@ namespace TDM.API.Controllers
             return Ok(ApiResponse.Success(result));
         }
 
-        [HttpPost("send-land-exit-delivery-to-ipas/{storeExitDocumentId:guid}")]
-        public async Task<IActionResult> SendLandExitDeliveryToIpas(Guid storeExitDocumentId, CancellationToken cancellationToken)
-        {
-            var result = await _mediator.Send(
-                new SendLandExitDeliveryToIpasCommand(storeExitDocumentId),
-                cancellationToken);
-            return Ok(ApiResponse.Success(result));
-        }
 
         [HttpPost("send-ipas-store-allocation/{storeReceiptId:guid}")]
-        public async Task<IActionResult> SendIpasStoreAllocation(Guid storeReceiptId, CancellationToken cancellationToken)
+        public async Task<IActionResult> SendIpasStoreAllocation(
+            Guid storeReceiptId,
+            CancellationToken cancellationToken)
         {
             var result = await _mediator.Send(new SendIpasStoreAllocationCommand(storeReceiptId), cancellationToken);
             return Ok(ApiResponse.Success(result));

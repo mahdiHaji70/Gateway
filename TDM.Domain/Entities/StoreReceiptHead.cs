@@ -13,6 +13,7 @@ namespace TDM.Domain.Entities
         private readonly List<StoreReceiptGood> _storeReceiptGoods = [];
         private readonly List<StoreReceiptContainer> _storeReceiptContainers = [];
         private readonly List<StoreReceiptOperation> _storeReceiptOperations = [];
+        private readonly List<StoreExitDocument> _storeExitDocuments = [];
 
         public string? SourceWarehouseReceiptNos { get; private set; }
         public Guid StoreReceiptStatusId { get; private set; } = StoreReceiptStatuses.Active;
@@ -51,6 +52,9 @@ namespace TDM.Domain.Entities
 
         public IReadOnlyCollection<StoreReceiptOperation> StoreReceiptOperations
             => _storeReceiptOperations.AsReadOnly();
+
+        public IReadOnlyCollection<StoreExitDocument> StoreExitDocuments
+            => _storeExitDocuments.AsReadOnly();
 
         protected StoreReceiptHead()
         {

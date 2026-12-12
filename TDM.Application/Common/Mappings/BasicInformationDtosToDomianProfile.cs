@@ -15,6 +15,7 @@ using TDM.Application.BasicInformation.Traffics.DTOs;
 using TDM.Application.BasicInformation.OperationTypes.DTOs;
 using TDM.Application.BasicInformation.Services.DTOs;
 using TDM.Application.BasicInformation.UsersTerminal.DTOs;
+using TDM.Application.BasicInformation.StoreExitDocumentStates.DTOs;
 using TDM.Application.Common.Models;
 using TDM.Application.Doc.DeclarationItems.DTOs;
 using TDM.Application.Doc.Declarations.DTOs;
@@ -23,6 +24,7 @@ using TDM.Application.Operation.TerminalDischarges.DTOs;
 using TDM.Application.Operation.TerminalDischarges.Queries.GetTerminalDischargeByDeclarationNo;
 using TDM.Application.Operation.VesselDischarges.DTOs;
 using TDM.Application.Doc.StoreReceipts.DTOs;
+using TDM.Application.Doc.StoreExitDocuments.DTOs;
 using TDM.Domain.Entities;
 
 namespace TDM.Application.Common.Mappings
@@ -42,6 +44,7 @@ namespace TDM.Application.Common.Mappings
             CreateMap<Voyage, VoyageDto>();
 
             CreateMap<OperationType, OperationTypeDto>();
+            CreateMap<StoreExitDocumentState, StoreExitDocumentStateDto>();
 
             CreateMap<Service, ServiceDto>();
 
@@ -96,6 +99,24 @@ namespace TDM.Application.Common.Mappings
                 .ForMember(x => x.ParentIds, o => o.MapFrom(x => x.Parents.Select(p => p.ParentStoreReceiptHeadId)))
                 .ForMember(x => x.StoreReceiptStatusCode, o => o.MapFrom(x => x.StoreReceiptStatus.Code))
                 .ForMember(x => x.StoreReceiptStatusName, o => o.MapFrom(x => x.StoreReceiptStatus.Name));
+            CreateMap<StoreReceiptHead, StoreExitReceiptLookupDto>()
+                .ForMember(dest => dest.ArrivalTypeCode, opt => opt.MapFrom(src => src.ArrivalType.Code))
+                .ForMember(dest => dest.ArrivalTypeName, opt => opt.MapFrom(src => src.ArrivalType.Name))
+                .ForMember(dest => dest.ConsigneeName, opt => opt.MapFrom(src => src.Consignee.Name))
+                .ForMember(dest => dest.CargoTypeName, opt => opt.MapFrom(src => src.CargoType.Name))
+                .ForMember(dest => dest.IpasDeclarationNo, opt => opt.MapFrom(src => src.Declaration == null ? null : src.Declaration.IpasDeclarationNo));
+            CreateMap<StoreExitDocument, StoreExitDocumentDto>()
+                .ForMember(dest => dest.StoreReceiptId, opt => opt.MapFrom(src => src.StoreReceiptHeadId))
+                .ForMember(dest => dest.IpasStoreReceiptNo, opt => opt.MapFrom(src => src.StoreReceiptHead == null ? null : src.StoreReceiptHead.IPASStoreReceiptNo))
+                .ForMember(dest => dest.ArrivalTypeCode, opt => opt.MapFrom(src => src.StoreReceiptHead == null ? null : src.StoreReceiptHead.ArrivalType.Code))
+                .ForMember(dest => dest.ArrivalTypeName, opt => opt.MapFrom(src => src.StoreReceiptHead == null ? null : src.StoreReceiptHead.ArrivalType.Name))
+                .ForMember(dest => dest.CargoTypeId, opt => opt.MapFrom(src => src.StoreReceiptHead == null ? (Guid?)null : src.StoreReceiptHead.CargoTypeId))
+                .ForMember(dest => dest.CargoTypeName, opt => opt.MapFrom(src => src.StoreReceiptHead == null ? null : src.StoreReceiptHead.CargoType.Name))
+                .ForMember(dest => dest.StateCode, opt => opt.MapFrom(src => src.StoreExitDocumentState.Code))
+                .ForMember(dest => dest.StateName, opt => opt.MapFrom(src => src.StoreExitDocumentState.Name))
+                .ForMember(dest => dest.PackNb, opt => opt.MapFrom(src => src.StoreReceiptOperations.Sum(operation => operation.PackNb)))
+                .ForMember(dest => dest.Weight, opt => opt.MapFrom(src => src.StoreReceiptOperations.Sum(operation => operation.Weight)));    
+                
             CreateMap<StoreReceiptGood, StoreReceiptGoodDto>()
                 .ForMember(x => x.CommodityName, o => o.MapFrom(x => x.Commodity.Name))
                 .ForMember(x => x.HsCode, o => o.MapFrom(x => x.Commodity.HsCode))

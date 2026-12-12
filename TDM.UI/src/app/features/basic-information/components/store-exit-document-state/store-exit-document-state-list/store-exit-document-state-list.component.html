@@ -1,0 +1,74 @@
+<p-toolbar styleClass="mb-4 basic-information-list-toolbar">
+  <ng-template pTemplate="left">
+    <p-button
+      severity="success"
+      [label]="'common.new' | translate"
+      icon="pi pi-plus"
+      class="mr-2"
+      (onClick)="onAdd()" />
+    <p-button
+      severity="info"
+      [label]="'common.refresh' | translate"
+      icon="pi pi-refresh"
+      class="mr-2"
+      (onClick)="loadStoreExitDocumentStates()" />
+  </ng-template>
+  <ng-template pTemplate="right">
+    <input
+      type="text"
+      class="p-inputtext p-component"
+      [placeholder]="'common.search' | translate"
+      [(ngModel)]="search"
+      (keyup.enter)="onSearch()" />
+    <p-button
+      severity="secondary"
+      [label]="'common.search' | translate"
+      icon="pi pi-search"
+      class="ml-2"
+      (onClick)="onSearch()" />
+  </ng-template>
+</p-toolbar>
+
+<p-table
+  [value]="storeExitDocumentStates"
+  styleClass="p-datatable-gridlines"
+  [lazy]="true"
+  [paginator]="true"
+  [rows]="pageSize"
+  [totalRecords]="totalRecords"
+  [rowsPerPageOptions]="[10, 20, 50]"
+  (onLazyLoad)="onPageChange($event)">
+  <ng-template pTemplate="header">
+    <tr>
+      <th>{{ 'fields.code' | translate }}</th>
+      <th>{{ 'fields.name' | translate }}</th>
+      <th>{{ 'common.actions' | translate }}</th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-state>
+    <tr>
+      <td>{{ state.code }}</td>
+      <td>{{ state.name }}</td>
+      <td>
+        <button
+          pButton
+          pRipple
+          type="button"
+          icon="pi pi-pencil"
+          class="p-button-rounded p-button-text"
+          (click)="onEdit(state.id)"></button>
+        <button
+          *ngIf="canDelete(state)"
+          pButton
+          pRipple
+          type="button"
+          icon="pi pi-times"
+          class="p-button-rounded p-button-text p-button-danger"
+          (click)="onDelete($event, state.id)"></button>
+      </td>
+    </tr>
+  </ng-template>
+</p-table>
+
+<p-toast />
+<p-confirmDialog />

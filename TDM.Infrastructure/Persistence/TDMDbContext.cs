@@ -35,6 +35,7 @@ namespace TDM.Infrastructure.Persistence
         public DbSet<StoreReceiptContainerGood> StoreReceiptContainerGoods => Set<StoreReceiptContainerGood>();
         public DbSet<StoreReceiptOperation> StoreReceiptOperations => Set<StoreReceiptOperation>();
         public DbSet<StoreExitDocument> StoreExitDocuments => Set<StoreExitDocument>();
+        public DbSet<StoreExitDocumentState> StoreExitDocumentStates => Set<StoreExitDocumentState>();
         public DbSet<Voyage> Voyages => Set<Voyage>();
         public DbSet<DocumentSerialCounter> DocumentSerialCounters => Set<DocumentSerialCounter>();
         public DbSet<StoreReceiptState> StoreReceiptStates => Set<StoreReceiptState>();
