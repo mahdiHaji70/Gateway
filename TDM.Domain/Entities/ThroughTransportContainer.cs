@@ -6,6 +6,7 @@ namespace TDM.Domain.Entities
     public class ThroughTransportContainer : BaseEntity
     {
         public Guid ContainerId { get; private set; }
+        public Guid? BillOfLadingId { get; private set; }
         public Guid ThroughTransportId { get; private set; }
         public ThroughTransport ThroughTransport { get; private set; } = null!;
         public Container Container { get; private set; } = null!;
@@ -14,19 +15,23 @@ namespace TDM.Domain.Entities
         private ThroughTransportContainer() { }
 
         public ThroughTransportContainer(
-            Guid containerId)
+            Guid containerId,
+            Guid? billOfLadingId = null)
         {
             SetProperty(
-                containerId);
+                containerId,
+                billOfLadingId);
         }
 
         private void SetProperty(
-            Guid containerId)
+            Guid containerId,
+            Guid? billOfLadingId)
         {
             Validate(
                 containerId);
 
             ContainerId = containerId;
+            BillOfLadingId = billOfLadingId;
         }
 
         public void AddThroughTransportContainerGood(ThroughTransportContainerGood throughTransportContainerGood)

@@ -104,14 +104,14 @@ namespace TDM.Application.Doc.ThroughTransports.Commands.CreateThroughTransport
 
             foreach (var item in request.ThroughTransportGoods)
                 transport.AddThroughTransportGood(new ThroughTransportGood(GetCommodityId(item.HSCode, commodityIds),
-                    GetPackageId(item.PackageCode, packageIds), item.Description, item.GrossWeight, item.NetWeight, item.PackageQuantity, item.Volume));
+                    GetPackageId(item.PackageCode, packageIds), item.Description, item.GrossWeight, item.NetWeight, item.PackageQuantity, item.Volume, item.BillOfLadingId));
 
             foreach (var item in request.ThroughTransportContainers)
             {
                 if (!containerIds.TryGetValue((item.ContainerNo.Trim(), item.ContainerTypeAndSizeCode.Trim()), out var containerId))
                     throw new NotFoundException($"Container '{item.ContainerNo}' with type '{item.ContainerTypeAndSizeCode}' not found.");
 
-                var container = new ThroughTransportContainer(containerId);
+                var container = new ThroughTransportContainer(containerId, item.BillOfLadingId);
                 foreach (var good in item.ThroughTransportContainerGoods)
                     container.AddThroughTransportContainerGood(new ThroughTransportContainerGood(GetCommodityId(good.HSCode, commodityIds),
                         GetPackageId(good.PackageCode, packageIds), good.Description, good.Weight, good.PackageQuantity));
