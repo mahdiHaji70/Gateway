@@ -134,6 +134,18 @@ namespace ExternalIntegration.Service.Controllers
             return await _pmoSyncService.GetContainerAllocations(dto);
         }
 
+        [HttpPost("SendStoreReceiptRevision")]
+        public async Task<Response<Guid>> SendStoreReceiptRevision([FromBody] StoreReceiptRevisionDto dto)
+        {
+            return await _pmoSyncService.SendStoreReceiptRevision(dto);
+        }
+
+        [HttpPost("SendStoreReceiptDimensionsRevision")]
+        public async Task<Response<Guid>> SendStoreReceiptDimensionsRevision([FromBody] StoreReceiptDimensionsRevisionDto dto)
+        {
+            return await _pmoSyncService.SendStoreReceiptDimensionsRevision(dto);
+        }
+
         [HttpPost("SendThroughTransportDelivery")]
         public async Task<Response<Guid>> SendThroughTransportDelivery([FromBody] ThroughTransportDeliveryDto dto)
         {

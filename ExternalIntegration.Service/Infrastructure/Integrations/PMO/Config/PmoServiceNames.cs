@@ -9,6 +9,8 @@ namespace ExternalIntegration.Service.Infrastructure.Integrations.PMO.Config
         public string DischargPermit { get; init; } = default!;
         public string TruckTerminalDis { get; init; } = default!;
         public string Issuerequests { get; init; } = default!;
+        public string WarehouseReceiptRevisions { get; init; } = default!;
+        public string WarehouseReceiptDimensionsRevisions { get; init; } = default!;
         public string WRinquiry { get; init; } = default!;
         public string Confirmation { get; init; } = default!;
         public string Permits { get; init; } = default!;
