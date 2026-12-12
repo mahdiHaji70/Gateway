@@ -507,6 +507,32 @@ namespace ExternalIntegration.Service.Infrastructure.Integrations.PMO.Client
             return await _requestExecutor.PostAsync<ContainerAllocationsResponseDto>(request, dto.TerminalCode);
         }
 
+        public async Task<Response<bool>> SendVoyageDischargingCompletion(VoyageCompletionRequestDto dto)
+        {
+            var request = new PmoRequestBuilder()
+                .WithCredential(_userName, _password)
+                .WithService(_serviceNames.VoyagesDischarging)
+                .WithParameters(new List<Parameter>
+                {
+                    new Parameter { ParameterName = nameof(dto.NoticeNo), ParameterValue = dto.NoticeNo }
+                }).Build();
+
+            return await _requestExecutor.PostAsync<bool>(request, dto.TerminalCode);
+        }
+
+        public async Task<Response<bool>> SendVoyageLoadingCompletion(VoyageCompletionRequestDto dto)
+        {
+            var request = new PmoRequestBuilder()
+                .WithCredential(_userName, _password)
+                .WithService(_serviceNames.VoyagesLoading)
+                .WithParameters(new List<Parameter>
+                {
+                    new Parameter { ParameterName = nameof(dto.NoticeNo), ParameterValue = dto.NoticeNo }
+                }).Build();
+
+            return await _requestExecutor.PostAsync<bool>(request, dto.TerminalCode);
+        }
+
         public async Task<Response<Guid>> SendStoreReceiptRevision(StoreReceiptRevisionRequestDto model)
         {
             var request = new PmoRequestBuilder()

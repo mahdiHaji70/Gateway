@@ -28,6 +28,8 @@ namespace ExternalIntegration.Service.Infrastructure.Integrations.PMO.Client
         Task<Response<bool>> ConfirmTallyQuantityVariance(TallyQuantityVarianceConfirmationRequestDto dto);
         Task<Response<bool>> SendDeliveryReturn(DeliveryReturnRequestDto dto);
         Task<Response<ContainerAllocationsResponseDto>> GetContainerAllocations(ContainerAllocationsQueryRequestDto dto);
+        Task<Response<bool>> SendVoyageDischargingCompletion(VoyageCompletionRequestDto dto);
+        Task<Response<bool>> SendVoyageLoadingCompletion(VoyageCompletionRequestDto dto);
         Task<Response<Guid>> SendStoreReceiptRevision(StoreReceiptRevisionRequestDto dto);
         Task<Response<Guid>> SendStoreReceiptDimensionsRevision(StoreReceiptDimensionsRevisionRequestDto dto);
         Task<Response<Guid>> SendThroughTransportDelivery(ThroughTransportDeliveryRequestDto dto);

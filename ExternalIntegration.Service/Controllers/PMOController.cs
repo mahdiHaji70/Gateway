@@ -134,6 +134,18 @@ namespace ExternalIntegration.Service.Controllers
             return await _pmoSyncService.GetContainerAllocations(dto);
         }
 
+        [HttpPost("SendVoyageDischargingCompletion")]
+        public async Task<Response<bool>> SendVoyageDischargingCompletion([FromBody] VoyageCompletionDto dto)
+        {
+            return await _pmoSyncService.SendVoyageDischargingCompletion(dto);
+        }
+
+        [HttpPost("SendVoyageLoadingCompletion")]
+        public async Task<Response<bool>> SendVoyageLoadingCompletion([FromBody] VoyageCompletionDto dto)
+        {
+            return await _pmoSyncService.SendVoyageLoadingCompletion(dto);
+        }
+
         [HttpPost("SendStoreReceiptRevision")]
         public async Task<Response<Guid>> SendStoreReceiptRevision([FromBody] StoreReceiptRevisionDto dto)
         {
