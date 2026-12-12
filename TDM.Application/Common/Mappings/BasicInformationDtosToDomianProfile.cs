@@ -100,6 +100,7 @@ namespace TDM.Application.Common.Mappings
                 .ForMember(x => x.StoreReceiptStatusCode, o => o.MapFrom(x => x.StoreReceiptStatus.Code))
                 .ForMember(x => x.StoreReceiptStatusName, o => o.MapFrom(x => x.StoreReceiptStatus.Name));
             CreateMap<StoreExitDocument, StoreExitDocumentDto>()
+                .ForMember(dest => dest.StoreNames, opt => opt.Ignore())
                 .ForMember(dest => dest.StoreReceiptId, opt => opt.MapFrom(src => src.StoreReceiptHeadId))
                 .ForMember(dest => dest.IpasStoreReceiptNo, opt => opt.MapFrom(src => src.StoreReceiptHead == null ? null : src.StoreReceiptHead.IPASStoreReceiptNo))
                 .ForMember(dest => dest.ArrivalTypeCode, opt => opt.MapFrom(src => src.StoreReceiptHead == null ? null : src.StoreReceiptHead.ArrivalType.Code))

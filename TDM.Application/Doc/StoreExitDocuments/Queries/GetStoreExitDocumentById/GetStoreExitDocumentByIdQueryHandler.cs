@@ -1,4 +1,3 @@
-using AutoMapper;
 using MediatR;
 using TDM.Application.Common.Exceptions;
 using TDM.Application.Common.Interfaces;
@@ -10,17 +9,14 @@ namespace TDM.Application.Doc.StoreExitDocuments.Queries.GetStoreExitDocumentByI
         : StoreExitDocumentHandlerBase,
           IRequestHandler<GetStoreExitDocumentByIdQuery, StoreExitDocumentDto>
     {
-        private readonly IMapper _mapper;
         private readonly IStoreExitDocumentRepository _repository;
 
         public GetStoreExitDocumentByIdQueryHandler(
-            IMapper mapper,
             IStoreExitDocumentRepository repository,
             ICurrentUserService currentUserService,
             IUserTerminalRepository userTerminalRepository)
             : base(currentUserService, userTerminalRepository)
         {
-            _mapper = mapper;
             _repository = repository;
         }
 
@@ -29,10 +25,8 @@ namespace TDM.Application.Doc.StoreExitDocuments.Queries.GetStoreExitDocumentByI
             CancellationToken cancellationToken)
         {
             var terminalCode = await GetCurrentTerminalCodeAsync();
-            var document = await _repository.GetByIdForTerminalAsync(request.Id, terminalCode, cancellationToken)
+            return await _repository.GetByIdForTerminalAsync(request.Id, terminalCode, cancellationToken)
                 ?? throw new NotFoundException("Store exit document");
-
-            return _mapper.Map<StoreExitDocumentDto>(document);
         }
     }
 }
