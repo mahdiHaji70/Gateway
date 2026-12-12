@@ -6,10 +6,14 @@
 }
 
 .full-page-background {
-    background-image: url('../../../../../assets/images/login-background.jpg');
+    background-image: url('../../../../../assets/images/login-background.png');
     background-size: cover;  
     background-position: center;  
     background-repeat: no-repeat;  
     height: 100vh;  
     width: 100%;  
   }
+
+.login-card {
+    width: min(28rem, calc(100vw - 2rem));
+}
