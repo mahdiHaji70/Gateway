@@ -5,6 +5,7 @@ export interface StoreExitReceiptOption {
   arrivalTypeCode: string;
   arrivalTypeName?: string;
   consigneeName?: string;
+  storeNames?: string;
   cargoTypeName?: string;
   ipasDeclarationNo?: string;
   voyageNoticeNo?: string;

@@ -1,15 +1,5 @@
 <div class="p-fluid p-formgrid grid">
   <div class="col-12 group-box">
-    <p-toolbar styleClass="mb-4">
-      <ng-template pTemplate="left">
-        <span class="text-xl font-semibold">{{ 'storeExitDocument.title' | translate }}</span>
-      </ng-template>
-      <ng-template pTemplate="right">
-        <p-button severity="secondary" icon="pi pi-arrow-left"
-          [label]="'common.back' | translate" routerLink="/operation/store-exit-document" />
-      </ng-template>
-    </p-toolbar>
-
     <form [formGroup]="form" (ngSubmit)="submit()" ngNativeValidate>
       <div class="grid">
         <div class="col-12 md:col-6 lg:col-4">
@@ -46,6 +36,7 @@
         <span><strong>{{ 'fields.number' | translate }}:</strong> {{ selectedStoreReceipt.ipasStoreReceiptNo }}</span>
         <span><strong>{{ 'fields.arrivalTypeName' | translate }}:</strong> {{ selectedStoreReceipt.arrivalTypeName }}</span>
         <span *ngIf="selectedStoreReceipt.cargoTypeName"><strong>{{ 'fields.cargoTypeName' | translate }}:</strong> {{ selectedStoreReceipt.cargoTypeName }}</span>
+        <span *ngIf="selectedStoreReceipt.storeNames"><strong>{{ 'fields.storeName' | translate }}:</strong> {{ selectedStoreReceipt.storeNames }}</span>
         <span *ngIf="exitDirectionKey"><strong>{{ 'storeExitDocument.exitDirection' | translate }}:</strong> {{ exitDirectionKey | translate }}</span>
       </div>
 
