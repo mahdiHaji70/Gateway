@@ -1,0 +1,181 @@
+using TDM.Domain.Common;
+using TDM.Domain.Exceptions;
+
+namespace TDM.Domain.Entities
+{
+    public class ThroughTransport : BaseEntity
+    {
+        public string TerminalCode { get; private set; } = null!;
+        public Guid IpasThroughTransportId { get; private set; }
+        public string No { get; private set; } = null!;
+        public Guid CargoOwnerId { get; private set; }
+        public Guid? CargoOwnerRepId { get; private set; }
+        public Guid ArrivalTypeId { get; private set; }
+        public Guid? CountryOriginId { get; private set; }
+        public Guid? CityOriginId { get; private set; }
+        public Guid? CountryDestinationId { get; private set; }
+        public string Port { get; private set; } = null!;
+        public DateTime IssueDate { get; private set; }
+        public DateTime FromDate { get; private set; }
+        public DateTime ToDate { get; private set; }
+        public string CustomsProcedureCode { get; private set; } = null!;
+        public string CustomsProcedure { get; private set; } = null!;
+        public Guid VoyageId { get; private set; }
+        public Voyage Voyage { get; private set; } = null!;
+        public Guid VoyageShippingAgentId { get; private set; }
+        public Company VoyageShippingAgent { get; private set; } = null!;
+        public Company CargoOwner { get; private set; } = null!;
+        public Company? CargoOwnerRep { get; private set; }
+        public ArrivalType ArrivalType { get; private set; } = null!;
+        public Country? CountryOrigin { get; private set; }
+        public City? CityOrigin { get; private set; }
+        public Country? CountryDestination { get; private set; }
+        public ICollection<ThroughTransportGood> ThroughTransportGoods { get; private set; } = new List<ThroughTransportGood>();
+        public ICollection<ThroughTransportContainer> ThroughTransportContainers { get; private set; } = new List<ThroughTransportContainer>();
+
+        private ThroughTransport() { }
+
+        public ThroughTransport(
+            string terminalCode,
+            Guid ipasThroughTransportId,
+            string no,
+            Guid cargoOwnerId,
+            Guid? cargoOwnerRepId,
+            Guid arrivalTypeId,
+            Guid? countryOriginId,
+            Guid? cityOriginId,
+            Guid? countryDestinationId,
+            string port,
+            DateTime issueDate,
+            DateTime fromDate,
+            DateTime toDate,
+            string customsProcedureCode,
+            string customsProcedure,
+            Guid voyageId,
+            Guid voyageShippingAgentId)
+        {
+            SetProperty(
+                terminalCode,
+                ipasThroughTransportId,
+                no,
+                cargoOwnerId,
+                cargoOwnerRepId,
+                arrivalTypeId,
+                countryOriginId,
+                cityOriginId,
+                countryDestinationId,
+                port,
+                issueDate,
+                fromDate,
+                toDate,
+                customsProcedureCode,
+                customsProcedure,
+                voyageId,
+                voyageShippingAgentId);
+        }
+
+        private void SetProperty(
+            string terminalCode,
+            Guid ipasThroughTransportId,
+            string no,
+            Guid cargoOwnerId,
+            Guid? cargoOwnerRepId,
+            Guid arrivalTypeId,
+            Guid? countryOriginId,
+            Guid? cityOriginId,
+            Guid? countryDestinationId,
+            string port,
+            DateTime issueDate,
+            DateTime fromDate,
+            DateTime toDate,
+            string customsProcedureCode,
+            string customsProcedure,
+            Guid voyageId,
+            Guid voyageShippingAgentId)
+        {
+            Validate(
+                terminalCode,
+                ipasThroughTransportId,
+                no,
+                cargoOwnerId,
+                cargoOwnerRepId,
+                arrivalTypeId,
+                issueDate,
+                fromDate,
+                toDate,
+                voyageId,
+                voyageShippingAgentId);
+
+            TerminalCode = terminalCode?.Trim() ?? string.Empty;
+            IpasThroughTransportId = ipasThroughTransportId;
+            No = no?.Trim() ?? string.Empty;
+            CargoOwnerId = cargoOwnerId;
+            CargoOwnerRepId = cargoOwnerRepId;
+            ArrivalTypeId = arrivalTypeId;
+            CountryOriginId = countryOriginId;
+            CityOriginId = cityOriginId;
+            CountryDestinationId = countryDestinationId;
+            Port = port?.Trim() ?? string.Empty;
+            IssueDate = issueDate;
+            FromDate = fromDate;
+            ToDate = toDate;
+            CustomsProcedureCode = customsProcedureCode?.Trim() ?? string.Empty;
+            CustomsProcedure = customsProcedure?.Trim() ?? string.Empty;
+            VoyageId = voyageId;
+            VoyageShippingAgentId = voyageShippingAgentId;
+        }
+
+        public void AddThroughTransportGood(ThroughTransportGood throughTransportGood)
+        {
+            if (throughTransportGood is null)
+                throw new DomainValidationException("Through transport good is required.");
+            ThroughTransportGoods.Add(throughTransportGood);
+        }
+
+        public void AddThroughTransportContainer(ThroughTransportContainer throughTransportContainer)
+        {
+            if (throughTransportContainer is null)
+                throw new DomainValidationException("Through transport container is required.");
+            ThroughTransportContainers.Add(throughTransportContainer);
+        }
+
+        private void Validate(
+            string terminalCode,
+            Guid ipasThroughTransportId,
+            string no,
+            Guid cargoOwnerId,
+            Guid? cargoOwnerRepId,
+            Guid arrivalTypeId,
+            DateTime issueDate,
+            DateTime fromDate,
+            DateTime toDate,
+            Guid voyageId,
+            Guid voyageShippingAgentId)
+        {
+            if (string.IsNullOrWhiteSpace(terminalCode))
+                throw new DomainValidationException("TerminalCode is required.");
+            if (ipasThroughTransportId == Guid.Empty)
+                throw new DomainValidationException("IpasThroughTransportId is required.");
+            if (string.IsNullOrWhiteSpace(no))
+                throw new DomainValidationException("No is required.");
+            if (cargoOwnerId == Guid.Empty)
+                throw new DomainValidationException("CargoOwnerId is required.");
+            if (cargoOwnerRepId == Guid.Empty)
+                throw new DomainValidationException("CargoOwnerRepId cannot be empty.");
+            if (arrivalTypeId == Guid.Empty)
+                throw new DomainValidationException("ArrivalTypeId is required.");
+            if (voyageId == Guid.Empty)
+                throw new DomainValidationException("VoyageId is required.");
+            if (voyageShippingAgentId == Guid.Empty)
+                throw new DomainValidationException("VoyageShippingAgentId is required.");
+            if (issueDate == default)
+                throw new DomainValidationException("IssueDate is required.");
+            if (fromDate == default)
+                throw new DomainValidationException("FromDate is required.");
+            if (toDate == default)
+                throw new DomainValidationException("ToDate is required.");
+            if (toDate < fromDate)
+                throw new DomainValidationException("To date cannot be earlier than from date.");
+        }
+    }
+}

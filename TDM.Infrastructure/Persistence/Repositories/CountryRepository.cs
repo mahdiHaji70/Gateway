@@ -38,5 +38,7 @@ namespace TDM.Infrastructure.Persistence.Repositories
                 PageSize = pageSize
             };
         }
+        public Task<List<Country>> GetByCodesAsync(IEnumerable<string> codes, CancellationToken cancellationToken)
+            => _dbSet.AsNoTracking().Where(x => codes.Contains(x.Code)).ToListAsync(cancellationToken);
     }
 }

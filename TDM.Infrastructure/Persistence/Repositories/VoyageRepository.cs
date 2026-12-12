@@ -9,6 +9,9 @@ namespace TDM.Infrastructure.Persistence.Repositories
     {
         public VoyageRepository(TDMDbContext context) : base(context) { }
 
+        public Task<Voyage?> GetByNoticeAndVoyageNoAsync(string noticeNo, string voyageNo, CancellationToken cancellationToken = default)
+            => _dbSet.AsNoTracking().SingleOrDefaultAsync(x => x.NoticeNo == noticeNo && x.VoyageNo == voyageNo, cancellationToken);
+
         public async Task<DateTime> GetLastNoticeDateAsync(CancellationToken cancellationToken = default)
         {
             return await _dbSet.MaxAsync(x => x.NoticeDate, cancellationToken) ?? DateTime.MinValue;
