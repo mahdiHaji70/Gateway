@@ -162,6 +162,20 @@ namespace ExternalIntegration.Service.Sync.AutoMapper
             CreateMap<DangerousSpecificationDeliveryReturnDto, DangerousSpecificationDeliveryReturnRequestDto>();
             CreateMap<DeliveryReturnDto, DeliveryReturnRequestDto>();
 
+            CreateMap<StoreReceiptRevisionDto, StoreReceiptRevisionRequestDto>();
+            CreateMap<StoreReceiptRevisionContainerDto, StoreReceiptRevisionContainerRequestDto>();
+            CreateMap<StoreReceiptRevisionCargoDto, StoreReceiptRevisionCargoRequestDto>();
+            CreateMap<StoreReceiptRevisionGoodDto, StoreReceiptRevisionGoodRequestDto>();
+            CreateMap<StoreReceiptRevisionSourceDto, StoreReceiptRevisionSourceRequestDto>();
+            CreateMap<StoreReceiptRevisionBulkDto, StoreReceiptRevisionBulkRequestDto>();
+            CreateMap<StoreReceiptRevisionBulkGoodDto, StoreReceiptRevisionBulkGoodRequestDto>();
+            CreateMap<StoreReceiptRevisionBulkSourceDto, StoreReceiptRevisionBulkSourceRequestDto>();
+            CreateMap<StoreReceiptRevisionDangerousSpecificationDto, StoreReceiptRevisionDangerousSpecificationRequestDto>();
+            CreateMap<StoreReceiptDimensionsRevisionDto, StoreReceiptDimensionsRevisionRequestDto>();
+            CreateMap<StoreReceiptDimensionsRevisionGoodDto, StoreReceiptDimensionsRevisionGoodRequestDto>();
+            CreateMap<StoreReceiptDimensionsRevisionSourceGoodDto, StoreReceiptDimensionsRevisionSourceGoodRequestDto>();
+            CreateMap<StoreReceiptDimensionsRevisionDestinationDto, StoreReceiptDimensionsRevisionDestinationRequestDto>();
+
             CreateMap<ThroughTransportDeliveryDto, ThroughTransportDeliveryRequestDto>();
             CreateMap<GeneralCargoThroughTransportDeliveryDto, GeneralCargoThroughTransportDeliveryRequestDto>();
             CreateMap<BulkThroughTransportDeliveryDto, BulkThroughTransportDeliveryRequestDto>();

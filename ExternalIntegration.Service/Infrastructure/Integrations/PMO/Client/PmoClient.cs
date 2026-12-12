@@ -507,6 +507,42 @@ namespace ExternalIntegration.Service.Infrastructure.Integrations.PMO.Client
             return await _requestExecutor.PostAsync<ContainerAllocationsResponseDto>(request, dto.TerminalCode);
         }
 
+        public async Task<Response<Guid>> SendStoreReceiptRevision(StoreReceiptRevisionRequestDto model)
+        {
+            var request = new PmoRequestBuilder()
+                .WithCredential(_userName, _password)
+                .WithService(_serviceNames.WarehouseReceiptRevisions)
+                .WithParameters(new List<Parameter>
+                {
+                    new Parameter { ParameterName = "id", ParameterValue = model.Id },
+                    new Parameter { ParameterName = "date", ParameterValue = model.Date.ToString("yyyy-MM-ddTHH:mm:ss.fffK", System.Globalization.CultureInfo.InvariantCulture) },
+                    new Parameter { ParameterName = "terminalCode", ParameterValue = model.TerminalCode },
+                    new Parameter { ParameterName = "remark", ParameterValue = model.Remark },
+                    new Parameter { ParameterName = "ContainerList", ParameterValue = JsonConvert.SerializeObject(model.ContainerList) },
+                    new Parameter { ParameterName = "GeneralCargoList", ParameterValue = JsonConvert.SerializeObject(model.GeneralCargoList) },
+                    new Parameter { ParameterName = "BulkList", ParameterValue = JsonConvert.SerializeObject(model.BulkList) }
+                }).Build();
+
+            return await _requestExecutor.PostAsync<Guid>(request, model.TerminalCode);
+        }
+
+        public async Task<Response<Guid>> SendStoreReceiptDimensionsRevision(StoreReceiptDimensionsRevisionRequestDto model)
+        {
+            var request = new PmoRequestBuilder()
+                .WithCredential(_userName, _password)
+                .WithService(_serviceNames.WarehouseReceiptDimensionsRevisions)
+                .WithParameters(new List<Parameter>
+                {
+                    new Parameter { ParameterName = "WarehouseReceiptNo", ParameterValue = model.WarehouseReceiptNo },
+                    new Parameter { ParameterName = "TerminalCode", ParameterValue = model.TerminalCode },
+                    new Parameter { ParameterName = "Date", ParameterValue = model.Date.ToString("yyyy-MM-ddTHH:mm:ss.fffK", System.Globalization.CultureInfo.InvariantCulture) },
+                    new Parameter { ParameterName = "Remark", ParameterValue = model.Remark },
+                    new Parameter { ParameterName = "Goods", ParameterValue = JsonConvert.SerializeObject(model.Goods) }
+                }).Build();
+
+            return await _requestExecutor.PostAsync<Guid>(request, model.TerminalCode);
+        }
+
         public async Task<Response<Guid>> SendThroughTransportDelivery(ThroughTransportDeliveryRequestDto model)
         {
             var request = new PmoRequestBuilder()

@@ -28,6 +28,8 @@ namespace ExternalIntegration.Service.Sync.PMO
         Task<Response<bool>> ConfirmTallyQuantityVariance(TallyQuantityVarianceConfirmationDto dto);
         Task<Response<bool>> SendDeliveryReturn(DeliveryReturnDto dto);
         Task<Response<ContainerAllocationsDto>> GetContainerAllocations(ContainerAllocationsQueryDto dto);
+        Task<Response<Guid>> SendStoreReceiptRevision(StoreReceiptRevisionDto dto);
+        Task<Response<Guid>> SendStoreReceiptDimensionsRevision(StoreReceiptDimensionsRevisionDto dto);
         Task<Response<Guid>> SendThroughTransportDelivery(ThroughTransportDeliveryDto dto);
         Task<Response<Guid>> SendVesselLoading(VesselLoadingDto dto);
         Task<Response<Guid>> SendTallySubmission(TallySubmissionDto dto);
