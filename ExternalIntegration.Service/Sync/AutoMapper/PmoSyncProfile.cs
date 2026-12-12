@@ -162,6 +162,8 @@ namespace ExternalIntegration.Service.Sync.AutoMapper
             CreateMap<DangerousSpecificationDeliveryReturnDto, DangerousSpecificationDeliveryReturnRequestDto>();
             CreateMap<DeliveryReturnDto, DeliveryReturnRequestDto>();
 
+            CreateMap<VoyageCompletionDto, VoyageCompletionRequestDto>();
+
             CreateMap<StoreReceiptRevisionDto, StoreReceiptRevisionRequestDto>();
             CreateMap<StoreReceiptRevisionContainerDto, StoreReceiptRevisionContainerRequestDto>();
             CreateMap<StoreReceiptRevisionCargoDto, StoreReceiptRevisionCargoRequestDto>();

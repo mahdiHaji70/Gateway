@@ -74,5 +74,7 @@ namespace TDM.Infrastructure.Persistence.Repositories
                         .FirstOrDefaultAsync(x => x.Id == id);
         }
 
+        public Task<City?> GetByCodeAndCountryAsync(string code, Guid countryId, CancellationToken cancellationToken)
+            => _dbSet.AsNoTracking().SingleOrDefaultAsync(x => x.Code == code && x.CountryId == countryId, cancellationToken);
     }
 }

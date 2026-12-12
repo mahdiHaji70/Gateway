@@ -471,6 +471,20 @@ namespace ExternalIntegration.Service.Sync.PMO
             return _mapper.Map<Response<ContainerAllocationsDto>>(response);
         }
 
+        public async Task<Response<bool>> SendVoyageDischargingCompletion(VoyageCompletionDto dto)
+        {
+            var request = _mapper.Map<VoyageCompletionRequestDto>(dto);
+            var response = await _client.SendVoyageDischargingCompletion(request);
+            return _mapper.Map<Response<bool>>(response);
+        }
+
+        public async Task<Response<bool>> SendVoyageLoadingCompletion(VoyageCompletionDto dto)
+        {
+            var request = _mapper.Map<VoyageCompletionRequestDto>(dto);
+            var response = await _client.SendVoyageLoadingCompletion(request);
+            return _mapper.Map<Response<bool>>(response);
+        }
+
         public async Task<Response<Guid>> SendStoreReceiptRevision(StoreReceiptRevisionDto dto)
         {
             var request = _mapper.Map<StoreReceiptRevisionRequestDto>(dto);

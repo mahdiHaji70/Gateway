@@ -37,6 +37,10 @@ namespace TDM.Infrastructure.Persistence
         public DbSet<StoreExitDocument> StoreExitDocuments => Set<StoreExitDocument>();
         public DbSet<StoreExitDocumentState> StoreExitDocumentStates => Set<StoreExitDocumentState>();
         public DbSet<Voyage> Voyages => Set<Voyage>();
+        public DbSet<ThroughTransport> ThroughTransports => Set<ThroughTransport>();
+        public DbSet<ThroughTransportGood> ThroughTransportGoods => Set<ThroughTransportGood>();
+        public DbSet<ThroughTransportContainer> ThroughTransportContainers => Set<ThroughTransportContainer>();
+        public DbSet<ThroughTransportContainerGood> ThroughTransportContainerGoods => Set<ThroughTransportContainerGood>();
         public DbSet<DocumentSerialCounter> DocumentSerialCounters => Set<DocumentSerialCounter>();
         public DbSet<StoreReceiptState> StoreReceiptStates => Set<StoreReceiptState>();
         public DbSet<ArrivalType> ArrivalTypes => Set<ArrivalType>();

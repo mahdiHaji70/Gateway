@@ -67,6 +67,7 @@ namespace TDM.Infrastructure
             services.AddScoped<ILoadingPermitExternalService, LoadingPermitExternalService>();
             services.AddScoped<IManifestExternalService, ManifestExternalService>();
             services.AddScoped<IManifestRepository, ManifestRepository>();
+            services.AddScoped<IThroughTransportRepository, ThroughTransportRepository>();
             services.AddScoped<IVesselDischargeRepository, VesselDischargeRepository>();
             services.AddScoped<IVesselDischargeExternalService, VesselDischargeExternalService>();
 

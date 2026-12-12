@@ -41,6 +41,8 @@ namespace ExternalIntegration.Service.Infrastructure.Integrations.PMO.Config
         public string VesselLoadingList { get; init; } = default!;
         public string ThroughTransportDeliveries { get; init; } = default!;
         public string ThroughTransports { get; init; } = default!;
+        public string VoyagesDischarging { get; init; } = default!;
+        public string VoyagesLoading { get; init; } = default!;
         public string GetVoyages { get; init; } = default!;
         public string GetVoyagesByNoticeN { get; init; } = default!;
         public string ReturnFromBerth { get; init; } = default!;
