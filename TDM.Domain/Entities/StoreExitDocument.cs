@@ -15,8 +15,8 @@ namespace TDM.Domain.Entities
         public StoreReceiptHead StoreReceiptHead { get; private set; } = null!;
         public Guid StoreExitDocumentStateId { get; private set; }
         public StoreExitDocumentState StoreExitDocumentState { get; private set; } = null!;
-        public Guid? VoyageId { get; set; }
-        public Voyage? Voyage { get; set; }
+        public Guid? VoyageId { get; private set; }
+        public Voyage? Voyage { get; private set; }
 
         public Guid? IpasDeliveryId { get; private set; }
         public int? IpasDeliverySerialNo { get; private set; }
@@ -35,7 +35,8 @@ namespace TDM.Domain.Entities
             DateTime issueDate,
             Guid loadingPermitId,
             Guid storeReceiptHeadId,
-            Guid storeExitDocumentStateId)
+            Guid storeExitDocumentStateId,
+            Guid? voyageId = null)
         {
             SetProperties(
                 serial,
@@ -43,7 +44,8 @@ namespace TDM.Domain.Entities
                 issueDate,
                 loadingPermitId,
                 storeReceiptHeadId,
-                storeExitDocumentStateId);
+                storeExitDocumentStateId,
+                voyageId);
         }
 
         public void Update(
@@ -57,7 +59,8 @@ namespace TDM.Domain.Entities
                 issueDate,
                 loadingPermitId,
                 StoreReceiptHeadId,
-                StoreExitDocumentStateId);
+                StoreExitDocumentStateId,
+                VoyageId);
         }
 
         public void AddOperation(StoreReceiptOperation operation)
@@ -108,7 +111,8 @@ namespace TDM.Domain.Entities
             DateTime issueDate,
             Guid loadingPermitId,
             Guid storeReceiptHeadId,
-            Guid storeExitDocumentStateId)
+            Guid storeExitDocumentStateId,
+            Guid? voyageId)
         {
             Validate(serial, vehicleNumber, issueDate, loadingPermitId, storeReceiptHeadId, storeExitDocumentStateId);
 
@@ -118,6 +122,7 @@ namespace TDM.Domain.Entities
             LoadingPermitId = loadingPermitId;
             StoreReceiptHeadId = storeReceiptHeadId;
             StoreExitDocumentStateId = storeExitDocumentStateId;
+            VoyageId = voyageId;
         }
 
         private static void Validate(

@@ -55,7 +55,8 @@ namespace TDM.Application.Doc.StoreExitDocuments.Commands.CreateStoreExitDocumen
                 request.Date,
                 request.LoadingPermitId,
                 receipt.Id,
-                issuedStateId);
+                issuedStateId,
+                request.VoyageId);
 
             await _storeExitDocumentRepository.InsertAsync(document);
             await _unitOfWork.SaveChangesAsync(cancellationToken);
