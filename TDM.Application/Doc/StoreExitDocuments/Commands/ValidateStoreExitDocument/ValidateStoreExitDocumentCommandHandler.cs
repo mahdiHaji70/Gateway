@@ -89,7 +89,10 @@ namespace TDM.Application.Doc.StoreExitDocuments.Commands.ValidateStoreExitDocum
                     ignitionTemperature: 0,
                     ignitionTemperatureUnit: string.Empty,
                     unitWeight: allocation.UnitWeight,
-                    storeReceiptGoodId: parent.StoreReceiptGoodId);
+                    storeReceiptGoodId: parent.StoreReceiptGoodId,
+                    width: parent.Width,
+                    height: parent.Height,
+                    length: parent.Length);
                 document.AddOperation(operation);
                 return operation;
             }).ToList();
