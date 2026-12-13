@@ -45,6 +45,7 @@ namespace TDM.Application.Doc.StoreReceipts.DTOs
         public Guid? DeclarationId { get; set; }
         public string? IpasDeclarationNo { get;  set; }
         public Guid? ManifestItemId { get; set; }
+        public Guid? ThroughTransportId { get; set; }
         public List<StoreReceiptGoodDto> StoreReceiptGoods { get;  set; } 
         public List<StoreReceiptContainerDto> StoreReceiptContainers { get;  set; } 
 
