@@ -9,6 +9,8 @@ using TDM.Application.Doc.StoreExitDocuments.Commands.ValidateStoreExitDocument;
 using TDM.Application.Doc.StoreExitDocuments.Queries.GetStoreExitDocumentById;
 using TDM.Application.Doc.StoreExitDocuments.Queries.GetStoreExitDocuments;
 using TDM.Application.Doc.StoreExitDocuments.Queries.GetStoreExitReceiptLookup;
+using TDM.Application.Doc.StoreReceipts.Commands.SendSeaExitDeliveryToIpas;
+using TDM.Application.Doc.StoreReceipts.Commands.SendVesselLoadingToIpas;
 
 namespace TDM.API.Controllers
 {
@@ -91,6 +93,23 @@ namespace TDM.API.Controllers
         public async Task<IActionResult> SendLandExitDeliveryToIpas(Guid id, CancellationToken cancellationToken)
         {
             var result = await _mediator.Send(new SendLandExitDeliveryToIpasCommand(id), cancellationToken);
+            return Ok(ApiResponse.Success(result));
+        }
+        [HttpPost("send-vessel-loading-to-ipas/{storeExitDocumentId:guid}")]
+        public async Task<IActionResult> SendVesselLoadingToIpas(Guid storeExitDocumentId, CancellationToken cancellationToken)
+        {
+            var result = await _mediator.Send(
+                new SendVesselLoadingToIpasCommand(storeExitDocumentId),
+                cancellationToken);
+            return Ok(ApiResponse.Success(result));
+        }
+
+        [HttpPost("send-sea-exit-delivery-to-ipas/{storeExitDocumentId:guid}")]
+        public async Task<IActionResult> SendSeaExitDeliveryToIpas(Guid storeExitDocumentId, CancellationToken cancellationToken)
+        {
+            var result = await _mediator.Send(
+                new SendSeaExitDeliveryToIpasCommand(storeExitDocumentId),
+                cancellationToken);
             return Ok(ApiResponse.Success(result));
         }
     }
