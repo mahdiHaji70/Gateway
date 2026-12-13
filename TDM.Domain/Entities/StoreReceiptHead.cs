@@ -42,6 +42,8 @@ namespace TDM.Domain.Entities
         public ArrivalType ArrivalType { get; private set; }
         public Guid? DeclarationId { get; private set; }
         public Declaration? Declaration { get; private set; }
+        public Guid? ThroughTransportId { get; private set; }
+        public ThroughTransport? ThroughTransport { get; private set; }
         public Guid? ManifestItemId { get; private set; }
         public ManifestItem? ManifestItem { get; private set; }
         public IReadOnlyCollection<StoreReceiptGood> StoreReceiptGoods
@@ -76,7 +78,8 @@ namespace TDM.Domain.Entities
             string voyageNoticeNo,
             Guid arrivalTypeId,
             Guid? declarationId,
-            Guid? manifestItemId)
+            Guid? manifestItemId,
+            Guid? throughTransportId = null)
         {
             SetProperty(
                 ipasStoreReceiptId,
@@ -94,7 +97,8 @@ namespace TDM.Domain.Entities
                 voyageNoticeNo,
                 arrivalTypeId,
                 declarationId,
-                manifestItemId);
+                manifestItemId,
+                throughTransportId);
         }
 
         public void SetOrigin(
@@ -167,7 +171,8 @@ namespace TDM.Domain.Entities
                 voyageNoticeNo,
                 arrivalTypeId,
                 declarationId,
-                manifestItemId);
+                manifestItemId,
+                ThroughTransportId);
         }
 
         private void SetProperty(
@@ -186,7 +191,8 @@ namespace TDM.Domain.Entities
             string voyageNoticeNo,
             Guid arrivalTypeId,
             Guid? declarationId,
-            Guid? manifestItemId)
+            Guid? manifestItemId,
+            Guid? throughTransportId)
         {
             Validate(
                 terminalCode,
@@ -219,6 +225,7 @@ namespace TDM.Domain.Entities
             ArrivalTypeId = arrivalTypeId;
             DeclarationId = declarationId;
             ManifestItemId = manifestItemId;
+            ThroughTransportId = throughTransportId;
         }
 
         private void Validate(

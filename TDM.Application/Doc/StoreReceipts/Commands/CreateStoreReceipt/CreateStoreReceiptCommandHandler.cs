@@ -123,7 +123,8 @@ namespace TDM.Application.Doc.StoreReceipts.Commands.CreateStoreReceipt
                 request.VoyageNoticeNo ?? string.Empty,
                 arrivalTypeId,
                 request.DeclarationId,
-                request.ManifestItemId);
+                request.ManifestItemId,
+                request.ThroughTransportId);
 
             receipt.SetOrigin(request.StoreReceiptStatusId, request.SourceWarehouseReceiptNos, parents);
 
