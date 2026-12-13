@@ -1,6 +1,0 @@
-using MediatR;
-using TDM.Application.Operation.ThroughTransportDischarges.DTOs;
-
-namespace TDM.Application.Operation.ThroughTransportDischarges.Queries.GetThroughTransportDischargesByThroughTransportId;
-
-public record GetThroughTransportDischargesByThroughTransportIdQuery(Guid ThroughTransportId) : IRequest<List<ThroughTransportDischargeDto>>;
