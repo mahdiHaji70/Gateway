@@ -165,9 +165,10 @@ namespace TDM.Infrastructure.Persistence.Repositories
         public Task<StoreExitDocument?> GetForThroughTransportDeliveryAsync(Guid id, CancellationToken cancellationToken = default)
         {
             return _dbSet
-                .Include(x => x.StoreReceiptOperations).ThenInclude(x => x.StoreReceiptHead).ThenInclude(x => x.ManifestItem)
                 .Include(x => x.StoreReceiptOperations).ThenInclude(x => x.StoreReceiptContainer).ThenInclude(x => x!.Container)
                 .Include(x => x.StoreReceiptOperations).ThenInclude(x => x.StoreReceiptHead).ThenInclude(x => x.ThroughTransport).ThenInclude(x => x!.Voyage)
+                .Include(x => x.StoreReceiptOperations).ThenInclude(x => x.StoreReceiptHead).ThenInclude(x => x.ThroughTransport).ThenInclude(x => x!.ThroughTransportGoods)
+                .Include(x => x.StoreReceiptOperations).ThenInclude(x => x.StoreReceiptHead).ThenInclude(x => x.ThroughTransport).ThenInclude(x => x!.ThroughTransportContainers)
                 .Include(x => x.StoreReceiptOperations).ThenInclude(x => x.StoreReceiptGood).ThenInclude(x => x!.Commodity)
                 .Include(x => x.StoreReceiptOperations).ThenInclude(x => x.StoreReceiptGood).ThenInclude(x => x!.Package)
                 .FirstOrDefaultAsync(x => x.Id == id, cancellationToken);

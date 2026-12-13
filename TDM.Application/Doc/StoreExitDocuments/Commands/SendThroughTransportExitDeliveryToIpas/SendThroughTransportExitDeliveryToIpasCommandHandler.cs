@@ -11,13 +11,13 @@ namespace TDM.Application.Doc.StoreExitDocuments.Commands.SendThroughTransportEx
         : IRequestHandler<SendThroughTransportExitDeliveryToIpasCommand, SendThroughTransportExitDeliveryResultDto>
     {
         private readonly IStoreExitDocumentRepository _repository;
-        private readonly IStoreReceiptExternalService _externalService;
+        private readonly IStoreExitDocumentExternalService _externalService;
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
 
         public SendThroughTransportExitDeliveryToIpasCommandHandler(
             IStoreExitDocumentRepository repository,
-            IStoreReceiptExternalService externalService,
+            IStoreExitDocumentExternalService externalService,
             IUnitOfWork unitOfWork,
             IMapper mapper)
         {
@@ -52,13 +52,18 @@ namespace TDM.Application.Doc.StoreExitDocuments.Commands.SendThroughTransportEx
             if (receipt.ThroughTransport.TerminalCode != receipt.TerminalCode
                 || receipt.ThroughTransport.CargoTypeId != receipt.CargoTypeId)
                 throw new Exception("The through transport must have the same terminal and cargo type as the store receipt.");
-            if (receipt.ManifestItem == null || receipt.ManifestItem.IpasItemId == Guid.Empty)
-                throw new Exception("The store receipt must reference a bill of lading for through transport delivery.");
             if (string.IsNullOrWhiteSpace(receipt.TerminalCode))
                 throw new Exception("Terminal code is required.");
             if (receipt.CargoTypeId != CargoTypes.GeneralCargo && receipt.CargoTypeId != CargoTypes.Bulk && receipt.CargoTypeId != CargoTypes.Container)
                 throw new Exception("Only general, bulk and container cargo are supported by this command.");
 
+
+            var billOfLadingIds = (receipt.CargoTypeId == CargoTypes.Container
+                ? receipt.ThroughTransport.ThroughTransportContainers.Select(x => x.BillOfLadingId)
+                : receipt.ThroughTransport.ThroughTransportGoods.Select(x => x.BillOfLadingId))
+                .Distinct().ToList();
+            if (billOfLadingIds.Count != 1 || !billOfLadingIds[0].HasValue || billOfLadingIds[0] == Guid.Empty)
+                throw new Exception("A through transport delivery must have one valid bill of lading.");
 
             var delivery = SendThroughTransportExitDeliveryToIpasRequestMapper.Map(document);
             var response = await _externalService.SendThroughTransportExitDeliveryToIpas(delivery, cancellationToken);

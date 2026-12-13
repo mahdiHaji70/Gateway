@@ -16,7 +16,9 @@ namespace TDM.Application.Doc.StoreExitDocuments.Commands.SendThroughTransportEx
                 StoreExitDocumentId = document.Id,
                 VoyageNoticeNo = receipt.ThroughTransport!.Voyage?.NoticeNo ?? receipt.VoyageNoticeNo,
                 ThroughTransportsNo = receipt.ThroughTransport.No,
-                BillOfLadingId = receipt.ManifestItem!.IpasItemId,
+                BillOfLadingId = (receipt.CargoTypeId == CargoTypes.Container
+                    ? receipt.ThroughTransport.ThroughTransportContainers.First().BillOfLadingId
+                    : receipt.ThroughTransport.ThroughTransportGoods.First().BillOfLadingId).GetValueOrDefault(),
                 TerminalCode = receipt.TerminalCode,
                 Date = document.IssueDate,
                 CarrierType = (int)VehicleTypeCode.Truck,
