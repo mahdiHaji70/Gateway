@@ -241,6 +241,16 @@ namespace ExternalIntegration.Service.Sync.TDM
                 manifestsToApprove ?? Enumerable.Empty<ManifestNoticeToApproveDto>());
         }
 
+        public async Task<Response<IEnumerable<ManifestDto>>> GetManifestsByVoyageNoticeNo(
+            string noticeNo, string terminalCode, CancellationToken cancellationToken = default)
+        {
+            var manifests = await _manifestRepository.GetByNoticeNoAsync(noticeNo, terminalCode, cancellationToken);
+            if (manifests.Count == 0)
+                return Response<IEnumerable<ManifestDto>>.Error("No data found");
+
+            return Response<IEnumerable<ManifestDto>>.Success(_mapper.Map<IEnumerable<ManifestDto>>(manifests));
+        }
+
         public async Task<Response<ManifestDto>> GetManifestById(Guid id)
         {
             var manifest = await _manifestRepository.GetManifestById(id);

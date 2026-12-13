@@ -44,6 +44,15 @@ namespace ExternalIntegration.Service.Infrastructure.Persistence.Repositories
                 .ToListAsync();
         }
 
+        public Task<List<Manifest>> GetByNoticeNoAsync(
+            string noticeNo, string terminalCode, CancellationToken cancellationToken = default)
+        {
+            return _manifestDbSet
+                .AsNoTracking()
+                .Where(x => x.NoticeNo == noticeNo && x.TerminalCodeDischarge == terminalCode)
+                .ToListAsync(cancellationToken);
+        }
+
         public async Task<Manifest?> GetManifestById(Guid id)
         {
             return await _manifestDbSet.FirstOrDefaultAsync(x => x.Id == id);
