@@ -83,25 +83,6 @@ namespace TDM.API.Controllers
             return Ok(ApiResponse.Success(result));
         }
 
-        [HttpPost("send-vessel-loading-to-ipas/{storeExitDocumentId:guid}")]
-        public async Task<IActionResult> SendVesselLoadingToIpas(Guid storeExitDocumentId, CancellationToken cancellationToken)
-        {
-            var result = await _mediator.Send(
-                new SendVesselLoadingToIpasCommand(storeExitDocumentId),
-                cancellationToken);
-            return Ok(ApiResponse.Success(result));
-        }
-
-        [HttpPost("send-sea-exit-delivery-to-ipas/{storeExitDocumentId:guid}")]
-        public async Task<IActionResult> SendSeaExitDeliveryToIpas(Guid storeExitDocumentId, CancellationToken cancellationToken)
-        {
-            var result = await _mediator.Send(
-                new SendSeaExitDeliveryToIpasCommand(storeExitDocumentId),
-                cancellationToken);
-            return Ok(ApiResponse.Success(result));
-        }
-
-
         [HttpPost("send-ipas-store-allocation/{storeReceiptId:guid}")]
         public async Task<IActionResult> SendIpasStoreAllocation(
             Guid storeReceiptId,
