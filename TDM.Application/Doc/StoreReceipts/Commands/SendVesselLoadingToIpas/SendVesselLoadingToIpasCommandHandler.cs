@@ -9,11 +9,11 @@ namespace TDM.Application.Doc.StoreReceipts.Commands.SendVesselLoadingToIpas
         : IRequestHandler<SendVesselLoadingToIpasCommand, SendVesselLoadingToIpasResponse>
     {
         private readonly IStoreExitDocumentRepository _repository;
-        private readonly IStoreReceiptExternalService _externalService;
+        private readonly IStoreExitDocumentExternalService _externalService;
         private readonly IUnitOfWork _unitOfWork;
 
         public SendVesselLoadingToIpasCommandHandler(IStoreExitDocumentRepository repository,
-            IStoreReceiptExternalService externalService, IUnitOfWork unitOfWork)
+            IStoreExitDocumentExternalService externalService, IUnitOfWork unitOfWork)
         {
             _repository = repository;
             _externalService = externalService;

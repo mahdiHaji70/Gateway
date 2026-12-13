@@ -9,12 +9,12 @@ namespace TDM.Application.Doc.StoreExitDocuments.Commands.SendSeaExitDeliveryToI
         : IRequestHandler<SendSeaExitDeliveryToIpasCommand, SendSeaExitDeliveryToIpasResponse>
     {
         private readonly IStoreExitDocumentRepository _repository;
-        private readonly IStoreReceiptExternalService _externalService;
+        private readonly IStoreExitDocumentExternalService _externalService;
         private readonly IUnitOfWork _unitOfWork;
 
         public SendSeaExitDeliveryToIpasCommandHandler(
             IStoreExitDocumentRepository repository,
-            IStoreReceiptExternalService externalService,
+            IStoreExitDocumentExternalService externalService,
             IUnitOfWork unitOfWork)
         {
             _repository = repository;

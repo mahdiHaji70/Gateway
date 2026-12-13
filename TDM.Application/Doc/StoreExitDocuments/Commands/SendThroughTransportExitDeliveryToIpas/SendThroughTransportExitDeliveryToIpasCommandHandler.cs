@@ -11,13 +11,13 @@ namespace TDM.Application.Doc.StoreExitDocuments.Commands.SendThroughTransportEx
         : IRequestHandler<SendThroughTransportExitDeliveryToIpasCommand, SendThroughTransportExitDeliveryResultDto>
     {
         private readonly IStoreExitDocumentRepository _repository;
-        private readonly IStoreReceiptExternalService _externalService;
+        private readonly IStoreExitDocumentExternalService _externalService;
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
 
         public SendThroughTransportExitDeliveryToIpasCommandHandler(
             IStoreExitDocumentRepository repository,
-            IStoreReceiptExternalService externalService,
+            IStoreExitDocumentExternalService externalService,
             IUnitOfWork unitOfWork,
             IMapper mapper)
         {
