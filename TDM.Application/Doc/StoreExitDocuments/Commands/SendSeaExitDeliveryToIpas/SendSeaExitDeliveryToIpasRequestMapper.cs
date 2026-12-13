@@ -1,7 +1,7 @@
 using TDM.Domain.Entities;
 using TDM.Domain.Enums;
 
-namespace TDM.Application.Doc.StoreReceipts.Commands.SendSeaExitDeliveryToIpas
+namespace TDM.Application.Doc.StoreExitDocuments.Commands.SendSeaExitDeliveryToIpas
 {
     public static class SendSeaExitDeliveryToIpasRequestMapper
     {

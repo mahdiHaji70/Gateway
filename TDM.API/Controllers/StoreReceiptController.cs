@@ -1,5 +1,5 @@
 using TDM.Application.Doc.StoreReceipts.Commands.SendVesselLoadingToIpas;
-using TDM.Application.Doc.StoreReceipts.Commands.SendSeaExitDeliveryToIpas;
+using TDM.Application.Doc.StoreExitDocuments.Commands.SendSeaExitDeliveryToIpas;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;

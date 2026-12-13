@@ -1,6 +1,6 @@
 using FluentValidation;
 
-namespace TDM.Application.Doc.StoreReceipts.Commands.SendSeaExitDeliveryToIpas
+namespace TDM.Application.Doc.StoreExitDocuments.Commands.SendSeaExitDeliveryToIpas
 {
     public class SendSeaExitDeliveryToIpasCommandValidator : AbstractValidator<SendSeaExitDeliveryToIpasCommand>
     {

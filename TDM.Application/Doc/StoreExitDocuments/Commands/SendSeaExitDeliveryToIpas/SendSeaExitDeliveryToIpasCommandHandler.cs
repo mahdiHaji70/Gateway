@@ -3,7 +3,7 @@ using TDM.Application.Common.Exceptions;
 using TDM.Application.Common.Interfaces;
 using TDM.Domain.Enums;
 
-namespace TDM.Application.Doc.StoreReceipts.Commands.SendSeaExitDeliveryToIpas
+namespace TDM.Application.Doc.StoreExitDocuments.Commands.SendSeaExitDeliveryToIpas
 {
     public class SendSeaExitDeliveryToIpasCommandHandler
         : IRequestHandler<SendSeaExitDeliveryToIpasCommand, SendSeaExitDeliveryToIpasResponse>

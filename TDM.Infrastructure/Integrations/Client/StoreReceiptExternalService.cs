@@ -1,5 +1,6 @@
 using TDM.Application.Doc.StoreReceipts.Commands.SendVesselLoadingToIpas;
-using TDM.Application.Doc.StoreReceipts.Commands.SendSeaExitDeliveryToIpas;
+using TDM.Application.Doc.StoreExitDocuments.Commands.SendSeaExitDeliveryToIpas;
+using TDM.Application.Doc.StoreExitDocuments.Commands.SendThroughTransportExitDeliveryToIpas;
 using TDM.Application.Common.Interfaces;
 using TDM.Application.Doc.StoreReceipts.Commands.SendIpasStoreAllocation;
 using TDM.Application.Doc.StoreReceipts.DTOs;
@@ -90,6 +91,29 @@ namespace TDM.Infrastructure.Integrations.Client
             }
 
             return SendSeaExitDeliveryToIpasMapper.Map(response.Data, request.StoreExitDocumentId);
+        }
+
+        public async Task<SendThroughTransportExitDeliveryToIpasResponse> SendThroughTransportExitDeliveryToIpas(
+            SendThroughTransportExitDeliveryToIpasRequest request,
+            CancellationToken cancellationToken = default)
+        {
+            var dto = SendThroughTransportExitDeliveryToIpasMapper.Map(request);
+
+            var response = await _requestExecutor.PostAsync<Guid>(
+                "PMO", "SendThroughTransportDelivery", dto, cancellationToken);
+
+            var result = new SendThroughTransportExitDeliveryToIpasResponse
+            {
+                StoreExitDocumentId = request.StoreExitDocumentId
+            };
+
+            if (!ExternalResponseHelper.TryEnsureSuccess(response, "Send IPAS Through Transport Exit Delivery", out var errorMessage))
+            {
+                result.ErrorMessage = errorMessage;
+                return result;
+            }
+
+            return SendThroughTransportExitDeliveryToIpasMapper.Map(response.Data, request.StoreExitDocumentId);
         }
 
         public async Task<SendIpasStoreAllocationResponse> SendIpasStoreAllocation(
