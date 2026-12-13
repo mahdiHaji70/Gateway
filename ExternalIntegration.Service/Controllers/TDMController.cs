@@ -152,15 +152,6 @@ namespace ExternalIntegration.Service.Controllers
             return await _tdmSyncService.GetManifestsNoticeNoToApprove(terminalCode, search);
         }
 
-        [HttpGet("GetManifestsByVoyageNoticeNo")]
-        public async Task<Response<IEnumerable<ManifestDto>>> GetManifestsByVoyageNoticeNo(
-            [FromQuery] string noticeNo,
-            [FromQuery] string terminalCode,
-            CancellationToken cancellationToken)
-        {
-            return await _tdmSyncService.GetManifestsByVoyageNoticeNo(noticeNo, terminalCode, cancellationToken);
-        }
-
         [HttpGet("GetManifestById")]
         public async Task<Response<ManifestDto>> GetManifestItemsById([FromQuery] Guid id)
         {
