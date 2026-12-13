@@ -6,6 +6,7 @@ namespace TDM.Domain.Entities
     public class ThroughTransportGood : BaseEntity
     {
         public Guid CommodityId { get; private set; }
+        public Guid? BillOfLadingId { get; private set; }
         public Guid PackageId { get; private set; }
         public string Description { get; private set; } = null!;
         public decimal GrossWeight { get; private set; }
@@ -26,7 +27,8 @@ namespace TDM.Domain.Entities
             decimal grossWeight,
             decimal netWeight,
             decimal packageQuantity,
-            decimal volume)
+            decimal volume,
+            Guid? billOfLadingId = null)
         {
             SetProperty(
                 commodityId,
@@ -35,7 +37,8 @@ namespace TDM.Domain.Entities
                 grossWeight,
                 netWeight,
                 packageQuantity,
-                volume);
+                volume,
+                billOfLadingId);
         }
 
         private void SetProperty(
@@ -45,7 +48,8 @@ namespace TDM.Domain.Entities
             decimal grossWeight,
             decimal netWeight,
             decimal packageQuantity,
-            decimal volume)
+            decimal volume,
+            Guid? billOfLadingId)
         {
             Validate(
                 commodityId,
@@ -56,6 +60,7 @@ namespace TDM.Domain.Entities
                 volume);
 
             CommodityId = commodityId;
+            BillOfLadingId = billOfLadingId;
             PackageId = packageId;
             Description = description?.Trim() ?? string.Empty;
             GrossWeight = grossWeight;

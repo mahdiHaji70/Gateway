@@ -13,9 +13,9 @@ namespace ExternalIntegration.Service.Infrastructure.Integrations.PMO.Requests
         public bool IsNonPalletized { get; set; }
         public bool IsDamaged { get; set; }
         public bool IsDangerous { get; set; }
-        public decimal Width { get; set; }
-        public decimal Height { get; set; }
-        public decimal Length { get; set; }
+        public decimal? Width { get; set; }
+        public decimal? Height { get; set; }
+        public decimal? Length { get; set; }
         public bool IsVoluminous { get; set; }
         public bool IsHeavy { get; set; }
         public bool NoBrandName { get; set; }

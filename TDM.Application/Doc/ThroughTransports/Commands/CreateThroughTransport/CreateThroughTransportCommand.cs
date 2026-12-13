@@ -7,6 +7,7 @@ namespace TDM.Application.Doc.ThroughTransports.Commands.CreateThroughTransport
         public string TerminalCode { get; set; } = string.Empty;
         public Guid IpasThroughTransportId { get; set; }
         public string No { get; set; } = string.Empty;
+        public Guid CargoTypeId { get; set; }
         public string CargoOwnerNationalId { get; set; } = string.Empty;
         public string? CargoOwnerRepNationalId { get; set; }
         public string ArrivalTypeCode { get; set; } = string.Empty;
@@ -28,6 +29,7 @@ namespace TDM.Application.Doc.ThroughTransports.Commands.CreateThroughTransport
 
     public class CreateThroughTransportGoodCommand
     {
+        public Guid? BillOfLadingId { get; set; }
         public string HSCode { get; set; } = string.Empty;
         public string PackageCode { get; set; } = string.Empty;
         public string Description { get; set; } = string.Empty;
@@ -39,6 +41,7 @@ namespace TDM.Application.Doc.ThroughTransports.Commands.CreateThroughTransport
 
     public class CreateThroughTransportContainerCommand
     {
+        public Guid? BillOfLadingId { get; set; }
         public string ContainerNo { get; set; } = string.Empty;
         public string ContainerTypeAndSizeCode { get; set; } = string.Empty;
         public List<CreateThroughTransportContainerGoodCommand> ThroughTransportContainerGoods { get; set; } = [];

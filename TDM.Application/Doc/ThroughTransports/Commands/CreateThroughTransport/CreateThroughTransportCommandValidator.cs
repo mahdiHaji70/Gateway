@@ -1,4 +1,5 @@
 using FluentValidation;
+using TDM.Domain.Enums;
 
 namespace TDM.Application.Doc.ThroughTransports.Commands.CreateThroughTransport
 {
@@ -9,6 +10,11 @@ namespace TDM.Application.Doc.ThroughTransports.Commands.CreateThroughTransport
             RuleFor(x => x.IpasThroughTransportId).NotEmpty();
             RuleFor(x => x.TerminalCode).NotEmpty();
             RuleFor(x => x.No).NotEmpty();
+            RuleFor(x => x.CargoTypeId)
+                .Must(x => x == CargoTypes.GeneralCargo || x == CargoTypes.Bulk || x == CargoTypes.Container)
+                .WithMessage("Invalid cargo type.");
+            RuleFor(x => x.ThroughTransportGoods).Empty().When(x => x.CargoTypeId == CargoTypes.Container);
+            RuleFor(x => x.ThroughTransportContainers).Empty().When(x => x.CargoTypeId != CargoTypes.Container);
             RuleFor(x => x.CargoOwnerNationalId).NotEmpty().MaximumLength(20);
             RuleFor(x => x.CargoOwnerRepNationalId).MaximumLength(20);
             RuleFor(x => x.ArrivalTypeCode).NotEmpty().MaximumLength(50);

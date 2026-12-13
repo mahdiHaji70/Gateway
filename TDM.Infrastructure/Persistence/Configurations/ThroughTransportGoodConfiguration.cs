@@ -10,6 +10,7 @@ namespace TDM.Infrastructure.Persistence.Configurations
         {
             builder.ToTable("ThroughTransportGoods", "doc");
             builder.HasKey(x => x.Id);
+            builder.Property(x => x.BillOfLadingId).IsRequired(false);
             builder.Property(x => x.Description).HasMaxLength(2000).IsRequired();
             builder.Property(x => x.GrossWeight).HasPrecision(18, 3);
             builder.Property(x => x.NetWeight).HasPrecision(18, 3);

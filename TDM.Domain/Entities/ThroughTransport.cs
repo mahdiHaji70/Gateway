@@ -1,5 +1,6 @@
 using TDM.Domain.Common;
 using TDM.Domain.Exceptions;
+using TDM.Domain.Enums;
 
 namespace TDM.Domain.Entities
 {
@@ -8,6 +9,8 @@ namespace TDM.Domain.Entities
         public string TerminalCode { get; private set; } = null!;
         public Guid IpasThroughTransportId { get; private set; }
         public string No { get; private set; } = null!;
+        public Guid CargoTypeId { get; private set; }
+        public CargoType CargoType { get; private set; } = null!;
         public Guid CargoOwnerId { get; private set; }
         public Guid? CargoOwnerRepId { get; private set; }
         public Guid ArrivalTypeId { get; private set; }
@@ -39,6 +42,7 @@ namespace TDM.Domain.Entities
             string terminalCode,
             Guid ipasThroughTransportId,
             string no,
+            Guid cargoTypeId,
             Guid cargoOwnerId,
             Guid? cargoOwnerRepId,
             Guid arrivalTypeId,
@@ -58,6 +62,7 @@ namespace TDM.Domain.Entities
                 terminalCode,
                 ipasThroughTransportId,
                 no,
+                cargoTypeId,
                 cargoOwnerId,
                 cargoOwnerRepId,
                 arrivalTypeId,
@@ -78,6 +83,7 @@ namespace TDM.Domain.Entities
             string terminalCode,
             Guid ipasThroughTransportId,
             string no,
+            Guid cargoTypeId,
             Guid cargoOwnerId,
             Guid? cargoOwnerRepId,
             Guid arrivalTypeId,
@@ -97,6 +103,7 @@ namespace TDM.Domain.Entities
                 terminalCode,
                 ipasThroughTransportId,
                 no,
+                cargoTypeId,
                 cargoOwnerId,
                 cargoOwnerRepId,
                 arrivalTypeId,
@@ -109,6 +116,7 @@ namespace TDM.Domain.Entities
             TerminalCode = terminalCode?.Trim() ?? string.Empty;
             IpasThroughTransportId = ipasThroughTransportId;
             No = no?.Trim() ?? string.Empty;
+            CargoTypeId = cargoTypeId;
             CargoOwnerId = cargoOwnerId;
             CargoOwnerRepId = cargoOwnerRepId;
             ArrivalTypeId = arrivalTypeId;
@@ -129,6 +137,8 @@ namespace TDM.Domain.Entities
         {
             if (throughTransportGood is null)
                 throw new DomainValidationException("Through transport good is required.");
+            if (CargoTypeId == CargoTypes.Container)
+                throw new DomainValidationException("Container cargo cannot contain non-container goods.");
             ThroughTransportGoods.Add(throughTransportGood);
         }
 
@@ -136,6 +146,8 @@ namespace TDM.Domain.Entities
         {
             if (throughTransportContainer is null)
                 throw new DomainValidationException("Through transport container is required.");
+            if (CargoTypeId != CargoTypes.Container)
+                throw new DomainValidationException("Only container cargo can contain containers.");
             ThroughTransportContainers.Add(throughTransportContainer);
         }
 
@@ -143,6 +155,7 @@ namespace TDM.Domain.Entities
             string terminalCode,
             Guid ipasThroughTransportId,
             string no,
+            Guid cargoTypeId,
             Guid cargoOwnerId,
             Guid? cargoOwnerRepId,
             Guid arrivalTypeId,
@@ -158,6 +171,8 @@ namespace TDM.Domain.Entities
                 throw new DomainValidationException("IpasThroughTransportId is required.");
             if (string.IsNullOrWhiteSpace(no))
                 throw new DomainValidationException("No is required.");
+            if (cargoTypeId != CargoTypes.GeneralCargo && cargoTypeId != CargoTypes.Bulk && cargoTypeId != CargoTypes.Container)
+                throw new DomainValidationException("Invalid cargo type.");
             if (cargoOwnerId == Guid.Empty)
                 throw new DomainValidationException("CargoOwnerId is required.");
             if (cargoOwnerRepId == Guid.Empty)
