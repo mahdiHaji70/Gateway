@@ -10,6 +10,8 @@ namespace TDM.Infrastructure.Persistence.Configurations
         {
             builder.ToTable("ThroughTransports", "doc");
             builder.HasKey(x => x.Id);
+            builder.HasOne(x => x.CargoType).WithMany()
+                .HasForeignKey(x => x.CargoTypeId).OnDelete(DeleteBehavior.Restrict);
             builder.Property(x => x.TerminalCode).HasMaxLength(100).IsRequired();
             builder.Property(x => x.No).HasMaxLength(100).IsRequired();
             builder.Property(x => x.Port).HasMaxLength(100).IsRequired();

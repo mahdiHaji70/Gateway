@@ -87,6 +87,7 @@ namespace TDM.Application.Doc.ThroughTransports.Commands.CreateThroughTransport
                 request.TerminalCode,
                 request.IpasThroughTransportId,
                 request.No,
+                request.CargoTypeId,
                 cargoOwnerId,
                 cargoOwnerRepId,
                 arrivalType.Id,

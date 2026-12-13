@@ -7,6 +7,7 @@ namespace TDM.Application.Doc.ThroughTransports.Commands.CreateThroughTransport
         public string TerminalCode { get; set; } = string.Empty;
         public Guid IpasThroughTransportId { get; set; }
         public string No { get; set; } = string.Empty;
+        public Guid CargoTypeId { get; set; }
         public string CargoOwnerNationalId { get; set; } = string.Empty;
         public string? CargoOwnerRepNationalId { get; set; }
         public string ArrivalTypeCode { get; set; } = string.Empty;
