@@ -1,4 +1,4 @@
-using TDM.Application.Doc.StoreReceipts.Commands.SendSeaExitDeliveryToIpas;
+using TDM.Application.Doc.StoreExitDocuments.Commands.SendSeaExitDeliveryToIpas;
 using TDM.Infrastructure.Integrations.Requests;
 
 namespace TDM.Infrastructure.Integrations.Mapper
