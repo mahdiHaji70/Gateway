@@ -152,6 +152,15 @@ namespace ExternalIntegration.Service.Controllers
             return await _tdmSyncService.GetManifestsNoticeNoToApprove(terminalCode, search);
         }
 
+        [HttpGet("GetThroughTransportAgreementNumbers")]
+        public async Task<Response<IEnumerable<ThroughTransportDto>>> GetThroughTransportAgreementNumbers(
+            [FromQuery] string terminalCode,
+            CancellationToken cancellationToken,
+            [FromQuery] string? search = null)
+        {
+            return await _tdmSyncService.GetThroughTransportAgreementNumbers(terminalCode, search, cancellationToken);
+        }
+
         [HttpGet("GetManifestById")]
         public async Task<Response<ManifestDto>> GetManifestItemsById([FromQuery] Guid id)
         {
