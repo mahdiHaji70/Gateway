@@ -20,6 +20,7 @@ namespace ExternalIntegration.Service.Sync.TDM
         private readonly IVesselLoadingListRepository _vesselLoadingListRepository;
         private readonly ILoadingPermitRepository _loadingPermitRepository;
         private readonly ITallyQuantityVarianceRepository _tallyQuantityVarianceRepository;
+        private readonly IThroughTransportRepository _throughTransportRepository;
         private readonly IUnitOfWork _unitOfWork;
 
         public TDMSyncService(IMapper mapper, IUnitOfWork unitOfWork,
@@ -33,8 +34,10 @@ namespace ExternalIntegration.Service.Sync.TDM
             , IVesselLoadingPermitRepository vesselLoadingPermitRepository
             , ILoadingPermitRepository loadingPermitRepository
             , ITallyQuantityVarianceRepository tallyQuantityVarianceRepository
-            , IVesselLoadingListRepository vesselLoadingListRepository)
+            , IVesselLoadingListRepository vesselLoadingListRepository
+            , IThroughTransportRepository throughTransportRepository)
         {
+            _throughTransportRepository = throughTransportRepository;
             _mapper = mapper;
             _unitOfWork = unitOfWork;
             _dischargePermitRepository = dischargePermitRepository;
@@ -239,6 +242,13 @@ namespace ExternalIntegration.Service.Sync.TDM
             var manifestsToApprove = await _manifestRepository.GetManifestsNoticeNoToApprove(terminalCode, search);
             return Response<IEnumerable<ManifestNoticeToApproveDto>>.Success(
                 manifestsToApprove ?? Enumerable.Empty<ManifestNoticeToApproveDto>());
+        }
+
+        public async Task<Response<IEnumerable<ThroughTransportDto>>> GetThroughTransportAgreementNumbers(
+            string terminalCode, string? search, CancellationToken cancellationToken = default)
+        {
+            var numbers = await _throughTransportRepository.GetNumbersAsync(terminalCode, search, cancellationToken);
+            return Response<IEnumerable<ThroughTransportDto>>.Success(_mapper.Map<IEnumerable<ThroughTransportDto>>(numbers));
         }
 
         public async Task<Response<ManifestDto>> GetManifestById(Guid id)
