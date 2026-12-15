@@ -6,6 +6,10 @@ namespace TDM.Domain.Entities
 {
     public class ThroughTransport : BaseEntity
     {
+        public Guid? ManifestItemId { get; private set; }
+        public ManifestItem? ManifestItem { get; private set; }
+        public Guid? DeclarationId { get; private set; }
+        public Declaration? Declaration { get; private set; }
         public string TerminalCode { get; private set; } = null!;
         public Guid IpasThroughTransportId { get; private set; }
         public string No { get; private set; } = null!;
@@ -56,7 +60,9 @@ namespace TDM.Domain.Entities
             string customsProcedureCode,
             string customsProcedure,
             Guid voyageId,
-            Guid voyageShippingAgentId)
+            Guid voyageShippingAgentId,
+            Guid? manifestItemId = null,
+            Guid? declarationId = null)
         {
             SetProperty(
                 terminalCode,
@@ -76,7 +82,9 @@ namespace TDM.Domain.Entities
                 customsProcedureCode,
                 customsProcedure,
                 voyageId,
-                voyageShippingAgentId);
+                voyageShippingAgentId,
+                manifestItemId,
+                declarationId);
         }
 
         private void SetProperty(
@@ -97,7 +105,9 @@ namespace TDM.Domain.Entities
             string customsProcedureCode,
             string customsProcedure,
             Guid voyageId,
-            Guid voyageShippingAgentId)
+            Guid voyageShippingAgentId,
+            Guid? manifestItemId,
+            Guid? declarationId)
         {
             Validate(
                 terminalCode,
@@ -111,8 +121,12 @@ namespace TDM.Domain.Entities
                 fromDate,
                 toDate,
                 voyageId,
-                voyageShippingAgentId);
+                voyageShippingAgentId,
+                manifestItemId,
+                declarationId);
 
+            ManifestItemId = manifestItemId;
+            DeclarationId = declarationId;
             TerminalCode = terminalCode?.Trim() ?? string.Empty;
             IpasThroughTransportId = ipasThroughTransportId;
             No = no?.Trim() ?? string.Empty;
@@ -163,8 +177,15 @@ namespace TDM.Domain.Entities
             DateTime fromDate,
             DateTime toDate,
             Guid voyageId,
-            Guid voyageShippingAgentId)
+            Guid voyageShippingAgentId,
+            Guid? manifestItemId,
+            Guid? declarationId)
         {
+            if (manifestItemId == Guid.Empty || declarationId == Guid.Empty)
+                throw new DomainValidationException("Source document IDs cannot be empty.");
+            if (manifestItemId.HasValue && declarationId.HasValue)
+                throw new DomainValidationException("A through transport cannot reference both a manifest item and a declaration.");
+
             if (string.IsNullOrWhiteSpace(terminalCode))
                 throw new DomainValidationException("TerminalCode is required.");
             if (ipasThroughTransportId == Guid.Empty)

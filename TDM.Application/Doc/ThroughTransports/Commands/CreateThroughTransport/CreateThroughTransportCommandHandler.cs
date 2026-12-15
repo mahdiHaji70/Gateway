@@ -101,7 +101,9 @@ namespace TDM.Application.Doc.ThroughTransports.Commands.CreateThroughTransport
                 request.CustomsProcedureCode,
                 request.CustomsProcedure,
                 voyage.Id,
-                voyageShippingAgentId);
+                voyageShippingAgentId,
+                request.ManifestItemId,
+                request.DeclarationId);
 
             foreach (var item in request.ThroughTransportGoods)
                 transport.AddThroughTransportGood(new ThroughTransportGood(GetCommodityId(item.HSCode, commodityIds),
