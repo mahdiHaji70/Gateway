@@ -7,6 +7,7 @@ namespace TDM.Application.Operation.TerminalDischarges.Commands.CreateTerminalDi
 {
     public class CreateTerminalDischargeCommand : IRequest<Guid>
     {
+        public bool IsDischargeCompleted { get; set; }
         public Guid TransportTypeId { get; set; }
         public string TerminalCode { get; set; }
         public Guid StoreId { get; set; }

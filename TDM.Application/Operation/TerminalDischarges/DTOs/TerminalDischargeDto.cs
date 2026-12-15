@@ -7,6 +7,7 @@ namespace TDM.Application.Operation.TerminalDischarges.DTOs
 {
     public class TerminalDischargeDto
     {
+        public bool IsDischargeCompleted { get; set; }
         public Guid TransportTypeId { get; set; }
         public string? TransportTypeName { get; set; }
 

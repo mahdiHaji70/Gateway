@@ -56,7 +56,8 @@ namespace TDM.Application.Operation.TerminalDischarges.Commands.UpdateTerminalDi
                                        width: request.Width,
                                        height: request.Height,
                                        length: request.Length,
-                                       transportTypeId: request.TransportTypeId
+                                       transportTypeId: request.TransportTypeId,
+                                       isDischargeCompleted: request.IsDischargeCompleted
                                    );
 
             _terminalDischargeRepository.Update(terminalDischarge);
