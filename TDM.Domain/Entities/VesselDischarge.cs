@@ -21,6 +21,7 @@ namespace TDM.Domain.Entities
         public Guid? ManifestContainerId { get; private set; }
         public ManifestContainer? ManifestContainer { get; private set; } = null!;
 
+        public bool IsDischargeCompleted { get; private set; }
         public DateTime DischargeDate { get; private set; }
         public long PackNB { get; private set; }
         public decimal Weight { get; private set; }
@@ -73,7 +74,8 @@ namespace TDM.Domain.Entities
             decimal? width = null,
             decimal? height = null,
             decimal? length = null,
-            Guid? transportTypeId = null)
+            Guid? transportTypeId = null,
+            bool isDischargeCompleted = false)
         {
             SetProperties(
                 terminalCode,
@@ -98,7 +100,8 @@ namespace TDM.Domain.Entities
                 width,
                 height,
                 length,
-                transportTypeId ?? TransportTypes.Yard);
+                transportTypeId ?? TransportTypes.Yard,
+                isDischargeCompleted);
         }
 
         public void Update(
@@ -124,7 +127,8 @@ namespace TDM.Domain.Entities
             decimal? width = null,
             decimal? height = null,
             decimal? length = null,
-            Guid? transportTypeId = null)
+            Guid? transportTypeId = null,
+            bool? isDischargeCompleted = null)
         {
             SetProperties(
                 terminalCode,
@@ -149,7 +153,8 @@ namespace TDM.Domain.Entities
                 width,
                 height,
                 length,
-                transportTypeId ?? TransportTypeId);
+                transportTypeId ?? TransportTypeId,
+                isDischargeCompleted ?? IsDischargeCompleted);
         }
 
         public void SetIpasReceived(Guid ipasVesselDischargeId, DateTime receivedAt)
@@ -187,7 +192,8 @@ namespace TDM.Domain.Entities
             decimal? width,
             decimal? height,
             decimal? length,
-            Guid transportTypeId)
+            Guid transportTypeId,
+            bool isDischargeCompleted)
         {
             Validate(
                 terminalCode,
@@ -204,6 +210,7 @@ namespace TDM.Domain.Entities
                 unitWeight,
                 transportTypeId);
 
+            IsDischargeCompleted = isDischargeCompleted;
             TransportTypeId = transportTypeId;
             TerminalCode = terminalCode.Trim();
             StoreId = storeId;

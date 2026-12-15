@@ -138,6 +138,7 @@ namespace TDM.Infrastructure.Persistence.Repositories
                 .GroupBy(x => new
                 {
                     x.TerminalCode,
+                    x.IsDischargeCompleted,
                     x.TransportTypeId,
                     TransportTypeName = x.TransportType == null ? null : x.TransportType.Name,
                     x.StoreId,
@@ -168,6 +169,7 @@ namespace TDM.Infrastructure.Persistence.Repositories
                 .Select(group => new GroupedVesselDischargeDto
                 {
                     TerminalCode = group.Key.TerminalCode,
+                    IsDischargeCompleted = group.Key.IsDischargeCompleted,
                     TransportTypeId = group.Key.TransportTypeId,
                     TransportTypeName = group.Key.TransportTypeName,
                     StoreId = group.Key.StoreId,
