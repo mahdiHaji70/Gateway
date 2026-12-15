@@ -42,6 +42,8 @@ namespace TDM.Application.Operation.VesselDischarges.Commands.UpdateVesselDischa
                classification: request.Classification,
                ignitionTemperature: request.IgnitionTemperature,
                ignitionTemperatureUnit: request.IgnitionTemperatureUnit,
+               ipasVesselDischargeId: vesselDischarge.IpasVesselDischargeId,
+               ipasVesselDischargeReceivedAt: vesselDischarge.IpasVesselDischargeReceivedAt,
                unitWeight: request.UnitWeight,
                width: request.Width,
                height: request.Height,

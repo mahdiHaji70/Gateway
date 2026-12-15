@@ -39,6 +39,7 @@ namespace TDM.Domain.Entities
         public string? IgnitionTemperatureUnit { get; private set; }
 
         public Guid? IpasVesselDischargeId { get; private set; }
+        public Guid? IpasVesselDischargeRevisionId { get; private set; }
         public DateTime? IpasVesselDischargeReceivedAt { get; private set; }
 
         public decimal? Width { get; private set; }
@@ -155,6 +156,14 @@ namespace TDM.Domain.Entities
                 length,
                 transportTypeId ?? TransportTypeId,
                 isDischargeCompleted ?? IsDischargeCompleted);
+        }
+
+        public void SetIpasRevisionReceived(Guid ipasVesselDischargeRevisionId)
+        {
+            if (ipasVesselDischargeRevisionId == Guid.Empty)
+                throw new DomainValidationException("IpasVesselDischargeRevisionId is required.");
+
+            IpasVesselDischargeRevisionId = ipasVesselDischargeRevisionId;
         }
 
         public void SetIpasReceived(Guid ipasVesselDischargeId, DateTime receivedAt)

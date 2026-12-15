@@ -90,6 +90,18 @@ namespace TDM.Infrastructure.Persistence.Repositories
                         .FirstOrDefaultAsync(x => x.Id == id);
         }
 
+        public Task<List<VesselDischarge>> GetSentVesselDischargesToIpasAsync(Guid manifestItemId, CancellationToken cancellationToken = default)
+        {
+            return _dbSet
+                .Include(x => x.ManifestItem).ThenInclude(x => x.Manifest)
+                .Include(x => x.ManifestItem).ThenInclude(x => x.ManifestGoods).ThenInclude(x => x.Commodity)
+                .Include(x => x.ManifestItem).ThenInclude(x => x.ManifestGoods).ThenInclude(x => x.Package)
+                .Include(x => x.ManifestContainer).ThenInclude(x => x!.Container).ThenInclude(x => x.ContainerTypeAndSize)
+                .Where(x => x.ManifestItemId == manifestItemId
+                    && x.IpasVesselDischargeId.HasValue && x.IpasVesselDischargeId != Guid.Empty)
+                .ToListAsync(cancellationToken);
+        }
+
         public async Task<List<VesselDischarge>> GetUnsentVesselDischargesToIpasAsync(Guid manifestItemId)
         {
             return await _dbSet
@@ -162,6 +174,7 @@ namespace TDM.Infrastructure.Persistence.Repositories
                     x.Classification,
                     x.IgnitionTemperature,
                     x.IgnitionTemperatureUnit,
+                    x.IpasVesselDischargeRevisionId,
                     x.IpasVesselDischargeId,
                     x.IpasVesselDischargeReceivedAt,
                     x.UnitWeight
@@ -194,6 +207,7 @@ namespace TDM.Infrastructure.Persistence.Repositories
                     Classification = group.Key.Classification,
                     IgnitionTemperature = group.Key.IgnitionTemperature,
                     IgnitionTemperatureUnit = group.Key.IgnitionTemperatureUnit,
+                    IpasVesselDischargeRevisionId = group.Key.IpasVesselDischargeRevisionId,
                     IpasVesselDischargeId = group.Key.IpasVesselDischargeId,
                     IpasVesselDischargeReceivedAt = group.Key.IpasVesselDischargeReceivedAt,
                     UnitWeight = group.Key.UnitWeight,
