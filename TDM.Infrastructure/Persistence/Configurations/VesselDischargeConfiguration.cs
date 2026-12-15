@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using TDM.Domain.Entities;
+using TDM.Domain.Enums;
 
 namespace TDM.Infrastructure.Persistence.Configurations
 {
@@ -11,6 +12,9 @@ namespace TDM.Infrastructure.Persistence.Configurations
             builder.ToTable("VesselDischarges", schema: "operation");
 
             builder.HasKey(x => x.Id);
+            builder.HasOne(x => x.TransportType).WithMany(x => x.VesselDischarges)
+                .HasForeignKey(x => x.TransportTypeId).IsRequired().OnDelete(DeleteBehavior.Restrict);
+            builder.Property(x => x.TransportTypeId).HasDefaultValue(TransportTypes.Yard);
 
             builder.Property(x => x.TerminalCode)
                 .IsRequired()

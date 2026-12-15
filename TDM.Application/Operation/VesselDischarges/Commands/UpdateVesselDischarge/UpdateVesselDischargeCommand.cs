@@ -8,6 +8,7 @@ namespace TDM.Application.Operation.VesselDischarges.Commands.UpdateVesselDischa
     public class UpdateVesselDischargeCommand : IRequest<Guid>
     {
         public Guid Id { get; set; }
+        public Guid TransportTypeId { get; set; }
         public string TerminalCode { get; set; } = null!;
 
         public Guid StoreId { get; set; }

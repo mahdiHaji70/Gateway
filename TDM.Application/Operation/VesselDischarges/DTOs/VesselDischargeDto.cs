@@ -7,6 +7,9 @@ namespace TDM.Application.Operation.VesselDischarges.DTOs
 {
     public class VesselDischargeDto
     {
+        public Guid TransportTypeId { get; set; }
+        public string? TransportTypeName { get; set; }
+
         public Guid Id { get; set; }
         public string TerminalCode { get; private set; } = null!;
 

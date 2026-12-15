@@ -20,6 +20,7 @@ namespace TDM.Infrastructure.Persistence.Repositories
             var query = _dbSet
            .AsNoTracking()
            .Include(x => x.Store)
+           .Include(x => x.TransportType)
            .Include(x => x.ManifestItem)
            .Include(x => x.ManifestContainer)
             .ThenInclude(x => x!.Container);
@@ -47,6 +48,7 @@ namespace TDM.Infrastructure.Persistence.Repositories
         {
             IQueryable<VesselDischarge> query = _dbSet.AsNoTracking()
                 .Include(x => x.Store)
+                .Include(x => x.TransportType)
                 .Include(x => x.ManifestItem)
                 .Include(x => x.ManifestContainer).ThenInclude(x => x!.Container);
 
@@ -81,6 +83,7 @@ namespace TDM.Infrastructure.Persistence.Repositories
             return await _dbSet
                         .AsNoTracking()
                         .Include(x => x.Store)
+                        .Include(x => x.TransportType)
                         .Include(x => x.ManifestItem)
                         .Include(x => x.ManifestContainer)
                             .ThenInclude(x => x!.Container)
@@ -91,6 +94,7 @@ namespace TDM.Infrastructure.Persistence.Repositories
         {
             return await _dbSet
                 .Include(x => x.Store)
+                .Include(x => x.TransportType)
                 .Include(x => x.ManifestItem)
                     .ThenInclude(x => x.ManifestGoods)
                 .Include(x => x.ManifestItem)
@@ -114,6 +118,7 @@ namespace TDM.Infrastructure.Persistence.Repositories
             return await _dbSet
                 .AsNoTracking()
                 .Include(x => x.Store)
+                .Include(x => x.TransportType)
                 .Include(x => x.ManifestItem)
                 .Include(x => x.ManifestContainer)
                     .ThenInclude(x => x!.Container)
@@ -133,6 +138,8 @@ namespace TDM.Infrastructure.Persistence.Repositories
                 .GroupBy(x => new
                 {
                     x.TerminalCode,
+                    x.TransportTypeId,
+                    TransportTypeName = x.TransportType == null ? null : x.TransportType.Name,
                     x.StoreId,
                     StoreName = x.Store.Name,
                     x.ManifestItemId,
@@ -161,6 +168,8 @@ namespace TDM.Infrastructure.Persistence.Repositories
                 .Select(group => new GroupedVesselDischargeDto
                 {
                     TerminalCode = group.Key.TerminalCode,
+                    TransportTypeId = group.Key.TransportTypeId,
+                    TransportTypeName = group.Key.TransportTypeName,
                     StoreId = group.Key.StoreId,
                     StoreName = group.Key.StoreName,
                     ManifestItemId = group.Key.ManifestItemId,
