@@ -12,6 +12,8 @@ namespace TDM.Application.Operation.VesselDischarges.Commands.UpdateVesselDischa
             .NotEmpty()
             .WithMessage("Id is required.");
 
+            RuleFor(x => x.TransportTypeId).NotEmpty().WithMessage("TransportTypeId is required.");
+
             RuleFor(x => x.TerminalCode)
                 .NotEmpty()
                 .WithMessage("TerminalCode is required.")

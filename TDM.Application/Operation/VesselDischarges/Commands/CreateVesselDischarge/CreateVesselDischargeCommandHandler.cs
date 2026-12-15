@@ -49,7 +49,8 @@ namespace TDM.Application.Operation.VesselDischarges.Commands.CreateVesselDischa
                unitWeight: request.UnitWeight,
                width: request.Width,
                height: request.Height,
-               length: request.Length);
+               length: request.Length,
+                transportTypeId: request.TransportTypeId);
 
             await _vesselDischargeRepository.InsertAsync(vesselDischarge);
             await _unitOfWork.SaveChangesAsync(cancellationToken);

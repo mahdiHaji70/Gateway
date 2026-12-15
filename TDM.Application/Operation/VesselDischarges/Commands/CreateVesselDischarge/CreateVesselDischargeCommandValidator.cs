@@ -8,6 +8,8 @@ namespace TDM.Application.Operation.VesselDischarges.Commands.CreateVesselDischa
     {
         public CreateVesselDischargeCommandValidator()
         {
+            RuleFor(x => x.TransportTypeId).NotEmpty().WithMessage("TransportTypeId is required.");
+
             RuleFor(x => x.TerminalCode)
                 .NotEmpty()
                 .WithMessage("TerminalCode is required.")

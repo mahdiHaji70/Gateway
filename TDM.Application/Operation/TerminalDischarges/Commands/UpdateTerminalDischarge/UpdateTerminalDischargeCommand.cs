@@ -8,6 +8,7 @@ namespace TDM.Application.Operation.TerminalDischarges.Commands.UpdateTerminalDi
     public class UpdateTerminalDischargeCommand : IRequest<Guid>
     {
         public Guid Id { get; set; }
+        public Guid TransportTypeId { get; set; }
         public string TerminalCode { get; set; }
         public Guid StoreId { get; set; }
         public Guid DeclarationItemId { get; set; }

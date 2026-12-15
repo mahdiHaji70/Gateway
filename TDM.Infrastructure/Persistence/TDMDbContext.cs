@@ -23,6 +23,7 @@ namespace TDM.Infrastructure.Persistence
         public DbSet<DeclarationContainer> DeclarationContainers => Set<DeclarationContainer>();
         public DbSet<DeclarationContainerGood> DeclarationContainerGoods => Set<DeclarationContainerGood>();
         public DbSet<CargoType> CargoTypes => Set<CargoType>();
+        public DbSet<TransportType> TransportTypes => Set<TransportType>();
         public DbSet<StoreType> StoreTypes => Set<StoreType>();
         public DbSet<Store> Stores => Set<Store>();
         public DbSet<TerminalDischarge> TerminalDischarges => Set<TerminalDischarge>();

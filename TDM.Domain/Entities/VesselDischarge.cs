@@ -1,11 +1,15 @@
 using System;
 using TDM.Domain.Common;
+using TDM.Domain.Enums;
 using TDM.Domain.Exceptions;
 
 namespace TDM.Domain.Entities
 {
     public class VesselDischarge : BaseEntity
     {
+        public Guid TransportTypeId { get; private set; } = TransportTypes.Yard;
+        public TransportType TransportType { get; private set; } = null!;
+
         public string TerminalCode { get; private set; } = null!;
 
         public Guid StoreId { get; private set; }
@@ -68,7 +72,8 @@ namespace TDM.Domain.Entities
             decimal unitWeight = 0,
             decimal? width = null,
             decimal? height = null,
-            decimal? length = null)
+            decimal? length = null,
+            Guid? transportTypeId = null)
         {
             SetProperties(
                 terminalCode,
@@ -92,7 +97,8 @@ namespace TDM.Domain.Entities
                 unitWeight,
                 width,
                 height,
-                length);
+                length,
+                transportTypeId ?? TransportTypes.Yard);
         }
 
         public void Update(
@@ -117,7 +123,8 @@ namespace TDM.Domain.Entities
             decimal unitWeight = 0,
             decimal? width = null,
             decimal? height = null,
-            decimal? length = null)
+            decimal? length = null,
+            Guid? transportTypeId = null)
         {
             SetProperties(
                 terminalCode,
@@ -141,7 +148,8 @@ namespace TDM.Domain.Entities
                 unitWeight,
                 width,
                 height,
-                length);
+                length,
+                transportTypeId ?? TransportTypeId);
         }
 
         public void SetIpasReceived(Guid ipasVesselDischargeId, DateTime receivedAt)
@@ -178,7 +186,8 @@ namespace TDM.Domain.Entities
             decimal unitWeight,
             decimal? width,
             decimal? height,
-            decimal? length)
+            decimal? length,
+            Guid transportTypeId)
         {
             Validate(
                 terminalCode,
@@ -192,8 +201,10 @@ namespace TDM.Domain.Entities
                 dangerousCode,
                 ignitionTemperature,
                 ignitionTemperatureUnit,
-                unitWeight);
+                unitWeight,
+                transportTypeId);
 
+            TransportTypeId = transportTypeId;
             TerminalCode = terminalCode.Trim();
             StoreId = storeId;
             ManifestItemId = manifestItemId;
@@ -236,8 +247,11 @@ namespace TDM.Domain.Entities
             string? dangerousCode,
             decimal ignitionTemperature,
             string? ignitionTemperatureUnit,
-            decimal unitWeight)
+            decimal unitWeight,
+            Guid transportTypeId)
         {
+            if (transportTypeId == Guid.Empty)
+                throw new DomainValidationException("TransportTypeId cannot be empty.");
             if (string.IsNullOrWhiteSpace(terminalCode))
                 throw new DomainValidationException("TerminalCode is required.");
 
