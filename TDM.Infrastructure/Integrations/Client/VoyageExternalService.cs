@@ -1,3 +1,5 @@
+using TDM.Application.Doc.Voyages.Commands.SendVoyageLoadingCompletion;
+using TDM.Application.Doc.Voyages.Commands.SendVoyageDischargingCompletion;
 using System.Globalization;
 using TDM.Application.Common.Interfaces;
 using TDM.Application.Doc.Voyages.DTOs;
@@ -14,6 +16,24 @@ namespace TDM.Infrastructure.Integrations.Client
         public VoyageExternalService(IRequestExecutor requestExecutor)
         {
             _requestExecutor = requestExecutor;
+        }
+
+        public async Task<bool> SendVoyageDischargingCompletion(SendVoyageDischargingCompletionRequest request, CancellationToken cancellationToken = default)
+        {
+            var response = await _requestExecutor.PostAsync<bool>(
+                "PMO", "SendVoyageDischargingCompletion", request, cancellationToken);
+
+            ExternalResponseHelper.EnsureSuccess(response, "SendVoyageDischargingCompletion");
+            return response.Data;
+        }
+
+        public async Task<bool> SendVoyageLoadingCompletion(SendVoyageLoadingCompletionRequest request, CancellationToken cancellationToken = default)
+        {
+            var response = await _requestExecutor.PostAsync<bool>(
+                "PMO", "SendVoyageLoadingCompletion", request, cancellationToken);
+
+            ExternalResponseHelper.EnsureSuccess(response, "SendVoyageLoadingCompletion");
+            return response.Data;
         }
 
         public async Task<List<VoyageSyncDto>> GetVoyagesFromDate(DateTime lastDate, CancellationToken cancellationToken = default)

@@ -1,3 +1,5 @@
+using TDM.Application.Doc.Voyages.Commands.SendVoyageLoadingCompletion;
+using TDM.Application.Doc.Voyages.Commands.SendVoyageDischargingCompletion;
 using TDM.Application.Doc.Voyages.Commands.SyncVoyages;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
@@ -49,6 +51,20 @@ namespace TDM.API.Controllers
         {
             var result = await _mediator.Send(
                 new SyncVoyagesCommand(), cancellationToken);
+            return Ok(ApiResponse.Success(result));
+        }
+
+        [HttpPost("send-voyage-discharging-completion")]
+        public async Task<IActionResult> SendVoyageDischargingCompletion([FromBody] SendVoyageDischargingCompletionCommand command, CancellationToken cancellationToken)
+        {
+            var result = await _mediator.Send(command, cancellationToken);
+            return Ok(ApiResponse.Success(result));
+        }
+
+        [HttpPost("send-voyage-loading-completion")]
+        public async Task<IActionResult> SendVoyageLoadingCompletion([FromBody] SendVoyageLoadingCompletionCommand command, CancellationToken cancellationToken)
+        {
+            var result = await _mediator.Send(command, cancellationToken);
             return Ok(ApiResponse.Success(result));
         }
 
