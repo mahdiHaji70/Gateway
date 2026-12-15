@@ -85,6 +85,8 @@ namespace TDM.Domain.Entities
             TerminalCode = terminalCode;
         }
 
+        public void AddDeclarationItem(DeclarationItem declarationItem) => DeclarationItems.Add(declarationItem);
+
         public void SetIpasDeclarationId(Guid ipasDeclarationId, string ipasDeclarationNo)
         {
             if (ipasDeclarationId == Guid.Empty)
