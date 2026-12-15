@@ -7,6 +7,8 @@ namespace TDM.Domain.Entities
 {
     public class ManifestItem : BaseEntity
     {
+        public ThroughTransport? ThroughTransport { get; private set; }
+
         public string ManifestItemNo { get; private set; } = null!;
         public string ManifestNo { get; private set; } = null!;
         public string? Consignor { get; private set; }

@@ -4,6 +4,8 @@ namespace TDM.Application.Doc.ThroughTransports.Commands.CreateThroughTransport
 {
     public class CreateThroughTransportCommand : IRequest<Guid>
     {
+        public Guid? ManifestItemId { get; set; }
+        public Guid? DeclarationId { get; set; }
         public string TerminalCode { get; set; } = string.Empty;
         public Guid IpasThroughTransportId { get; set; }
         public string No { get; set; } = string.Empty;

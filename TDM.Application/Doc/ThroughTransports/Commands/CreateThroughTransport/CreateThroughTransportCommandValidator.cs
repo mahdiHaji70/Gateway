@@ -7,6 +7,10 @@ namespace TDM.Application.Doc.ThroughTransports.Commands.CreateThroughTransport
     {
         public CreateThroughTransportCommandValidator()
         {
+            RuleFor(x => x.ManifestItemId).NotEqual(Guid.Empty).When(x => x.ManifestItemId.HasValue);
+            RuleFor(x => x.DeclarationId).NotEqual(Guid.Empty).When(x => x.DeclarationId.HasValue);
+            RuleFor(x => x).Must(x => !x.ManifestItemId.HasValue || !x.DeclarationId.HasValue)
+                .WithMessage("A through transport cannot reference both a manifest item and a declaration.");
             RuleFor(x => x.IpasThroughTransportId).NotEmpty();
             RuleFor(x => x.TerminalCode).NotEmpty();
             RuleFor(x => x.No).NotEmpty();
