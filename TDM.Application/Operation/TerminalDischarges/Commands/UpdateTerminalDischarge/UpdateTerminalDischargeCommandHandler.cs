@@ -55,7 +55,8 @@ namespace TDM.Application.Operation.TerminalDischarges.Commands.UpdateTerminalDi
                                        request.IgnitionTemperatureUnit,
                                        width: request.Width,
                                        height: request.Height,
-                                       length: request.Length
+                                       length: request.Length,
+                                       transportTypeId: request.TransportTypeId
                                    );
 
             _terminalDischargeRepository.Update(terminalDischarge);

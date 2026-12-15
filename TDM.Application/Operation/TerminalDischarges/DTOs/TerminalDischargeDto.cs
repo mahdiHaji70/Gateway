@@ -7,6 +7,9 @@ namespace TDM.Application.Operation.TerminalDischarges.DTOs
 {
     public class TerminalDischargeDto
     {
+        public Guid TransportTypeId { get; set; }
+        public string? TransportTypeName { get; set; }
+
         public Guid Id { get; set; }
         public Guid DeclarationId { get; set; }
         public string IpasDeclarationNo { get; set; }

@@ -6,6 +6,7 @@ namespace TDM.Domain.Entities
     public class TransportType : BaseEntity
     {
         public string Name { get; private set; }
+        public ICollection<TerminalDischarge> TerminalDischarges { get; private set; } = new List<TerminalDischarge>();
         public ICollection<VesselDischarge> VesselDischarges { get; private set; } = new List<VesselDischarge>();
 
         public TransportType(string name) => SetProperty(name);

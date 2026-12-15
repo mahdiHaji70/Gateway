@@ -11,6 +11,8 @@ namespace TDM.Application.Operation.TerminalDischarges.Commands.CreateTerminalDi
     {
         public CreateTerminalDischargeCommandValidator()
         {
+            RuleFor(x => x.TransportTypeId).NotEmpty().WithMessage("TransportTypeId is required.");
+
             RuleFor(x => x.TerminalCode)
            .NotEmpty();
 

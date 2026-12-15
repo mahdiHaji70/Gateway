@@ -51,7 +51,8 @@ namespace TDM.Application.Operation.TerminalDischarges.Commands.CreateTerminalDi
                                           request.IgnitionTemperatureUnit,
                                           width: request.Width,
                                           height: request.Height,
-                                          length: request.Length
+                                          length: request.Length,
+                                       transportTypeId: request.TransportTypeId
                                       );
 
             await _TerminalDischargeRepository.InsertAsync(terminalDischarge);

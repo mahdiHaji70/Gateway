@@ -137,6 +137,7 @@ namespace TDM.Application.Common.Mappings
             CreateMap<Store, StoreDto>();
 
             CreateMap<TerminalDischarge, TerminalDischargeDto>()
+                .ForMember(x => x.TransportTypeName, o => o.MapFrom(x => x.TransportType == null ? null : x.TransportType.Name))
                 .ForMember(dest => dest.CargoTypeId, opt => opt.MapFrom(src => src.DeclarationItem.CargoTypeId))
                 .ForMember(dest => dest.CargoTypeName, opt => opt.MapFrom(src => src.DeclarationItem.CargoType.Name))
                 .ForMember(dest => dest.IpasDeclarationNo, opt => opt.MapFrom(src => src.DeclarationItem.Declaration.IpasDeclarationNo))

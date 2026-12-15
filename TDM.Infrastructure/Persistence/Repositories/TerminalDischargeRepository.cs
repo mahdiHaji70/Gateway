@@ -20,6 +20,7 @@ namespace TDM.Infrastructure.Persistence.Repositories
             var query = _dbSet
            .AsNoTracking()
            .Include(x => x.Store)
+           .Include(x => x.TransportType)
            .Include(x => x.DeclarationItem)
            .ThenInclude(x => x.Declaration)
            .Include(x => x.DeclarationItem.CargoType);
@@ -47,6 +48,7 @@ namespace TDM.Infrastructure.Persistence.Repositories
         {
             IQueryable<TerminalDischarge> query = _dbSet.AsNoTracking()
                 .Include(x => x.Store)
+                .Include(x => x.TransportType)
                 .Include(x => x.DeclarationItem).ThenInclude(x => x.Declaration)
                 .Include(x => x.DeclarationItem).ThenInclude(x => x.CargoType);
 
@@ -79,6 +81,7 @@ namespace TDM.Infrastructure.Persistence.Repositories
             return await _dbSet
                         .AsNoTracking()
                         .Include(x => x.Store)
+                        .Include(x => x.TransportType)
                         .Include(x => x.DeclarationItem)
                         .ThenInclude(x => x.Declaration)
            .Include(x => x.DeclarationItem.CargoType)
@@ -89,6 +92,7 @@ namespace TDM.Infrastructure.Persistence.Repositories
             return await _dbSet
                         .AsNoTracking()
                         .Include(x => x.Store)
+                        .Include(x => x.TransportType)
                         .Include(x => x.DeclarationItem)
                         .Where(x => x.DeclarationItem.DeclarationId == id).ToListAsync();
         }
@@ -98,6 +102,7 @@ namespace TDM.Infrastructure.Persistence.Repositories
             return await _dbSet
                 .AsNoTracking()
                 .Include(x => x.Store)
+                .Include(x => x.TransportType)
                 .Include(x => x.DeclarationItem)
                     .ThenInclude(x => x.Commodity)
                 .Include(x => x.DeclarationItem)
@@ -109,6 +114,7 @@ namespace TDM.Infrastructure.Persistence.Repositories
         {
             return await _dbSet
                        .Include(x => x.Store)
+                       .Include(x => x.TransportType)
                        .Include(x => x.DeclarationItem)
                        .Include(x => x.DeclarationItem.Declaration)
                        .Include(x => x.DeclarationItem.Commodity)
@@ -124,6 +130,7 @@ namespace TDM.Infrastructure.Persistence.Repositories
             var query = _dbSet
            .AsNoTracking()
            .Include(x => x.Store)
+           .Include(x => x.TransportType)
            .Include(x => x.DeclarationItem)
            .ThenInclude(x => x.Declaration)
            .Include(x => x.DeclarationItem.CargoType)
@@ -172,6 +179,8 @@ namespace TDM.Infrastructure.Persistence.Repositories
                     DeclarationId = x.DeclarationItem.DeclarationId,
                     IpasDeclarationNo = x.DeclarationItem.Declaration.IpasDeclarationNo,
                     x.TerminalCode,
+                    x.TransportTypeId,
+                    TransportTypeName = x.TransportType.Name,
                     CargoTypeId = x.DeclarationItem.CargoTypeId,
                     CargoTypeName = x.DeclarationItem.CargoType.Name,
                     x.StoreId,
@@ -199,6 +208,8 @@ namespace TDM.Infrastructure.Persistence.Repositories
                     DeclarationId = group.Key.DeclarationId,
                     IpasDeclarationNo = group.Key.IpasDeclarationNo,
                     TerminalCode = group.Key.TerminalCode,
+                    TransportTypeId = group.Key.TransportTypeId,
+                    TransportTypeName = group.Key.TransportTypeName,
                     CargoTypeId = group.Key.CargoTypeId,
                     CargoTypeName = group.Key.CargoTypeName,
                     StoreId = group.Key.StoreId,
