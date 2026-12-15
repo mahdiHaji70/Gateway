@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TDM.API.Common.Models;
 using TDM.Application.Doc.Declarations.Commands.CreateDeclaration;
+using TDM.Application.Doc.Declarations.Commands.CreateDeclarationWithDetails;
 using TDM.Application.Doc.Declarations.Commands.RemoveDeclaration;
 using TDM.Application.Doc.Declarations.Commands.RequestIpasDeclarationId;
 using TDM.Application.Doc.Declarations.Commands.UpdateDeclaration;
@@ -62,6 +63,14 @@ namespace TDM.API.Controllers
 
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] CreateDeclarationCommand command, CancellationToken cancellationToken)
+        {
+            var id = await _mediator.Send(command, cancellationToken);
+
+            return Ok(ApiResponse.Success(id));
+        }
+
+        [HttpPost("create-declaration-with-items-and-containers")]
+        public async Task<IActionResult> CreateWithDetails([FromBody] CreateDeclarationWithDetailsCommand command, CancellationToken cancellationToken)
         {
             var id = await _mediator.Send(command, cancellationToken);
 

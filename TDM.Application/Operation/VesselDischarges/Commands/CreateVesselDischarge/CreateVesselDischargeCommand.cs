@@ -7,6 +7,7 @@ namespace TDM.Application.Operation.VesselDischarges.Commands.CreateVesselDischa
 {
     public class CreateVesselDischargeCommand : IRequest<Guid>
     {
+        public bool IsDischargeCompleted { get; set; }
         public Guid TransportTypeId { get; set; }
         public string TerminalCode { get; set; } = null!;
 

@@ -20,6 +20,7 @@ namespace TDM.Domain.Entities
         public DeclarationItem DeclarationItem { get; private set; } = null!;
         public string WayBillNo { get; private set; }
         public Guid WayBillId { get; private set; }
+        public bool IsDischargeCompleted { get; private set; }
         public DateTime DischargeDate { get; private set; }
         public string VehicleNumber { get; private set; }
         public long PackNB { get; private set; }
@@ -71,11 +72,12 @@ namespace TDM.Domain.Entities
      decimal? width = null,
      decimal? height = null,
      decimal? length = null,
-            Guid? transportTypeId = null)
+            Guid? transportTypeId = null,
+            bool isDischargeCompleted = false)
      => SetProperty(terminalCode, storeId, declarationItemId, wayBillNo,
                     wayBillId, dischargeDate, vehicleNumber, packNB, weight, volume, cargoTypeId,
                     isNonPalletized, isDamaged, isVoluminous, isDangerous,
-                    dangerousCode, classification, ignitionTemperature, ignitionTemperatureUnit, issueRequestId, unitWeight, width, height, length, transportTypeId ?? TransportTypes.Yard);
+                    dangerousCode, classification, ignitionTemperature, ignitionTemperatureUnit, issueRequestId, unitWeight, width, height, length, transportTypeId ?? TransportTypes.Yard, isDischargeCompleted);
 
         public void Update(
             string terminalCode,
@@ -102,11 +104,12 @@ namespace TDM.Domain.Entities
             decimal? width = null,
             decimal? height = null,
             decimal? length = null,
-            Guid? transportTypeId = null)
+            Guid? transportTypeId = null,
+            bool? isDischargeCompleted = null)
             => SetProperty(terminalCode, storeId, declarationItemId, wayBillNo,
                            wayBillId, dischargeDate, vehicleNumber, packNB, weight, volume, cargoTypeId,
                            isNonPalletized, isDamaged, isVoluminous, isDangerous,
-                           dangerousCode, classification, ignitionTemperature, ignitionTemperatureUnit, issueRequestId, unitWeight, width, height, length, transportTypeId ?? TransportTypeId);
+                           dangerousCode, classification, ignitionTemperature, ignitionTemperatureUnit, issueRequestId, unitWeight, width, height, length, transportTypeId ?? TransportTypeId, isDischargeCompleted ?? IsDischargeCompleted);
 
         private void SetProperty(
             string terminalCode,
@@ -133,13 +136,15 @@ namespace TDM.Domain.Entities
             decimal? width,
             decimal? height,
             decimal? length,
-            Guid transportTypeId)
+            Guid transportTypeId,
+            bool isDischargeCompleted)
         {
             Validate(terminalCode, storeId, declarationItemId,
                      wayBillNo, wayBillId, dischargeDate, vehicleNumber,
                      packNB, weight, volume, cargoTypeId, isDangerous, dangerousCode,
                      ignitionTemperature, ignitionTemperatureUnit, transportTypeId);
 
+            IsDischargeCompleted = isDischargeCompleted;
             TransportTypeId = transportTypeId;
             TerminalCode = terminalCode;
             StoreId = storeId;

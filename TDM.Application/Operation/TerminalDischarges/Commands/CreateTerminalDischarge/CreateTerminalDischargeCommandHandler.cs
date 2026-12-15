@@ -52,7 +52,8 @@ namespace TDM.Application.Operation.TerminalDischarges.Commands.CreateTerminalDi
                                           width: request.Width,
                                           height: request.Height,
                                           length: request.Length,
-                                       transportTypeId: request.TransportTypeId
+                                       transportTypeId: request.TransportTypeId,
+                                       isDischargeCompleted: request.IsDischargeCompleted
                                       );
 
             await _TerminalDischargeRepository.InsertAsync(terminalDischarge);
