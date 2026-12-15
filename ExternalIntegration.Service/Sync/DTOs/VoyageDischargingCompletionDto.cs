@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace ExternalIntegration.Service.Sync.DTOs
 {
-    public class VoyageCompletionDto
+    public class VoyageDischargingCompletionDto
     {
         [Required]
         public string TerminalCode { get; set; } = null!;

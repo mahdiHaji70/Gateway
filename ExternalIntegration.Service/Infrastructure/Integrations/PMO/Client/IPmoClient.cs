@@ -28,14 +28,15 @@ namespace ExternalIntegration.Service.Infrastructure.Integrations.PMO.Client
         Task<Response<bool>> ConfirmTallyQuantityVariance(TallyQuantityVarianceConfirmationRequestDto dto);
         Task<Response<bool>> SendDeliveryReturn(DeliveryReturnRequestDto dto);
         Task<Response<ContainerAllocationsResponseDto>> GetContainerAllocations(ContainerAllocationsQueryRequestDto dto);
-        Task<Response<bool>> SendVoyageDischargingCompletion(VoyageCompletionRequestDto dto);
-        Task<Response<bool>> SendVoyageLoadingCompletion(VoyageCompletionRequestDto dto);
+        Task<Response<bool>> SendVoyageDischargingCompletion(VoyageDischargingCompletionRequestDto dto);
+        Task<Response<bool>> SendVoyageLoadingCompletion(VoyageLoadingCompletionRequestDto dto);
         Task<Response<Guid>> SendStoreReceiptRevision(StoreReceiptRevisionRequestDto dto);
         Task<Response<Guid>> SendStoreReceiptDimensionsRevision(StoreReceiptDimensionsRevisionRequestDto dto);
         Task<Response<Guid>> SendThroughTransportDelivery(ThroughTransportDeliveryRequestDto dto);
         Task<Response<Guid>> SendVesselLoading(VesselLoadingRequestDto dto);
         Task<Response<Guid>> SendTallySubmission(TallySubmissionRequestDto dto);
         Task<Response<DeliveryResponseDto>> SendDelivery(DeliveryRequestDto dto);
+        Task<Response<Guid>> SendVesselDischargeRevision(VesselDischargeRevisionRequestDto dto);
         Task<Response<Guid>> SendVesselDischarge(VesselDischargeRequestDto dto);
         Task<Response<IEnumerable<VesselLoadingPermitResponseDto>>> GetVesselLoadingPermits(PmoDateRangeWithInboxDto dto);
         Task<Response<IEnumerable<LoadingPermitResponseDto>>> GetLoadingPermits(PmoDateRangeWithPagingDto dto);

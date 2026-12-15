@@ -507,7 +507,7 @@ namespace ExternalIntegration.Service.Infrastructure.Integrations.PMO.Client
             return await _requestExecutor.PostAsync<ContainerAllocationsResponseDto>(request, dto.TerminalCode);
         }
 
-        public async Task<Response<bool>> SendVoyageDischargingCompletion(VoyageCompletionRequestDto dto)
+        public async Task<Response<bool>> SendVoyageDischargingCompletion(VoyageDischargingCompletionRequestDto dto)
         {
             var request = new PmoRequestBuilder()
                 .WithCredential(_userName, _password)
@@ -520,7 +520,7 @@ namespace ExternalIntegration.Service.Infrastructure.Integrations.PMO.Client
             return await _requestExecutor.PostAsync<bool>(request, dto.TerminalCode);
         }
 
-        public async Task<Response<bool>> SendVoyageLoadingCompletion(VoyageCompletionRequestDto dto)
+        public async Task<Response<bool>> SendVoyageLoadingCompletion(VoyageLoadingCompletionRequestDto dto)
         {
             var request = new PmoRequestBuilder()
                 .WithCredential(_userName, _password)
@@ -665,6 +665,35 @@ namespace ExternalIntegration.Service.Infrastructure.Integrations.PMO.Client
 
             var response = await _requestExecutor.PostAsync<DeliveryResponseDto>(request, model.TerminalCode);
             return response;
+        }
+
+        public async Task<Response<Guid>> SendVesselDischargeRevision(VesselDischargeRevisionRequestDto model)
+        {
+            var request = new PmoRequestBuilder()
+                .WithCredential(_userName, _password)
+                .WithService(_serviceNames.VesselDischargesRevise)
+                .WithParameters(new List<Parameter>
+                {
+                    new Parameter { ParameterName = "id", ParameterValue = model.Id },
+                    new Parameter { ParameterName = "date", ParameterValue = model.Date.ToString("yyyy-MM-ddTHH:mm:ss.fffK", System.Globalization.CultureInfo.InvariantCulture) },
+                    new Parameter { ParameterName = "voyageNoticeNo", ParameterValue = model.VoyageNoticeNo },
+                    new Parameter { ParameterName = "terminalCode", ParameterValue = model.TerminalCode },
+                    new Parameter { ParameterName = "billOfLadingId", ParameterValue = model.BillOfLadingId },
+                    new Parameter { ParameterName = "tallyMan", ParameterValue = model.TallyMan },
+                    new Parameter { ParameterName = "carrierIdNumber", ParameterValue = model.CarrierIdNumber },
+                    new Parameter { ParameterName = "carrierType", ParameterValue = model.CarrierType },
+                    new Parameter { ParameterName = "carrierEmptyWeight", ParameterValue = model.CarrierEmptyWeight },
+                    new Parameter { ParameterName = "carrierFullWeight", ParameterValue = model.CarrierFullWeight },
+                    new Parameter { ParameterName = "gateInDateTime", ParameterValue = model.GateInDateTime.ToString("yyyy-MM-ddTHH:mm:ss.fffK", System.Globalization.CultureInfo.InvariantCulture) },
+                    new Parameter { ParameterName = "gateOutDateTime", ParameterValue = model.GateOutDateTime.ToString("yyyy-MM-ddTHH:mm:ss.fffK", System.Globalization.CultureInfo.InvariantCulture) },
+                    new Parameter { ParameterName = "isFullyDischargedNoticed", ParameterValue = model.IsFullyDischargedNoticed },
+                    new Parameter { ParameterName = "Remark", ParameterValue = model.Remark },
+                    new Parameter { ParameterName = "ContainerList", ParameterValue = JsonConvert.SerializeObject(model.ContainerList) },
+                    new Parameter { ParameterName = "GeneralCargoList", ParameterValue = JsonConvert.SerializeObject(model.GeneralCargoList) },
+                    new Parameter { ParameterName = "BulkList", ParameterValue = JsonConvert.SerializeObject(model.BulkList) }
+                }).Build();
+
+            return await _requestExecutor.PostAsync<Guid>(request, model.TerminalCode);
         }
 
         public async Task<Response<Guid>> SendVesselDischarge(VesselDischargeRequestDto model)

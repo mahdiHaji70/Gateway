@@ -471,16 +471,16 @@ namespace ExternalIntegration.Service.Sync.PMO
             return _mapper.Map<Response<ContainerAllocationsDto>>(response);
         }
 
-        public async Task<Response<bool>> SendVoyageDischargingCompletion(VoyageCompletionDto dto)
+        public async Task<Response<bool>> SendVoyageDischargingCompletion(VoyageDischargingCompletionDto dto)
         {
-            var request = _mapper.Map<VoyageCompletionRequestDto>(dto);
+            var request = _mapper.Map<VoyageDischargingCompletionRequestDto>(dto);
             var response = await _client.SendVoyageDischargingCompletion(request);
             return _mapper.Map<Response<bool>>(response);
         }
 
-        public async Task<Response<bool>> SendVoyageLoadingCompletion(VoyageCompletionDto dto)
+        public async Task<Response<bool>> SendVoyageLoadingCompletion(VoyageLoadingCompletionDto dto)
         {
-            var request = _mapper.Map<VoyageCompletionRequestDto>(dto);
+            var request = _mapper.Map<VoyageLoadingCompletionRequestDto>(dto);
             var response = await _client.SendVoyageLoadingCompletion(request);
             return _mapper.Map<Response<bool>>(response);
         }
@@ -529,6 +529,13 @@ namespace ExternalIntegration.Service.Sync.PMO
             var clientResult = await _client.SendDelivery(syncMappingRequestDto);
             var syncMappingDto = _mapper.Map<Response<DeliveryResultDto>>(clientResult);
             return syncMappingDto;
+        }
+
+        public async Task<Response<Guid>> SendVesselDischargeRevision(VesselDischargeRevisionDto dto)
+        {
+            var request = _mapper.Map<VesselDischargeRevisionRequestDto>(dto);
+            var response = await _client.SendVesselDischargeRevision(request);
+            return _mapper.Map<Response<Guid>>(response);
         }
 
         public async Task<Response<Guid>> SendVesselDischarge(VesselDischargeDto dto)
