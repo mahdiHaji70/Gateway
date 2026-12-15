@@ -135,13 +135,13 @@ namespace ExternalIntegration.Service.Controllers
         }
 
         [HttpPost("SendVoyageDischargingCompletion")]
-        public async Task<Response<bool>> SendVoyageDischargingCompletion([FromBody] VoyageCompletionDto dto)
+        public async Task<Response<bool>> SendVoyageDischargingCompletion([FromBody] VoyageDischargingCompletionDto dto)
         {
             return await _pmoSyncService.SendVoyageDischargingCompletion(dto);
         }
 
         [HttpPost("SendVoyageLoadingCompletion")]
-        public async Task<Response<bool>> SendVoyageLoadingCompletion([FromBody] VoyageCompletionDto dto)
+        public async Task<Response<bool>> SendVoyageLoadingCompletion([FromBody] VoyageLoadingCompletionDto dto)
         {
             return await _pmoSyncService.SendVoyageLoadingCompletion(dto);
         }
@@ -180,6 +180,12 @@ namespace ExternalIntegration.Service.Controllers
         public async Task<Response<DeliveryResultDto>> SendDelivery([FromBody] DeliveryDto dto)
         {
             return await _pmoSyncService.SendDelivery(dto);
+        }
+
+        [HttpPost("SendVesselDischargeRevision")]
+        public async Task<Response<Guid>> SendVesselDischargeRevision([FromBody] VesselDischargeRevisionDto dto)
+        {
+            return await _pmoSyncService.SendVesselDischargeRevision(dto);
         }
 
         [HttpPost("SendVesselDischarge")]

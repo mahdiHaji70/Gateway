@@ -162,7 +162,8 @@ namespace ExternalIntegration.Service.Sync.AutoMapper
             CreateMap<DangerousSpecificationDeliveryReturnDto, DangerousSpecificationDeliveryReturnRequestDto>();
             CreateMap<DeliveryReturnDto, DeliveryReturnRequestDto>();
 
-            CreateMap<VoyageCompletionDto, VoyageCompletionRequestDto>();
+            CreateMap<VoyageDischargingCompletionDto, VoyageDischargingCompletionRequestDto>();
+            CreateMap<VoyageLoadingCompletionDto, VoyageLoadingCompletionRequestDto>();
 
             CreateMap<StoreReceiptRevisionDto, StoreReceiptRevisionRequestDto>();
             CreateMap<StoreReceiptRevisionContainerDto, StoreReceiptRevisionContainerRequestDto>();
@@ -200,6 +201,12 @@ namespace ExternalIntegration.Service.Sync.AutoMapper
             CreateMap<DangerousSpecificationDeliveryDto, DangerousSpecificationDeliveryRequestDto>();
             CreateMap<DeliveryResponseDto, DeliveryResultDto>();
 
+            CreateMap<VesselDischargeRevisionDto, VesselDischargeRevisionRequestDto>();
+            CreateMap<GeneralCargoVesselDischargeRevisionDto, GeneralCargoVesselDischargeRevisionRequestDto>();
+            CreateMap<ContainerVesselDischargeRevisionDto, ContainerVesselDischargeRevisionRequestDto>();
+            CreateMap<DangerousSpecificationVesselDischargeRevisionDto, DangerousSpecificationVesselDischargeRevisionRequestDto>();
+            CreateMap<VesselDischargeRevisionSpecificationDto, VesselDischargeRevisionSpecificationRequestDto>();
+            CreateMap<BulkVesselDischargeRevisionDto, BulkVesselDischargeRevisionRequestDto>();
             CreateMap<VesselDischargeDto, VesselDischargeRequestDto>().ReverseMap();
             CreateMap<GeneralCargoVesselDischargeDto, GeneralCargoVesselDischargeRequestDto>().ReverseMap();
             CreateMap<BulkVesselDischargeDto, BulkVesselDischargeRequestDto>().ReverseMap();

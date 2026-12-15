@@ -22,6 +22,7 @@ namespace ExternalIntegration.Service.Infrastructure.Integrations.PMO.Config
         public string Stuffing { get; init; } = default!;
         public string BayplanSubmissions { get; init; } = default!;
         public string Manifests { get; init; } = default!;
+        public string VesselDischargesRevise { get; init; } = default!;
         public string VesselDischarges { get; init; } = default!;
         public string TallyQuantityV { get; init; } = default!;
         public string TallyQuantityVar { get; init; } = default!;
