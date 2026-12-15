@@ -1,3 +1,4 @@
+using TDM.Application.Operation.VesselDischarges.Commands.SendVesselDischargeRevisionToIpas;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -76,6 +77,13 @@ namespace TDM.API.Controllers
         public async Task<IActionResult> GetByManifestItem(Guid manifestItemId, CancellationToken cancellationToken)
         {
             var result = await _mediator.Send(new GetVesselDischargesByManifestItemIdQuery(manifestItemId), cancellationToken);
+            return Ok(ApiResponse.Success(result));
+        }
+
+        [HttpPost("send-vessel-discharge-revisions-to-ipas/{manifestItemId:guid}")]
+        public async Task<IActionResult> SendVesselDischargeRevisionsToIpas(Guid manifestItemId, CancellationToken cancellationToken)
+        {
+            var result = await _mediator.Send(new SendVesselDischargeRevisionToIpasCommand(manifestItemId), cancellationToken);
             return Ok(ApiResponse.Success(result));
         }
 

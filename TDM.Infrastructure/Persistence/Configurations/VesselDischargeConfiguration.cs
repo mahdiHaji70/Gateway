@@ -82,6 +82,9 @@ namespace TDM.Infrastructure.Persistence.Configurations
                 .HasMaxLength(20)
                 .IsRequired(false);
 
+            builder.Property(x => x.IpasVesselDischargeRevisionId)
+                .IsRequired(false);
+
             builder.Property(x => x.IpasVesselDischargeId)
                 .IsRequired(false);
 

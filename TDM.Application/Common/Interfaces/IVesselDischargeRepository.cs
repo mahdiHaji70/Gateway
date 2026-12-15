@@ -12,6 +12,7 @@ namespace TDM.Application.Common.Interfaces
         Task<PagedResult<VesselDischarge>?> GetPagedFilteredAsync(
             int pageNumber, int pageSize, string? search, DateTime? dateFrom, DateTime? dateTo,
             Guid? manifestItemId, Guid? storeId, Guid? containerId);
+        Task<List<VesselDischarge>> GetSentVesselDischargesToIpasAsync(Guid manifestItemId, CancellationToken cancellationToken = default);
         public Task<List<VesselDischarge>> GetUnsentVesselDischargesToIpasAsync(Guid manifestItemId);
         public Task<List<VesselDischarge>> GetByManifestItemIdAsync(Guid manifestItemId, CancellationToken cancellationToken = default);
         public Task<bool> ExistsByManifestContainerIdAsync(Guid manifestContainerId, CancellationToken cancellationToken = default);

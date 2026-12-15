@@ -40,6 +40,7 @@ namespace TDM.Application.Operation.VesselDischarges.DTOs
         public decimal? IgnitionTemperature { get; private set; }
         public string? IgnitionTemperatureUnit { get; private set; }
 
+        public Guid? IpasVesselDischargeRevisionId { get; private set; }
         public Guid? IpasVesselDischargeId { get; private set; }
         public DateTime? IpasVesselDischargeReceivedAt { get; private set; }
 
