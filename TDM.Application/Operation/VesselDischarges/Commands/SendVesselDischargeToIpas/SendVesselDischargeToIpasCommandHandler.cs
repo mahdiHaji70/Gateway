@@ -30,8 +30,22 @@ namespace TDM.Application.Operation.VesselDischarges.Commands.SendVesselDischarg
             if (vesselDischarges == null || !vesselDischarges.Any())
                 throw new NotFoundException("Vessel discharge records not found for IPAS submission");
 
+            VesselDischarge? finalDischarge = null;
+            if (request.IsFullyDischargedNoticed)
+            {
+                finalDischarge = vesselDischarges
+                    .OrderBy(discharge => discharge.DischargeDate)
+                    .ThenBy(discharge => discharge.Id)
+                    .Last();
+                finalDischarge.SetFullyDischargedNoticed(true);
+            }
+
             var sendVesselDischargeToIpasRequests = SendVesselDischargeToIpasRequestMapper.Map(vesselDischarges);
             var response = await _vesselDischargeExternalService.SendVesselDischargeToIpas(sendVesselDischargeToIpasRequests);
+
+            if (finalDischarge is not null && !response.Any(x =>
+                x.VesselDischargeId == finalDischarge.Id && x.IpasVesselDischargeId != Guid.Empty))
+                finalDischarge.SetFullyDischargedNoticed(false);
 
             vesselDischarges.Join(response.Where(x => x.IpasVesselDischargeId != Guid.Empty),
             vd => vd.Id,

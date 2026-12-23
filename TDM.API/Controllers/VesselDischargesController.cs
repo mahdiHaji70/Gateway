@@ -87,10 +87,12 @@ namespace TDM.API.Controllers
             return Ok(ApiResponse.Success(result));
         }
 
-        [HttpPost("send-Vesseldischarges-to-ipas/{manifestItemId:guid}")]
-        public async Task<IActionResult> SendVesselDischargesToIpas(Guid manifestItemId, CancellationToken cancellationToken)
+        [HttpPost("send-Vesseldischarges-to-ipas")]
+        public async Task<IActionResult> SendVesselDischargesToIpas(
+            [FromBody] SendVesselDischargeToIpasCommand command,
+            CancellationToken cancellationToken)
         {
-            var result = await _mediator.Send(new SendVesselDischargeToIpasCommand(manifestItemId), cancellationToken);
+            var result = await _mediator.Send(command, cancellationToken);
             return Ok(ApiResponse.Success(result));
         }
     }

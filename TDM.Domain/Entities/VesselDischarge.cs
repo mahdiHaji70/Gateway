@@ -22,6 +22,7 @@ namespace TDM.Domain.Entities
         public ManifestContainer? ManifestContainer { get; private set; } = null!;
 
         public bool IsDischargeCompleted { get; private set; }
+        public bool IsFullyDischargedNoticed { get; private set; }
         public DateTime DischargeDate { get; private set; }
         public long PackNB { get; private set; }
         public decimal Weight { get; private set; }
@@ -164,6 +165,11 @@ namespace TDM.Domain.Entities
                 throw new DomainValidationException("IpasVesselDischargeRevisionId is required.");
 
             IpasVesselDischargeRevisionId = ipasVesselDischargeRevisionId;
+        }
+
+        public void SetFullyDischargedNoticed(bool isFullyDischargedNoticed)
+        {
+            IsFullyDischargedNoticed = isFullyDischargedNoticed;
         }
 
         public void SetIpasReceived(Guid ipasVesselDischargeId, DateTime receivedAt)

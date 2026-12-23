@@ -8,10 +8,16 @@ namespace TDM.Application.Operation.VesselDischarges.Commands.SendVesselDischarg
     public class SendVesselDischargeToIpasCommand : IRequest<List<SendVesselDischargeToIpasResponse>>
     {
         public Guid ManifestItemId { get; set; }
+        public bool IsFullyDischargedNoticed { get; set; }
 
-        public SendVesselDischargeToIpasCommand(Guid manifestItemId)
+        public SendVesselDischargeToIpasCommand()
+        {
+        }
+
+        public SendVesselDischargeToIpasCommand(Guid manifestItemId, bool isFullyDischargedNoticed = false)
         {
             ManifestItemId = manifestItemId;
+            IsFullyDischargedNoticed = isFullyDischargedNoticed;
         }
     }
 }

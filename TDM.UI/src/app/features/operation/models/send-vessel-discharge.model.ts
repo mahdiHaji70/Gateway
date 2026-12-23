@@ -11,3 +11,8 @@ export interface SendVesselDischarge {
   isSend: boolean;
   sendError?: string;
 }
+
+export interface SendVesselDischargeToIpasRequest {
+  manifestItemId: string;
+  isFullyDischargedNoticed: boolean;
+}

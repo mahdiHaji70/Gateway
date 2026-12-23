@@ -48,6 +48,7 @@ namespace TDM.Application.Operation.VesselDischarges.Commands.SendVesselDischarg
                 Classification = vesselDischarge.Classification,
                 IgnitionTemperature = vesselDischarge.IgnitionTemperature,
                 IgnitionTemperatureUnit = vesselDischarge.IgnitionTemperatureUnit,
+                IsFullyDischargedNoticed = vesselDischarge.IsFullyDischargedNoticed,
 
                 IpasVesselDischargeId = vesselDischarge.IpasVesselDischargeId,
                 IpasVesselDischargeReceivedAt = vesselDischarge.IpasVesselDischargeReceivedAt,

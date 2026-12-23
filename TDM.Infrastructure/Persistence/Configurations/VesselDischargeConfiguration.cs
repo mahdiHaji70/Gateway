@@ -13,6 +13,7 @@ namespace TDM.Infrastructure.Persistence.Configurations
 
             builder.HasKey(x => x.Id);
             builder.Property(x => x.IsDischargeCompleted).IsRequired().HasDefaultValue(false);
+            builder.Property(x => x.IsFullyDischargedNoticed).IsRequired().HasDefaultValue(false);
             builder.HasOne(x => x.TransportType).WithMany(x => x.VesselDischarges)
                 .HasForeignKey(x => x.TransportTypeId).IsRequired().OnDelete(DeleteBehavior.Restrict);
             builder.Property(x => x.TransportTypeId).HasDefaultValue(TransportTypes.Yard);
