@@ -10,7 +10,10 @@ import { SendVesselDischarge } from '../../../models/send-vessel-discharge.model
 export class SendVesselDischargeComponent {
   manifestItems: DropdownOption[] = [];
   discharges: SendVesselDischarge[] = [];
-  form = new FormGroup({ manifestItem: new FormControl<DropdownOption | undefined>(undefined) });
+  form = new FormGroup({
+    manifestItem: new FormControl<DropdownOption | undefined>(undefined),
+    isFullyDischargedNoticed: new FormControl(false, { nonNullable: true })
+  });
 
   constructor(private manifestService: ManifestService, private vesselDischargeService: VesselDischargeService, private messageService: MessageService) { }
 
@@ -26,6 +29,8 @@ export class SendVesselDischargeComponent {
   }
 
   loadDischarges(event: any) {
+    this.form.controls.isFullyDischargedNoticed.setValue(false);
+    this.discharges = [];
     if (!event?.id) return;
     this.vesselDischargeService.getByManifestItemId(event.id).subscribe({
       next: (res: any) => this.discharges = (res.data || []).map((item: any) => ({ id: item.id, manifestItemNo: item.manifestItemNo, manifestNo: item.manifestNo, containerNo: item.containerNo, storeName: item.storeName, dischargeDate: item.dischargeDate, packNB: item.packNB, weight: item.weight, isDangerous: item.isDangerous, isSend: item.isSend })),
@@ -36,7 +41,10 @@ export class SendVesselDischargeComponent {
   onSubmit() {
     const manifestItemId = this.form.get('manifestItem')?.value?.id;
     if (!manifestItemId) return;
-    this.vesselDischargeService.sendToIpas(manifestItemId).subscribe({
+    this.vesselDischargeService.sendToIpas({
+      manifestItemId,
+      isFullyDischargedNoticed: this.form.controls.isFullyDischargedNoticed.value
+    }).subscribe({
       next: (res: any) => {
         (res.data || []).forEach((result: any) => {
           const discharge = this.discharges.find(x => x.id === result.vesselDischargeId);

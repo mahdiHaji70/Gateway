@@ -261,6 +261,7 @@
     "searchHint": "Search declaration number, waybill, or vehicle."
   },
   "vesselDischarge": {
+    "finalDischarges": "Has the discharge operation for this bill of lading been completed?",
     "searchHint": "Search manifest item, manifest number, or container."
   },
   "storeReceipt": {

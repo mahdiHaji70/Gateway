@@ -34,6 +34,7 @@ namespace TDM.Application.Operation.VesselDischarges.Commands.SendVesselDischarg
 
         public decimal? IgnitionTemperature { get; set; }
         public string? IgnitionTemperatureUnit { get; set; }
+        public bool IsFullyDischargedNoticed { get; set; }
 
         public Guid? IpasVesselDischargeId { get; set; }
         public DateTime? IpasVesselDischargeReceivedAt { get; set; }

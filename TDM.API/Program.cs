@@ -40,6 +40,7 @@ builder.Services.AddOpenApi();
 builder.Services.AddSwaggerGen(options =>
 {
     options.SwaggerDoc("v1", new() { Title = "TDM (Terminal Data Manager)", Version = "v1" });
+    options.CustomSchemaIds(type => type.FullName?.Replace("+", ".") ?? type.Name);
 
     // Add JWT support to Swagger
     options.AddSecurityDefinition("Bearer", new Microsoft.OpenApi.OpenApiSecurityScheme

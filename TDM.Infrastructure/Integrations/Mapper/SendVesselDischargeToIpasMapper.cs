@@ -25,7 +25,7 @@ namespace TDM.Infrastructure.Integrations.Mapper
                 CarrierFullWeight = sendVesselDischargeToIpasRequest.Weight + 1000m,
                 GateInDateTime = sendVesselDischargeToIpasRequest.DischargeDate,
                 GateOutDateTime = sendVesselDischargeToIpasRequest.DischargeDate,
-                IsFullyDischargedNoticed = false,
+                IsFullyDischargedNoticed = sendVesselDischargeToIpasRequest.IsFullyDischargedNoticed,
                 Remark = "TO DO",
 
                 GeneralCargoList = sendVesselDischargeToIpasRequest.CargoTypeId == CargoTypes.GeneralCargo
