@@ -44,6 +44,10 @@ export class StoreExitDocumentService {
     return this.apiService.get(`${ApiEndpoints.Store_Exit_Documents}/${id}`);
   }
 
+  getDischargeParents(id: string): Observable<any> {
+    return this.apiService.get(`${ApiEndpoints.Store_Exit_Documents}/${id}/discharge-parents`);
+  }
+
   create(request: CreateStoreExitDocumentRequest): Observable<any> {
     return this.apiService.post(ApiEndpoints.Store_Exit_Documents, request);
   }

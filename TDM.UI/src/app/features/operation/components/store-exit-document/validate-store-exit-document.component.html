@@ -17,6 +17,34 @@
       </div>
 
       <form [formGroup]="form" (ngSubmit)="submit()" ngNativeValidate>
+        <div class="allocation-mode">
+          <label>
+            <input type="radio" formControlName="allocationMode" value="automatic"
+              (change)="onAllocationModeChange()" />
+            {{ 'storeExitDocument.automaticParentSelection' | translate }}
+          </label>
+          <label>
+            <input type="radio" formControlName="allocationMode" value="custom"
+              (change)="onAllocationModeChange()" />
+            {{ 'storeExitDocument.selectDischargeParent' | translate }}
+          </label>
+        </div>
+
+        <div *ngIf="form.controls.allocationMode.value === 'custom'" class="grid">
+          <div class="col-12 md:col-8">
+            <app-drop-down [options]="parentOptions" [formGroup]="form" [controlName]="'parentOperation'"
+              [labelKey]="'storeExitDocument.parentDischarge'" [required]="true"></app-drop-down>
+            <small *ngIf="isLoadingParents" class="text-secondary">{{ 'storeExitDocument.loadingParents' | translate }}</small>
+            <small *ngIf="!isLoadingParents && parentsLoaded && availableParents.length === 0"
+              class="text-secondary">{{ 'storeExitDocument.noAvailableParents' | translate }}</small>
+          </div>
+          <div *ngIf="selectedParent" class="col-12 md:col-4 parent-capacity">
+            <span *ngIf="!isBulk">{{ 'storeExitDocument.remainingPacks' | translate }}: {{ selectedParent.remainingPackNb | number }}</span>
+            <span>{{ 'storeExitDocument.remainingWeight' | translate }}: {{ selectedParent.remainingWeight | number }} kg</span>
+            <span *ngIf="!isBulk">{{ 'storeExitDocument.unitWeight' | translate }}: {{ selectedParent.unitWeight | number }} kg</span>
+          </div>
+        </div>
+
         <div class="grid">
           <div *ngIf="!isBulk" class="col-12 sm:col-6 md:col-4">
             <app-input-number [formGroup]="form" [controlName]="'packNb'"
@@ -31,7 +59,7 @@
           <button pButton type="button" severity="secondary" [label]="'common.cancel' | translate"
             routerLink="/operation/store-exit-document"></button>
           <button pButton type="submit" icon="pi pi-check" [label]="'storeExitDocument.validate' | translate"
-            [loading]="isSaving" [disabled]="document.stateCode !== 'Issued' || form.invalid || isSaving"></button>
+            [loading]="isSaving" [disabled]="document.stateCode !== 'Issued' || form.invalid || isSaving || isLoadingParents"></button>
         </div>
       </form>
     </ng-container>

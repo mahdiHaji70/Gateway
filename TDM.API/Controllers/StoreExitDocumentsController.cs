@@ -7,6 +7,7 @@ using TDM.Application.Doc.StoreExitDocuments.Commands.CreateStoreExitDocument;
 using TDM.Application.Doc.StoreExitDocuments.Commands.SendLandExitDeliveryToIpas;
 using TDM.Application.Doc.StoreExitDocuments.Commands.ValidateStoreExitDocument;
 using TDM.Application.Doc.StoreExitDocuments.Queries.GetStoreExitDocumentById;
+using TDM.Application.Doc.StoreExitDocuments.Queries.GetStoreExitDischargeParents;
 using TDM.Application.Doc.StoreExitDocuments.Queries.GetStoreExitDocuments;
 using TDM.Application.Doc.StoreExitDocuments.Queries.GetStoreExitReceiptLookup;
 
@@ -57,6 +58,13 @@ namespace TDM.API.Controllers
         public async Task<IActionResult> GetById(Guid id, CancellationToken cancellationToken)
         {
             var result = await _mediator.Send(new GetStoreExitDocumentByIdQuery(id), cancellationToken);
+            return Ok(ApiResponse.Success(result));
+        }
+
+        [HttpGet("{id:guid}/discharge-parents")]
+        public async Task<IActionResult> GetDischargeParents(Guid id, CancellationToken cancellationToken)
+        {
+            var result = await _mediator.Send(new GetStoreExitDischargeParentsQuery(id), cancellationToken);
             return Ok(ApiResponse.Success(result));
         }
 

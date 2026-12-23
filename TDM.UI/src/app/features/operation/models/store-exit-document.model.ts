@@ -29,6 +29,18 @@ export interface CreateStoreExitDocumentRequest {
 export interface ValidateStoreExitDocumentRequest {
   packNb: number;
   weight: number;
+  parentOperationId?: string;
+}
+
+export interface StoreExitDischargeParentOption {
+  id: string;
+  storeName?: string | null;
+  containerNo?: string | null;
+  commodityName?: string | null;
+  date: string | Date;
+  remainingPackNb: number;
+  remainingWeight: number;
+  unitWeight: number;
 }
 
 export interface StoreExitDocument {
