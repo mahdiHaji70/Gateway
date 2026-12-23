@@ -24,6 +24,11 @@ namespace TDM.Infrastructure.Persistence.Repositories
             var dischargeOperations = await _dbSet
                 .AsNoTracking()
                 .Include(x => x.StoreReceiptHead)
+                .Include(x => x.Store)
+                .Include(x => x.StoreReceiptContainer)
+                    .ThenInclude(x => x!.Container)
+                .Include(x => x.StoreReceiptGood)
+                    .ThenInclude(x => x!.Commodity)
                 .Where(x => x.StoreReceiptHeadId == storeReceiptId
                     && x.StoreReceiptHead.TerminalCode == terminalCode
                     && x.OperationType.Code == operationTypeCode

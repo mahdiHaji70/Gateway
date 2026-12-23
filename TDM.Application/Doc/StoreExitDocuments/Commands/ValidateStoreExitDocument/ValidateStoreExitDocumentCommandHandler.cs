@@ -52,9 +52,16 @@ namespace TDM.Application.Doc.StoreExitDocuments.Commands.ValidateStoreExitDocum
                 throw new NotFoundException($"Discharge operations for store receipt '{document.StoreReceiptHeadId}'");
 
             var isBulk = document.StoreReceiptHead!.CargoTypeId == CargoTypes.Bulk;
-            var allocations = isBulk
-                ? AllocateBulkExit(capacities, request.PackNb, request.Weight)
-                : AllocateCountableExit(capacities, request.PackNb, request.Weight);
+            var allocations = request.ParentOperationId.HasValue
+                ? AllocateSelectedParent(
+                    capacities,
+                    request.ParentOperationId.Value,
+                    isBulk,
+                    request.PackNb,
+                    request.Weight)
+                : isBulk
+                    ? AllocateBulkExit(capacities, request.PackNb, request.Weight)
+                    : AllocateCountableExit(capacities, request.PackNb, request.Weight);
 
             var operationTypeCode = OperationTypeCode.EFS.ToString();
             var operationType = (await _operationTypeRepository.GetByCodesAsync(
@@ -105,6 +112,24 @@ namespace TDM.Application.Doc.StoreExitDocuments.Commands.ValidateStoreExitDocum
             document.MarkValidated(validatedStateId);
 
             await _unitOfWork.SaveChangesAsync(cancellationToken);
+        }
+
+        private static List<ExitAllocation> AllocateSelectedParent(
+            IReadOnlyList<StoreExitDischargeCapacity> capacities,
+            Guid parentOperationId,
+            bool isBulk,
+            long requestedPackNb,
+            decimal requestedWeight)
+        {
+            var selectedCapacity = capacities.FirstOrDefault(
+                capacity => capacity.DischargeOperation.Id == parentOperationId);
+            if (selectedCapacity is null)
+                throw new DomainValidationException(
+                    "The selected discharge operation is not available for this store receipt.");
+
+            return isBulk
+                ? AllocateBulkExit([selectedCapacity], requestedPackNb, requestedWeight)
+                : AllocateCountableExit([selectedCapacity], requestedPackNb, requestedWeight);
         }
 
         private static List<ExitAllocation> AllocateBulkExit(

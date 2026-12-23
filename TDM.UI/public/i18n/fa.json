@@ -273,6 +273,17 @@
     "searchHint": "جستجو بر اساس شماره رسید، اعلامیه سفر یا شماره اظهارنامه آیپس."
   },
   "storeExitDocument": {
+    "automaticParentSelection": "انتخاب خودکار تخلیه مبنا",
+    "selectDischargeParent": "انتخاب تخلیه مبنا",
+    "parentDischarge": "تخلیه مبنا",
+    "loadingParents": "در حال بارگذاری تخلیه‌های دارای موجودی...",
+    "noAvailableParents": "هیچ تخلیه‌ای موجودی قابل استفاده ندارد.",
+    "remainingPacks": "تعداد بسته باقی‌مانده",
+    "remainingWeight": "وزن باقی‌مانده",
+    "unitWeight": "وزن واحد",
+    "parentRemainingWeight": "وزن باقی‌مانده: {{weight}} کیلوگرم",
+    "parentRemainingCountable": "بسته باقی‌مانده: {{packs}}",
+    "parentOption": "{{remaining}} | {{store}} | {{cargo}} | {{date}}",
     "searchHint": "جستجو بر اساس شماره سند خروج، وسیله نقلیه، شماره قبض، شماره اظهارنامه یا شماره اعلامیه سفر.",
     "title": "سند خروج از انبار",
     "create": "ثبت سند خروج",

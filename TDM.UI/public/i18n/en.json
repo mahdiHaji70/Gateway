@@ -273,6 +273,17 @@
     "searchHint": "Search receipt number, voyage notice, or IPAS declaration number."
   },
   "storeExitDocument": {
+    "automaticParentSelection": "Automatic parent selection",
+    "selectDischargeParent": "Select a discharge parent",
+    "parentDischarge": "Discharge parent",
+    "loadingParents": "Loading available discharge parents...",
+    "noAvailableParents": "No discharge parent has remaining capacity.",
+    "remainingPacks": "Remaining packs",
+    "remainingWeight": "Remaining weight",
+    "unitWeight": "Unit weight",
+    "parentRemainingWeight": "Remaining weight: {{weight}} kg",
+    "parentRemainingCountable": "Remaining packs: {{packs}}",
+    "parentOption": "{{date}} | {{cargo}} | {{store}} | {{remaining}}",
     "title": "Store Exit Document",
     "searchHint": "Search exit serial, vehicle number, receipt number, declaration number, or voyage notice.",
     "create": "Create exit document",
