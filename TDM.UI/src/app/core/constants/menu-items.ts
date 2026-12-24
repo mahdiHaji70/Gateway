@@ -7,6 +7,7 @@ export const MenuLabelKeys: Record<string, string> = {
     'Store Exit Document': 'menu.storeExitDocument',
     Document: 'menu.document',
     Manifest: 'menu.manifest',
+    'Tally Quantity Variances': 'menu.tallyQuantityVariances',
     Declaration: 'menu.declaration',
     'Issue Request': 'menu.issueRequest',
     'Store Receipts': 'menu.storeReceipts',
@@ -61,6 +62,7 @@ export const MenuItems = [
         icon: 'pi pi-file',
         items: [
             { label: 'Manifest', path: 'document/manifest-list' },
+            { label: 'Tally Quantity Variances', path: 'document/tally-quantity-variances' },
             { label: 'Declaration', path: 'document/declaration-list' },
             { label: 'Issue Request', path: 'document/store-receipt-issue-request' },
             { label: 'Store Receipts', path: 'document/store-receipts' },

@@ -39,6 +39,8 @@ import { StoreReceiptListComponent } from './components/store-receipt-list/store
 import { WarehouseAllocationComponent } from './components/warehouse-allocation/warehouse-allocation.component';
 import { BasicInformationService } from '../basic-information/services/basic-information.service';
 import { I18nModule } from '../../core/i18n/i18n.module';
+import { TallyQuantityVariancesComponent } from './components/tally-quantity-variances/tally-quantity-variances.component';
+import { TallyQuantityVarianceService } from './services/tally-quantity-variance.service';
 
 
 
@@ -57,6 +59,7 @@ import { I18nModule } from '../../core/i18n/i18n.module';
     MarineStoreReceiptIssueComponent,
     StoreReceiptListComponent,
     WarehouseAllocationComponent,
+    TallyQuantityVariancesComponent,
   ],
   imports: [
     CommonModule,
@@ -87,7 +90,8 @@ import { I18nModule } from '../../core/i18n/i18n.module';
     StoreReceiptService,
     StoreReceiptIssueRequestService,
     RequestConfirmationService,
-    ManifestService
+    ManifestService,
+    TallyQuantityVarianceService
   ]
 })
 export class DocumentModule { }
