@@ -10,6 +10,7 @@ import { LandStoreReceiptIssueComponent } from './components/land-store-receipt-
 import { MarineStoreReceiptIssueComponent } from './components/marine-store-receipt-issue/marine-store-receipt-issue.component';
 import { StoreReceiptListComponent } from './components/store-receipt-list/store-receipt-list.component';
 import { WarehouseAllocationComponent } from './components/warehouse-allocation/warehouse-allocation.component';
+import { TallyQuantityVariancesComponent } from './components/tally-quantity-variances/tally-quantity-variances.component';
 
 const routes: Routes = [
     { path: 'declaration-list', component: DeclarationListComponent},
@@ -22,6 +23,7 @@ const routes: Routes = [
     { path: 'land-store-receipt-issue', component: LandStoreReceiptIssueComponent},
     { path: 'marine-store-receipt-issue', component: MarineStoreReceiptIssueComponent},
     { path: 'warehouse-allocation/:id/:srNo', component: WarehouseAllocationComponent},
+    { path: 'tally-quantity-variances', component: TallyQuantityVariancesComponent},
 
 ];
 

@@ -1,0 +1,115 @@
+<div class="group-box tally-variance-filter">
+    <form [formGroup]="form">
+        <div class="grid p-fluid">
+            <div class="col-12 md:col-6 lg:col-4">
+                <app-drop-down [options]="voyages" [formGroup]="form" [controlName]="'voyage'"
+                    [labelKey]="'fields.voyage'" [required]="true"
+                    (filterChange)="loadVoyages($event)"
+                    (selectionChange)="onVoyageSelected($event)" (clearEvent)="onVoyageCleared()">
+                </app-drop-down>
+            </div>
+        </div>
+    </form>
+</div>
+
+@if (isLoading) {
+<div class="group-box">{{ 'common.loading' | translate }}</div>
+}
+
+@if (selectedVoyage && !isLoading && variances.length === 0) {
+<div class="group-box">{{ 'common.noRecords' | translate }}</div>
+}
+
+@for (variance of variances; track variance.id) {
+<p-panel [toggleable]="true" styleClass="tally-variance-panel">
+    <ng-template pTemplate="header">
+        <div class="tally-variance-panel-header">
+            <strong>{{ variance.voyageNoticeNo || selectedVoyage?.name }}</strong>
+            <span class="variance-status" [class.approved]="variance.isApproved">
+                {{ (variance.isApproved ? 'tallyQuantityVariance.approved' : 'tallyQuantityVariance.notApproved') | translate }}
+            </span>
+        </div>
+    </ng-template>
+
+    <div class="tally-variance-summary">
+        <div><strong>{{ 'tallyQuantityVariance.vessel' | translate }}:</strong> {{ variance.vessel || '-' }}</div>
+        <div><strong>{{ 'tallyQuantityVariance.berth' | translate }}:</strong> {{ variance.berth || '-' }}</div>
+        <div><strong>{{ 'tallyQuantityVariance.shippingLine' | translate }}:</strong> {{ variance.voyageShippingLine || '-' }}</div>
+        <div><strong>{{ 'tallyQuantityVariance.shippingAgent' | translate }}:</strong> {{ variance.shippingAgent || '-' }}</div>
+    </div>
+
+    <div class="flex justify-content-end mb-3">
+        <button pButton type="button" icon="pi pi-check" [label]="(variance.isApproved ? 'tallyQuantityVariance.approved' : 'tallyQuantityVariance.confirm') | translate"
+            [disabled]="variance.isApproved || confirmingIds.has(variance.id)"
+            [loading]="confirmingIds.has(variance.id)" (click)="confirm(variance)"></button>
+    </div>
+
+    @for (bill of variance.billOfLadings; track bill.id) {
+    <section class="variance-bill">
+        <h3>{{ 'tallyQuantityVariance.billOfLading' | translate }}: {{ bill.no }}</h3>
+        <div class="tally-variance-summary">
+            <div><strong>{{ 'tallyQuantityVariance.consignee' | translate }}:</strong> {{ bill.consignee || '-' }}</div>
+            <div><strong>{{ 'tallyQuantityVariance.consignor' | translate }}:</strong> {{ bill.consignor || '-' }}</div>
+            <div><strong>{{ 'tallyQuantityVariance.packageQuantity' | translate }}:</strong> {{ bill.packageQuantity }}</div>
+            <div><strong>{{ 'tallyQuantityVariance.overage' | translate }}:</strong> {{ bill.overage }}</div>
+            <div><strong>{{ 'tallyQuantityVariance.shortage' | translate }}:</strong> {{ bill.shortage }}</div>
+        </div>
+
+        @if (bill.containerList.length > 0) {
+        <h4>{{ 'tallyQuantityVariance.containers' | translate }}</h4>
+        <p-table [value]="bill.containerList" styleClass="p-datatable-gridlines p-datatable-sm">
+            <ng-template pTemplate="header"><tr>
+                <th>{{ 'fields.number' | translate }}</th><th>{{ 'tallyQuantityVariance.isoCode' | translate }}</th>
+                <th>{{ 'tallyQuantityVariance.sealNumber' | translate }}</th><th>{{ 'tallyQuantityVariance.varianceType' | translate }}</th>
+                <th>{{ 'tallyQuantityVariance.billOfLadingAmount' | translate }}</th><th>{{ 'tallyQuantityVariance.dischargeAmount' | translate }}</th>
+                <th>{{ 'tallyQuantityVariance.overageAmount' | translate }}</th><th>{{ 'tallyQuantityVariance.shortageAmount' | translate }}</th>
+            </tr></ng-template>
+            <ng-template pTemplate="body" let-container><tr>
+                <td>{{ container.no }}</td><td>{{ container.isoCode }}</td><td>{{ container.sealNumber }}</td><td>{{ container.varianceTypeName }}</td>
+                <td>{{ container.billOfLadingAmount }}</td><td>{{ container.dischargeAmount }}</td><td>{{ container.overageAmount }}</td><td>{{ container.shortageAmount }}</td>
+            </tr></ng-template>
+        </p-table>
+        }
+
+        @if (bill.generalCargoList.length > 0) {
+        <h4>{{ 'tallyQuantityVariance.generalCargo' | translate }}</h4>
+        <p-table [value]="bill.generalCargoList" styleClass="p-datatable-gridlines p-datatable-sm">
+            <ng-template pTemplate="header"><tr>
+                <th>{{ 'tallyQuantityVariance.description' | translate }}</th><th>{{ 'tallyQuantityVariance.hsCode' | translate }}</th>
+                <th>{{ 'tallyQuantityVariance.packageType' | translate }}</th><th>{{ 'tallyQuantityVariance.packageQuantity' | translate }}</th>
+                <th>{{ 'tallyQuantityVariance.grossWeight' | translate }}</th><th>{{ 'tallyQuantityVariance.netWeight' | translate }}</th>
+                <th>{{ 'tallyQuantityVariance.varianceType' | translate }}</th><th>{{ 'tallyQuantityVariance.billOfLadingAmount' | translate }}</th>
+                <th>{{ 'tallyQuantityVariance.dischargeAmount' | translate }}</th><th>{{ 'tallyQuantityVariance.overageAmount' | translate }}</th>
+                <th>{{ 'tallyQuantityVariance.shortageAmount' | translate }}</th>
+            </tr></ng-template>
+            <ng-template pTemplate="body" let-good><tr>
+                <td>{{ good.description }}</td><td>{{ good.hsCode }}</td><td>{{ good.packageType }}</td><td>{{ good.packageQuantity }}</td>
+                <td>{{ good.grossWeight }}</td><td>{{ good.netWeight }}</td><td>{{ good.varianceTypeName }}</td>
+                <td>{{ good.billOfLadingAmount }}</td><td>{{ good.dischargeAmount }}</td><td>{{ good.overageAmount }}</td><td>{{ good.shortageAmount }}</td>
+            </tr></ng-template>
+        </p-table>
+        }
+
+        @if (bill.bulkList.length > 0) {
+        <h4>{{ 'tallyQuantityVariance.bulk' | translate }}</h4>
+        <p-table [value]="bill.bulkList" styleClass="p-datatable-gridlines p-datatable-sm">
+            <ng-template pTemplate="header"><tr>
+                <th>{{ 'tallyQuantityVariance.description' | translate }}</th><th>{{ 'tallyQuantityVariance.hsCode' | translate }}</th>
+                <th>{{ 'tallyQuantityVariance.weight' | translate }}</th><th>{{ 'tallyQuantityVariance.dangerous' | translate }}</th>
+                <th>{{ 'tallyQuantityVariance.varianceType' | translate }}</th><th>{{ 'tallyQuantityVariance.billOfLadingAmount' | translate }}</th>
+                <th>{{ 'tallyQuantityVariance.dischargeAmount' | translate }}</th><th>{{ 'tallyQuantityVariance.overageAmount' | translate }}</th>
+                <th>{{ 'tallyQuantityVariance.shortageAmount' | translate }}</th>
+            </tr></ng-template>
+            <ng-template pTemplate="body" let-good><tr>
+                <td>{{ good.description }}</td><td>{{ good.hsCode }}</td><td>{{ good.weight }}</td>
+                <td>{{ (good.isDangerous ? 'common.yes' : 'common.no') | translate }}</td><td>{{ good.varianceTypeName }}</td>
+                <td>{{ good.billOfLadingAmount }}</td><td>{{ good.dischargeAmount }}</td><td>{{ good.overageAmount }}</td><td>{{ good.shortageAmount }}</td>
+            </tr></ng-template>
+        </p-table>
+        }
+    </section>
+    }
+</p-panel>
+}
+
+<p-toast></p-toast>
