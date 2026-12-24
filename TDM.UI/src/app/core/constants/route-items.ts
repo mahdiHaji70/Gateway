@@ -5,6 +5,16 @@ export const RouteItems = [
         translationKey: 'menu.sendDischarge'
     },
     {
+        label: 'Voyage Loading Completion',
+        path: 'operation/voyage-loading-completion',
+        translationKey: 'menu.voyageLoadingCompletion'
+    },
+    {
+        label: 'Voyage Discharging Completion',
+        path: 'operation/voyage-discharging-completion',
+        translationKey: 'menu.voyageDischargingCompletion'
+    },
+    {
         label: 'Sync With Ipas',
         path: 'sync/sync-gateway',
         translationKey: 'menu.syncWithIpas'

@@ -1,0 +1,33 @@
+<div class="group-box voyage-completion-page">
+  <h2>{{ 'voyageCompletion.dischargingTitle' | translate }}</h2>
+
+  <form [formGroup]="form" (ngSubmit)="sendCompletion()" ngNativeValidate>
+    <div class="grid">
+      <div class="col-12 md:col-8 lg:col-5">
+        <app-drop-down
+          [options]="voyages"
+          [formGroup]="form"
+          [controlName]="'voyage'"
+          [labelKey]="'fields.voyage'"
+          [required]="true"
+          (filterChange)="loadVoyages($event)">
+        </app-drop-down>
+      </div>
+    </div>
+
+    <div class="grid mt-2">
+      <div class="col-12 md:col-4">
+        <button
+          pButton
+          type="submit"
+          icon="pi pi-check"
+          [label]="'voyageCompletion.sendDischarging' | translate"
+          [disabled]="form.invalid || isSubmitting || isLoadingVoyages"
+          [loading]="isSubmitting">
+        </button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<p-toast></p-toast>

@@ -33,6 +33,8 @@
     "document": "اسناد",
     "manifest": "مانیفست",
     "tallyQuantityVariances": "صورت مجلس کسر و اضافه",
+    "voyageLoadingCompletion": "اعلام اتمام بارگیری سفر",
+    "voyageDischargingCompletion": "اعلام اتمام تخلیه سفر",
     "declaration": "اظهارنامه",
     "issueRequest": "درخواست صدور",
     "storeReceipts": "قبض انبار",
@@ -311,6 +313,18 @@
     "bulk": "کالای فله",
     "weight": "وزن",
     "dangerous": "خطرناک"
+  },
+  "voyageCompletion": {
+    "loadingTitle": "اعلام اتمام بارگیری سفر",
+    "dischargingTitle": "اعلام اتمام تخلیه سفر",
+    "sendLoading": "اعلام اتمام بارگیری",
+    "sendDischarging": "اعلام اتمام تخلیه",
+    "failed": "ارسال اعلام اتمام عملیات ناموفق بود",
+    "loadingSucceeded": "اعلام اتمام بارگیری سفر با موفقیت ارسال شد.",
+    "dischargingSucceeded": "اعلام اتمام تخلیه سفر با موفقیت ارسال شد.",
+    "loadingReturnedFalse": "سامانه، اعلام اتمام بارگیری سفر را تأیید نکرد.",
+    "dischargingReturnedFalse": "سامانه، اعلام اتمام تخلیه سفر را تأیید نکرد.",
+    "terminalCodeUnavailable": "کد پایانه کاربر در دسترس نیست."
   },
   "storeExitDocument": {
     "automaticParentSelection": "انتخاب خودکار تخلیه مبنا",

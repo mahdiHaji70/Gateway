@@ -55,6 +55,9 @@ import { I18nModule } from '../../core/i18n/i18n.module';
 import { StoreExitDocumentComponent } from './components/store-exit-document/store-exit-document.component';
 import { StoreExitDocumentListComponent } from './components/store-exit-document/store-exit-document-list.component';
 import { ValidateStoreExitDocumentComponent } from './components/store-exit-document/validate-store-exit-document.component';
+import { VoyageLoadingCompletionComponent } from './components/voyage-loading-completion/voyage-loading-completion.component';
+import { VoyageDischargingCompletionComponent } from './components/voyage-discharging-completion/voyage-discharging-completion.component';
+import { VoyageCompletionService } from './services/voyage-completion.service';
 
 @NgModule({
   declarations: [    
@@ -84,7 +87,9 @@ import { ValidateStoreExitDocumentComponent } from './components/store-exit-docu
     VesselLoadingPermitComponent,
     StoreExitDocumentComponent,
     StoreExitDocumentListComponent,
-    ValidateStoreExitDocumentComponent
+    ValidateStoreExitDocumentComponent,
+    VoyageLoadingCompletionComponent,
+    VoyageDischargingCompletionComponent
   ],
   imports: [
     CommonModule,
@@ -119,7 +124,8 @@ import { ValidateStoreExitDocumentComponent } from './components/store-exit-docu
     VesselDischargeService,
     ManifestService,
     LoadingPermitService,
-    VesselLoadingPermitService
+    VesselLoadingPermitService,
+    VoyageCompletionService
   ]
 })
 export class OperationModule { }

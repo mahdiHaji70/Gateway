@@ -30,6 +30,8 @@
     "discharge": "Discharge",
     "vesselDischarge": "Vessel Discharge",
     "storeExitDocument": "Store Exit Document",
+    "voyageLoadingCompletion": "Voyage Loading Completion",
+    "voyageDischargingCompletion": "Voyage Discharging Completion",
     "document": "Document",
     "manifest": "Manifest",
     "tallyQuantityVariances": "Tally Quantity Variances",
@@ -311,6 +313,18 @@
     "bulk": "Bulk cargo",
     "weight": "Weight",
     "dangerous": "Dangerous"
+  },
+  "voyageCompletion": {
+    "loadingTitle": "Voyage Loading Completion",
+    "dischargingTitle": "Voyage Discharging Completion",
+    "sendLoading": "Send loading completion",
+    "sendDischarging": "Send discharging completion",
+    "failed": "Completion request failed",
+    "loadingSucceeded": "Voyage loading completion was sent successfully.",
+    "dischargingSucceeded": "Voyage discharging completion was sent successfully.",
+    "loadingReturnedFalse": "The service did not confirm voyage loading completion.",
+    "dischargingReturnedFalse": "The service did not confirm voyage discharging completion.",
+    "terminalCodeUnavailable": "The current user's terminal code is unavailable."
   },
   "storeExitDocument": {
     "automaticParentSelection": "Automatic parent selection",
