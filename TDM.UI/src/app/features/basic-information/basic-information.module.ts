@@ -58,6 +58,8 @@ import { UserTerminalListComponent } from './components/user-terminal/user-termi
 import { UserService } from './services/user.service';
 import { StoreExitDocumentStateComponent } from './components/store-exit-document-state/store-exit-document-state.component';
 import { StoreExitDocumentStateListComponent } from './components/store-exit-document-state/store-exit-document-state-list/store-exit-document-state-list.component';
+import { TransportTypeComponent } from './components/transport-type/transport-type.component';
+import { TransportTypeListComponent } from './components/transport-type/transport-type-list/transport-type-list.component';
 
 
 @NgModule({
@@ -105,7 +107,9 @@ import { StoreExitDocumentStateListComponent } from './components/store-exit-doc
     UserTerminalComponent,
     UserTerminalListComponent,
     StoreExitDocumentStateComponent,
-    StoreExitDocumentStateListComponent
+    StoreExitDocumentStateListComponent,
+    TransportTypeComponent,
+    TransportTypeListComponent
   ],
   imports: [
     CommonModule,

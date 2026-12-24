@@ -55,6 +55,7 @@ export class VesselDischargeListComponent {
           manifestNo: item.manifestNo,
           containerNo: item.containerNo,
           storeName: item.storeName,
+          transportTypeName: item.transportTypeName,
           dischargeDate: item.dischargeDate,
           packNB: item.packNB,
           weight: item.weight,

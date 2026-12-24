@@ -44,6 +44,8 @@ import { UserTerminalListComponent } from './components/user-terminal/user-termi
 import { UserTerminalComponent } from './components/user-terminal/user-terminal.component';
 import { StoreExitDocumentStateComponent } from './components/store-exit-document-state/store-exit-document-state.component';
 import { StoreExitDocumentStateListComponent } from './components/store-exit-document-state/store-exit-document-state-list/store-exit-document-state-list.component';
+import { TransportTypeComponent } from './components/transport-type/transport-type.component';
+import { TransportTypeListComponent } from './components/transport-type/transport-type-list/transport-type-list.component';
 
 const routes: Routes = [
   { path: 'traffic-list', component: TrafficListComponent },
@@ -117,6 +119,10 @@ const routes: Routes = [
   { path: 'service-list', component: ServiceListComponent },
   { path: 'service', component: ServiceComponent },
   { path: 'service/:id', component: ServiceComponent },
+
+  { path: 'transport-type-list', component: TransportTypeListComponent },
+  { path: 'transport-type', component: TransportTypeComponent },
+  { path: 'transport-type/:id', component: TransportTypeComponent },
 
   { path: 'store-exit-document-state-list', component: StoreExitDocumentStateListComponent },
   { path: 'store-exit-document-state', component: StoreExitDocumentStateComponent },

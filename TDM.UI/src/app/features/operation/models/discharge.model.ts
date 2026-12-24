@@ -21,6 +21,7 @@ export class Discharge {
     ignitionTemperature?: number;
     ignitionTemperatureUnit?: string;
 
+    transportTypeId!: string;
     terminalCode: string;
 
     constructor(

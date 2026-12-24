@@ -51,7 +51,7 @@ export class DischargeListComponent {
       next: (res: any) => {
         this.totalRecords = res.data.totalCount;
         this.discharges = res.data.items.map((item: any) => new DischargeFull(item.declarationId, item.ipasDeclarationNo, item.dischargeDate, item.vehicleNumber,
-          item.wayBillNo, item.storeId, item.storeName, item.packNB, item.weight, item.volume, item.id));
+          item.wayBillNo, item.storeId, item.storeName, item.packNB, item.weight, item.volume, item.id, item.transportTypeName));
       },
       error: (error: any) => showApiError(this.messageService, error)
     });

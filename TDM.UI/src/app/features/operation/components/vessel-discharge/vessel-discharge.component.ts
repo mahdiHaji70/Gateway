@@ -22,6 +22,7 @@ export class VesselDischargeComponent {
   manifestItems: DropdownOption[] = [];
   containers: DropdownOption[] = [];
   stores: DropdownOption[] = [];
+  transportTypes: DropdownOption[] = [];
   manifestItem?: ManifestItem;
   cargoSummary: string[] = [];
 
@@ -29,6 +30,7 @@ export class VesselDischargeComponent {
     manifestItem: new FormControl<DropdownOption | undefined>(undefined),
     container: new FormControl<DropdownOption | undefined>(undefined),
     store: new FormControl<DropdownOption | undefined>(undefined),
+    transportType: new FormControl<DropdownOption | undefined>(undefined),
     dischargeDate: new FormControl<Date | undefined>(new Date()),
     packNumber: new FormControl<number | undefined>(0),
     weight: new FormControl<number | undefined>(0),
@@ -62,6 +64,7 @@ export class VesselDischargeComponent {
       } else {
         this.loadManifestItems();
         this.loadStores();
+        this.loadTransportTypes();
       }
     });
   }
@@ -109,6 +112,16 @@ export class VesselDischargeComponent {
     });
   }
 
+  loadTransportTypes(search: string = '') {
+    this.basicInformationService.getLookup('TransportTypes', search).subscribe({
+      next: (res: any) => {
+        this.transportTypes = (res.data?.items || []).map((item: any) =>
+          new DropdownOption(item.id, item.name));
+      },
+      error: (error: any) => showApiError(this.messageService, error)
+    });
+  }
+
   loadManifestItem(event: any) {
     if (!event?.id) return;
 
@@ -150,14 +163,17 @@ export class VesselDischargeComponent {
         const itemOption = new DropdownOption(res.data.id || data.manifestItemId,
           `${res.data.manifestItemNo} / ${res.data.manifestNo}`);
         const storeOption = new DropdownOption(data.storeId, data.storeName);
+        const transportTypeOption = new DropdownOption(data.transportTypeId, data.transportTypeName);
         this.manifestItems = [itemOption];
         this.stores = [storeOption];
+        this.transportTypes = [transportTypeOption];
         this.setContainerOptions();
         const container = this.containers.find(x => x.id === data.manifestContainerId);
         this.form.patchValue({
           manifestItem: itemOption,
           container,
           store: storeOption,
+          transportType: transportTypeOption,
           dischargeDate: new Date(data.dischargeDate),
           packNumber: data.packNB,
           weight: data.weight,
@@ -240,6 +256,7 @@ export class VesselDischargeComponent {
     discharge.id = this.id;
     discharge.terminalCode = this.localStorageService.getItem('terminalCode')!;
     discharge.storeId = this.form.get('store')?.value?.id!;
+    discharge.transportTypeId = this.form.get('transportType')?.value?.id!;
     discharge.manifestItemId = this.form.get('manifestItem')?.value?.id!;
     discharge.manifestContainerId = this.form.get('container')?.value?.id || undefined;
     discharge.dischargeDate = this.form.get('dischargeDate')?.value!;
