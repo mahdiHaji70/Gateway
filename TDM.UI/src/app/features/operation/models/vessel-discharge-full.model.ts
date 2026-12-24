@@ -4,6 +4,7 @@ export class VesselDischargeFull {
   manifestNo!: string;
   containerNo?: string;
   storeName!: string;
+  transportTypeName?: string;
   dischargeDate!: Date;
   packNB!: number;
   weight!: number;

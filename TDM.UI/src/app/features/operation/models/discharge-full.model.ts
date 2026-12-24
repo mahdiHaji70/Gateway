@@ -10,6 +10,7 @@ export class DischargeFull {
 
   storeId!: string;
   storeName!: string;
+  transportTypeName?: string;
 
   packNumber!: number;
   weight!: number;
@@ -26,7 +27,8 @@ export class DischargeFull {
     packNumber: number,
     weight: number,
     volume?: number,
-    id?: string
+    id?: string,
+    transportTypeName?: string
   ) {
     this.id = id;
     this.declarationId = declarationId;
@@ -39,5 +41,6 @@ export class DischargeFull {
     this.packNumber = packNumber;
     this.weight = weight;
     this.volume = volume;
+    this.transportTypeName = transportTypeName;
   }
 }

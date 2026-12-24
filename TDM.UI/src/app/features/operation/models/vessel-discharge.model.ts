@@ -17,4 +17,5 @@ export class VesselDischarge {
   ignitionTemperature: number = 0;
   ignitionTemperatureUnit?: string;
   unitWeight: number = 0;
+  transportTypeId!: string;
 }

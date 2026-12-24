@@ -53,6 +53,7 @@
             <th>{{ 'fields.manifestNo' | translate }}</th>
             <th>{{ 'fields.container' | translate }}</th>
             <th>{{ 'fields.store' | translate }}</th>
+            <th>{{ 'fields.transportType' | translate }}</th>
             <th>{{ 'fields.packNumber' | translate }}</th>
             <th>{{ 'fields.weight' | translate }}</th>
             <th>{{ 'fields.date' | translate }}</th>
@@ -67,6 +68,7 @@
             <td>{{ discharge.manifestNo }}</td>
             <td>{{ discharge.containerNo || 'X' }}</td>
             <td>{{ discharge.storeName }}</td>
+            <td>{{ discharge.transportTypeName }}</td>
             <td>{{ discharge.packNB }}</td>
             <td>{{ discharge.weight }}</td>
             <td>{{ discharge.dischargeDate | date:'short' }}</td>

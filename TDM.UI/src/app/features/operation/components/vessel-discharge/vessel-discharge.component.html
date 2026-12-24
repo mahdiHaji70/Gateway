@@ -17,6 +17,11 @@
                         (filterChange)="onStoreFilterChanged($event)" (clearEvent)="onStoreFilterChanged($event)"
                         [required]="true"></app-drop-down>
                 </div>
+                <div class="col-12 md:col-6 lg:col-4">
+                    <app-drop-down [options]="transportTypes" [formGroup]="form" [controlName]="'transportType'" [labelKey]="'fields.transportType'"
+                        (filterChange)="loadTransportTypes($event)" (clearEvent)="loadTransportTypes($event)"
+                        [required]="true"></app-drop-down>
+                </div>
             </div>
 
             @if (manifestItem) {

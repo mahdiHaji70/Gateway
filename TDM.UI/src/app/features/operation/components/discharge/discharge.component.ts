@@ -19,12 +19,14 @@ export class DischargeComponent {
   id?: string;
   declarationItems: DropdownOption[] = [];
   stores: DropdownOption[] = [];
+  transportTypes: DropdownOption[] = [];
   goodwayBillsRaw: any[] = [];
   goodwayBills: DropdownOption[] = [];
 
   form = new FormGroup({
     declarationItem: new FormControl<DropdownOption | undefined>(undefined),
     store: new FormControl<DropdownOption | undefined>(undefined),
+    transportType: new FormControl<DropdownOption | undefined>(undefined),
     goodwayBill: new FormControl<DropdownOption | undefined>(undefined),
     dischargeDate: new FormControl<Date | undefined>(undefined),
     vehicleNumber: new FormControl<string | undefined>(''),
@@ -59,6 +61,7 @@ export class DischargeComponent {
         this.dischargeService.getById(this.id!).subscribe((res: any) => {
           const declarationOption = new DropdownOption(res.data.declarationItemId, res.data.ipasDeclarationNo);
           const storeOption = new DropdownOption(res.data.storeId, res.data.storeName);
+          const transportTypeOption = new DropdownOption(res.data.transportTypeId, res.data.transportTypeName);
           const goodwayBillOption = new DropdownOption(res.data.waybillId,
             `WayBiil No: ${res.data.waybillNo} , Vehicle Number: ${res.data.vehicleNumber}`);
           this.loadGoodwayBills(declarationOption);
@@ -66,6 +69,7 @@ export class DischargeComponent {
           this.form.setValue({
             declarationItem: declarationOption,
             store: storeOption,
+            transportType: transportTypeOption,
             goodwayBill: goodwayBillOption,
             vehicleNumber: res.data.vehicleNumber,
             dischargeDate: new Date(res.data.dischargeDate),
@@ -84,10 +88,12 @@ export class DischargeComponent {
           });
           this.declarationItems = [declarationOption];
           this.stores = [storeOption];
+          this.transportTypes = [transportTypeOption];
           this.goodwayBills = [goodwayBillOption];
         });
       } else {
         this.loadStores();
+        this.loadTransportTypes();
         this.loadDeclarationItems();
       }
 
@@ -118,6 +124,16 @@ export class DischargeComponent {
         this.stores = res.data.items.map((item: any) => new DropdownOption(item.id, item.name));
       },
       error: (error: any) => { }
+    });
+  }
+
+  loadTransportTypes(search: string = '') {
+    this.basicInformationService.getLookup('TransportTypes', search).subscribe({
+      next: (res: any) => {
+        this.transportTypes = (res.data?.items || []).map((item: any) =>
+          new DropdownOption(item.id, item.name));
+      },
+      error: (error: any) => showApiError(this.messageService, error)
     });
   }
 
@@ -194,6 +210,7 @@ export class DischargeComponent {
       this.form.get('ignitionTemperatureUnit')?.value!,
       this.id
     );
+    discharge.transportTypeId = this.form.get('transportType')?.value?.id!;
 
     const dischargeAction$ = this.id
       ? this.dischargeService.putDischarge(discharge)

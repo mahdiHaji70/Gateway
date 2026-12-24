@@ -197,6 +197,7 @@
     "voyage": "Voyage",
     "goodwayBill": "Waybill",
     "dischargeDate": "Discharge date",
+    "transportType": "Transport type",
     "isDamaged": "Damaged",
     "isNonePalletized": "Not palletized",
     "isVoluminous": "Voluminous",

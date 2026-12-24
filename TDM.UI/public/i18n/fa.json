@@ -197,6 +197,7 @@
     "voyage": "سفر",
     "goodwayBill": "بارنامه",
     "dischargeDate": "تاریخ تخلیه",
+    "transportType": "نوع حمل",
     "isDamaged": "آسیب‌دیده",
     "isNonePalletized": "بدون پالت",
     "isVoluminous": "حجیم",
