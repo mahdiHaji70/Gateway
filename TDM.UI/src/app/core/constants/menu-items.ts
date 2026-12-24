@@ -26,6 +26,7 @@ export const MenuLabelKeys: Record<string, string> = {
     'User Terminal': 'menu.userTerminal',
     'Operation Type': 'menu.operationType',
     'Store Exit Document State': 'menu.storeExitDocumentState',
+    'Transport Type': 'menu.transportType',
     Service: 'menu.service'
 };
 
@@ -86,6 +87,7 @@ export const MenuItems = [
             { label: 'User Terminal', path: 'user-terminal-list' },
             { label: 'Operation Type', path: 'operation-type-list' },
             { label: 'Store Exit Document State', path: 'store-exit-document-state-list' },
+            { label: 'Transport Type', path: 'transport-type-list' },
             { label: 'Service', path: 'service-list' },
             //{ label: 'Container Size', path: 'container-size-list' },
             //{ label: 'Terminal', path: 'terminal-list' },

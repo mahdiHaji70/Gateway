@@ -50,6 +50,7 @@
     "terminal": "Terminal",
     "userTerminal": "User Terminal",
     "operationType": "Operation Type",
+    "transportType": "Transport Type",
     "service": "Service",
     "sendDischarge": "Send Discharge",
     "vesselLoadingPermit": "Vessel loading permit",

@@ -50,6 +50,7 @@
     "terminal": "پایانه",
     "userTerminal": "پایانه کاربر",
     "operationType": "نوع عملیات",
+    "transportType": "نوع حمل",
     "service": "خدمات",
     "sendDischarge": "ارسال تخلیه",
     "vesselLoadingPermit": "مجوز بارگیری کشتی",
