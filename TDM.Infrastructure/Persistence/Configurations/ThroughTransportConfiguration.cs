@@ -18,7 +18,7 @@ namespace TDM.Infrastructure.Persistence.Configurations
             builder.Property(x => x.CustomsProcedureCode).HasMaxLength(100).IsRequired();
             builder.Property(x => x.CustomsProcedure).HasMaxLength(100).IsRequired();
             builder.HasOne(x => x.Voyage).WithMany()
-                .HasForeignKey(x => x.VoyageId).OnDelete(DeleteBehavior.Restrict);
+                .HasForeignKey(x => x.VoyageId).IsRequired(false).OnDelete(DeleteBehavior.Restrict);
             builder.HasOne(x => x.VoyageShippingAgent).WithMany()
                 .HasForeignKey(x => x.VoyageShippingAgentId).OnDelete(DeleteBehavior.Restrict);
             builder.HasOne(x => x.CargoOwner).WithMany()

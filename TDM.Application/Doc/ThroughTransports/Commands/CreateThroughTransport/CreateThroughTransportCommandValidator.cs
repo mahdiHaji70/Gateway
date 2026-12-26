@@ -37,8 +37,13 @@ namespace TDM.Application.Doc.ThroughTransports.Commands.CreateThroughTransport
             RuleFor(x => x.CountryOriginCode).MaximumLength(10);
             RuleFor(x => x.CityOriginCode).MaximumLength(10);
             RuleFor(x => x.CountryDestinationCode).MaximumLength(10);
-            RuleFor(x => x.VoyageNoticeNo).NotEmpty().MaximumLength(50);
-            RuleFor(x => x.ArrivalVoyageNo).NotEmpty().MaximumLength(50);
+            RuleFor(x => x.VoyageNoticeNo).MaximumLength(50);
+            RuleFor(x => x.ArrivalVoyageNo).MaximumLength(50);
+            When(x => x.ArrivalTypeCode?.Trim() == ((int)ArrivalTypeCode.MarineSide).ToString() || x.ManifestItemId.HasValue, () =>
+            {
+                RuleFor(x => x.VoyageNoticeNo).NotEmpty();
+                RuleFor(x => x.ArrivalVoyageNo).NotEmpty();
+            });
             RuleFor(x => x.VoyageShippingAgentNationalId).NotEmpty().MaximumLength(20);
             RuleForEach(x => x.ThroughTransportGoods).NotNull().SetValidator(new CreateThroughTransportGoodCommandValidator());
             RuleForEach(x => x.ThroughTransportContainers).NotNull().SetValidator(new CreateThroughTransportContainerCommandValidator());

@@ -2,6 +2,7 @@ using MediatR;
 using TDM.Application.Common.Exceptions;
 using TDM.Application.Common.Interfaces;
 using TDM.Domain.Entities;
+using TDM.Domain.Enums;
 
 namespace TDM.Application.Doc.ThroughTransports.Commands.CreateThroughTransport
 {
@@ -49,13 +50,17 @@ namespace TDM.Application.Doc.ThroughTransports.Commands.CreateThroughTransport
                 ? null : GetCompanyId(request.CargoOwnerRepNationalId, companyIds);
 
             var voyageShippingAgentId = GetCompanyId(request.VoyageShippingAgentNationalId, companyIds);
-            var voyage = await _voyageRepository.GetByNoticeAndVoyageNoAsync(
-                request.VoyageNoticeNo.Trim(), request.ArrivalVoyageNo.Trim(), cancellationToken)
-                ?? throw new NotFoundException($"Voyage with notice number '{request.VoyageNoticeNo}' and voyage number '{request.ArrivalVoyageNo}' not found.");
-
             var arrivalTypes = await _arrivalTypeRepository.GetAllAsync();
             var arrivalType = arrivalTypes?.SingleOrDefault(x => string.Equals(x.Code, request.ArrivalTypeCode.Trim(), StringComparison.OrdinalIgnoreCase))
                 ?? throw new NotFoundException($"Arrival type with code '{request.ArrivalTypeCode}' not found.");
+
+            Voyage? voyage = null;
+            if (arrivalType.Code.Trim() == ((int)ArrivalTypeCode.MarineSide).ToString() || request.ManifestItemId.HasValue)
+            {
+                voyage = await _voyageRepository.GetByNoticeAndVoyageNoAsync(
+                    request.VoyageNoticeNo.Trim(), request.ArrivalVoyageNo.Trim(), cancellationToken)
+                    ?? throw new NotFoundException($"Voyage with notice number '{request.VoyageNoticeNo}' and voyage number '{request.ArrivalVoyageNo}' not found.");
+            }
 
             var countryCodes = new[] { request.CountryOriginCode, request.CountryDestinationCode }
                 .Where(x => !string.IsNullOrWhiteSpace(x)).Select(x => x!.Trim()).Distinct().ToList();
@@ -100,7 +105,7 @@ namespace TDM.Application.Doc.ThroughTransports.Commands.CreateThroughTransport
                 request.ToDate,
                 request.CustomsProcedureCode,
                 request.CustomsProcedure,
-                voyage.Id,
+                voyage?.Id,
                 voyageShippingAgentId,
                 request.ManifestItemId,
                 request.DeclarationId);

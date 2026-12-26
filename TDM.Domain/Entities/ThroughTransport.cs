@@ -27,8 +27,8 @@ namespace TDM.Domain.Entities
         public DateTime ToDate { get; private set; }
         public string CustomsProcedureCode { get; private set; } = null!;
         public string CustomsProcedure { get; private set; } = null!;
-        public Guid VoyageId { get; private set; }
-        public Voyage Voyage { get; private set; } = null!;
+        public Guid? VoyageId { get; private set; }
+        public Voyage? Voyage { get; private set; }
         public Guid VoyageShippingAgentId { get; private set; }
         public Company VoyageShippingAgent { get; private set; } = null!;
         public Company CargoOwner { get; private set; } = null!;
@@ -59,7 +59,7 @@ namespace TDM.Domain.Entities
             DateTime toDate,
             string customsProcedureCode,
             string customsProcedure,
-            Guid voyageId,
+            Guid? voyageId,
             Guid voyageShippingAgentId,
             Guid? manifestItemId = null,
             Guid? declarationId = null)
@@ -104,7 +104,7 @@ namespace TDM.Domain.Entities
             DateTime toDate,
             string customsProcedureCode,
             string customsProcedure,
-            Guid voyageId,
+            Guid? voyageId,
             Guid voyageShippingAgentId,
             Guid? manifestItemId,
             Guid? declarationId)
@@ -176,7 +176,7 @@ namespace TDM.Domain.Entities
             DateTime issueDate,
             DateTime fromDate,
             DateTime toDate,
-            Guid voyageId,
+            Guid? voyageId,
             Guid voyageShippingAgentId,
             Guid? manifestItemId,
             Guid? declarationId)
@@ -200,7 +200,7 @@ namespace TDM.Domain.Entities
                 throw new DomainValidationException("CargoOwnerRepId cannot be empty.");
             if (arrivalTypeId == Guid.Empty)
                 throw new DomainValidationException("ArrivalTypeId is required.");
-            if (voyageId == Guid.Empty)
+            if (voyageId == Guid.Empty || (manifestItemId.HasValue && !voyageId.HasValue))
                 throw new DomainValidationException("VoyageId is required.");
             if (voyageShippingAgentId == Guid.Empty)
                 throw new DomainValidationException("VoyageShippingAgentId is required.");
