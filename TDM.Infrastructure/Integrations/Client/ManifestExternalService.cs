@@ -50,6 +50,21 @@ namespace TDM.Infrastructure.Integrations.Client
             return ManifestMapper.Map(response.Data!);            
         }
 
+        public async Task<ManifestDto> GetByVoyageAsync(
+            string terminalCode, string noticeNo, string voyageNo, CancellationToken cancellationToken = default)
+        {
+            var response = await _requestExecutor.GetAsync<ManifestResponseDto>("TDM", "GetManifestByVoyage",
+                new { TerminalCode = terminalCode, NoticeNo = noticeNo, VoyageNo = voyageNo }, cancellationToken);
+
+            ExternalResponseHelper.EnsureSuccess(response, "GetManifestByVoyage");
+
+            if (response.Data == null)
+                throw new InvalidOperationException("The gateway did not return a manifest for the requested voyage.");
+
+            var manifest = ManifestMapper.Map(response.Data);
+            return manifest;
+        }
+
         public async Task<bool> SetManifestApproved(Guid id)
         {
             var response = await _requestExecutor.GetAsync<bool>("TDM", "ApproveManifestAsync",

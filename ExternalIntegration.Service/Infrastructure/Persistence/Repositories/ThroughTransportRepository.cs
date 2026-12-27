@@ -10,6 +10,12 @@ namespace ExternalIntegration.Service.Infrastructure.Persistence.Repositories
     {
         public ThroughTransportRepository(GatewayDbContext context) : base(context) { }
 
+        public async Task<ThroughTransport?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
+        {
+            return await _dbSet.AsNoTracking()
+                .FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
+        }
+
         public async Task<List<ThroughTransport>> GetNumbersAsync(
             string terminalCode, string? search, CancellationToken cancellationToken = default)
         {

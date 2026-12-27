@@ -44,7 +44,9 @@ namespace TDM.Application.Doc.ThroughTransports.Commands.CreateThroughTransport
                 RuleFor(x => x.VoyageNoticeNo).NotEmpty();
                 RuleFor(x => x.ArrivalVoyageNo).NotEmpty();
             });
-            RuleFor(x => x.VoyageShippingAgentNationalId).NotEmpty().MaximumLength(20);
+            RuleFor(x => x.VoyageShippingAgentNationalId).MaximumLength(20);
+            RuleFor(x => x.VoyageShippingAgentNationalId).NotEmpty()
+                .When(x => x.ArrivalTypeCode?.Trim() == ((int)ArrivalTypeCode.MarineSide).ToString() || x.ManifestItemId.HasValue);
             RuleForEach(x => x.ThroughTransportGoods).NotNull().SetValidator(new CreateThroughTransportGoodCommandValidator());
             RuleForEach(x => x.ThroughTransportContainers).NotNull().SetValidator(new CreateThroughTransportContainerCommandValidator());
         }

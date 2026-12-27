@@ -13,6 +13,7 @@ namespace TDM.Infrastructure.Integrations.Responses
         public string TraceCode { get; set; }
         public Guid ManifestId { get; set; }
         public string ManifestNo { get; set; }
+        public string? ThroughTransportAgreementNo { get; set; }
         public string VesselNationality { get; set; }
         public string TransportationMode { get; set; }
         public string CustomsProcedure { get; set; }

@@ -2,6 +2,7 @@
 {
     public class ManifestVoyageDto
     {
+        public Guid? Id { get; set; }
         public string Type { get; set; }
         public string VoyageNo { get; set; }
         public string NoticeNo { get; set; }

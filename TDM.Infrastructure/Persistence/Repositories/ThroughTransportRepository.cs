@@ -9,6 +9,15 @@ namespace TDM.Infrastructure.Persistence.Repositories
     {
         public ThroughTransportRepository(TDMDbContext context) : base(context) { }
 
+        public async Task<ThroughTransport?> GetByIpasIdAsync(
+            string terminalCode, Guid ipasId, CancellationToken cancellationToken = default)
+        {
+            return await _dbSet
+                .AsNoTracking()
+                .SingleOrDefaultAsync(x => x.TerminalCode == terminalCode
+                    && x.IpasThroughTransportId == ipasId, cancellationToken);
+        }
+
         public Task<List<ThroughTransportAgreementNumberDto>> GetExistingAgreementsAsync(
             string terminalCode, List<Guid> ipasIds, List<string> numbers, CancellationToken cancellationToken = default)
         {

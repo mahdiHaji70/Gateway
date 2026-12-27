@@ -10,6 +10,7 @@ namespace TDM.Application.Doc.Manifests.DTOs
         public Guid Id { get; set; }
         public string ManifestItemNo { get; set; }
         public string ManifestNo { get; set; }
+        public string? ThroughTransportAgreementNo { get; set; }
         public string Consignor { get; set; }
         public string ShipLine { get; set; }
         public Guid ManifestId { get; set; }

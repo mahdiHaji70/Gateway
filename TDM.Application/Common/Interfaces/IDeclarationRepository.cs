@@ -8,6 +8,7 @@ namespace TDM.Application.Common.Interfaces
 {
     public interface IDeclarationRepository : IRepository<Declaration>
     {
+        Task<bool> ExistsByNumberAsync(string terminalCode, string number, CancellationToken cancellationToken = default);
 
         bool ExistsByIpasDeclarationNo(string IpasDeclarationNo);
         Task<Declaration?> GetByIpasDeclarationNoAsync(string ipasDeclarationNo);

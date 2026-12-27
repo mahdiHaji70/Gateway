@@ -251,6 +251,33 @@ namespace ExternalIntegration.Service.Sync.TDM
             return Response<IEnumerable<ThroughTransportDto>>.Success(_mapper.Map<IEnumerable<ThroughTransportDto>>(numbers));
         }
 
+        public async Task<Response<ThroughTransportDto>> GetThroughTransportById(Guid id, CancellationToken cancellationToken = default)
+        {
+            var agreement = await _throughTransportRepository.GetByIdAsync(id, cancellationToken);
+
+            if (agreement == null)
+                return Response<ThroughTransportDto>.Error($"Through transport '{id}' was not found.");
+
+            var agreementDto = _mapper.Map<ThroughTransportDto>(agreement);
+            return Response<ThroughTransportDto>.Success(agreementDto);
+        }
+
+        public async Task<Response<ManifestDto>> GetManifestByVoyage(
+            string terminalCode, string noticeNo, string voyageNo, CancellationToken cancellationToken = default)
+        {
+            terminalCode = terminalCode.Trim();
+            noticeNo = noticeNo.Trim();
+            voyageNo = voyageNo.Trim();
+
+            var manifest = await _manifestRepository.GetByVoyageAsync(terminalCode, noticeNo, voyageNo, cancellationToken);
+
+            if (manifest == null)
+                return Response<ManifestDto>.Error($"Manifest for notice '{noticeNo}' and voyage '{voyageNo}' was not found.");
+
+            var manifestDto = _mapper.Map<ManifestDto>(manifest);
+            return Response<ManifestDto>.Success(manifestDto);
+        }
+
         public async Task<Response<ManifestDto>> GetManifestById(Guid id)
         {
             var manifest = await _manifestRepository.GetManifestById(id);

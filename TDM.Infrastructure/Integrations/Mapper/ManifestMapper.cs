@@ -38,6 +38,7 @@ namespace TDM.Infrastructure.Integrations.Mapper
             {
                 ManifestItemNo = src.No,
                 ManifestNo = src.ManifestNo,
+                ThroughTransportAgreementNo = src.ThroughTransportAgreementNo,
                 Consignor = src.Consigor,
                 ShipLine = src.ShippingLine,
                 ManifestId = src.ManifestId,
@@ -49,7 +50,7 @@ namespace TDM.Infrastructure.Integrations.Mapper
                 ShipAgentNationalId = src.ShippingAgentIdNumber,
                 IpasItemId = src.Id,
                 ManifestGoods = new List<ManifestGoodDto>(),
-                ManifestContainers = src.ContainersList?.Select(MapContainer).ToList() ?? new List<ManifestContainerDto>()
+                ManifestContainers = new List<ManifestContainerDto>()
             };
 
             if (src.GeneralCargoList != null && src.GeneralCargoList.Count > 0)

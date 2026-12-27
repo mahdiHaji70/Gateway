@@ -15,6 +15,20 @@ namespace TDM.Infrastructure.Integrations.Client
             _requestExecutor = requestExecutor;
         }
 
+        public async Task<ThroughTransportDto> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
+        {
+            var response = await _requestExecutor.GetAsync<ThroughTransportResponse>(
+                "TDM", "GetThroughTransportById", new { Id = id }, cancellationToken);
+
+            ExternalResponseHelper.EnsureSuccess(response, "GetThroughTransportById");
+
+            if (response.Data == null)
+                throw new InvalidOperationException($"Through transport '{id}' was not returned by the gateway.");
+
+            var agreement = ThroughTransportMapper.Map(response.Data);
+            return agreement;
+        }
+
         public async Task<List<ThroughTransportDto>> GetThroughTransportAgreementNumbers(
             string terminalCode, string? search, CancellationToken cancellationToken = default)
         {
