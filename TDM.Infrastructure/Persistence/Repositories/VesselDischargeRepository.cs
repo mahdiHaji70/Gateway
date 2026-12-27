@@ -98,7 +98,8 @@ namespace TDM.Infrastructure.Persistence.Repositories
                 .Include(x => x.ManifestItem).ThenInclude(x => x.ManifestGoods).ThenInclude(x => x.Package)
                 .Include(x => x.ManifestContainer).ThenInclude(x => x!.Container).ThenInclude(x => x.ContainerTypeAndSize)
                 .Where(x => x.ManifestItemId == manifestItemId
-                    && x.IpasVesselDischargeId.HasValue && x.IpasVesselDischargeId != Guid.Empty)
+                    && x.IpasVesselDischargeId.HasValue && x.IpasVesselDischargeId != Guid.Empty
+                    && x.NeedsIpasRevision)
                 .ToListAsync(cancellationToken);
         }
 
@@ -175,6 +176,7 @@ namespace TDM.Infrastructure.Persistence.Repositories
                     x.IgnitionTemperature,
                     x.IgnitionTemperatureUnit,
                     x.IpasVesselDischargeRevisionId,
+                    x.NeedsIpasRevision,
                     x.IpasVesselDischargeId,
                     x.IpasVesselDischargeReceivedAt,
                     x.UnitWeight
@@ -208,6 +210,7 @@ namespace TDM.Infrastructure.Persistence.Repositories
                     IgnitionTemperature = group.Key.IgnitionTemperature,
                     IgnitionTemperatureUnit = group.Key.IgnitionTemperatureUnit,
                     IpasVesselDischargeRevisionId = group.Key.IpasVesselDischargeRevisionId,
+                    NeedsIpasRevision = group.Key.NeedsIpasRevision,
                     IpasVesselDischargeId = group.Key.IpasVesselDischargeId,
                     IpasVesselDischargeReceivedAt = group.Key.IpasVesselDischargeReceivedAt,
                     UnitWeight = group.Key.UnitWeight,

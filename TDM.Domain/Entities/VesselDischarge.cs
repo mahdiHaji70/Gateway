@@ -40,6 +40,7 @@ namespace TDM.Domain.Entities
 
         public Guid? IpasVesselDischargeId { get; private set; }
         public Guid? IpasVesselDischargeRevisionId { get; private set; }
+        public bool NeedsIpasRevision { get; private set; }
         public DateTime? IpasVesselDischargeReceivedAt { get; private set; }
 
         public decimal? Width { get; private set; }
@@ -164,6 +165,7 @@ namespace TDM.Domain.Entities
                 throw new DomainValidationException("IpasVesselDischargeRevisionId is required.");
 
             IpasVesselDischargeRevisionId = ipasVesselDischargeRevisionId;
+            NeedsIpasRevision = false;
         }
 
         public void SetIpasReceived(Guid ipasVesselDischargeId, DateTime receivedAt)
@@ -176,6 +178,7 @@ namespace TDM.Domain.Entities
 
             IpasVesselDischargeId = ipasVesselDischargeId;
             IpasVesselDischargeReceivedAt = receivedAt;
+            NeedsIpasRevision = false;
         }
 
         private void SetProperties(
@@ -219,9 +222,37 @@ namespace TDM.Domain.Entities
                 unitWeight,
                 transportTypeId);
 
+            var normalizedTerminalCode = terminalCode.Trim();
+            var normalizedDangerousCode = isDangerous ? dangerousCode?.Trim() : null;
+            var normalizedClassification = classification?.Trim();
+            var normalizedIgnitionTemperature = isDangerous ? ignitionTemperature : 0;
+            var normalizedIgnitionTemperatureUnit = isDangerous ? ignitionTemperatureUnit?.Trim() : null;
+
+            var hasIpasChanges = IpasVesselDischargeId.HasValue && IpasVesselDischargeId != Guid.Empty
+                && (TerminalCode != normalizedTerminalCode
+                    || ManifestItemId != manifestItemId
+                    || ManifestContainerId != manifestContainerId
+                    || IsDischargeCompleted != isDischargeCompleted
+                    || DischargeDate != dischargeDate
+                    || PackNB != packNB
+                    || Weight != weight
+                    || Volume != volume
+                    || Width != width
+                    || Height != height
+                    || Length != length
+                    || UnitWeight != unitWeight
+                    || IsNonPalletized != isNonPalletized
+                    || IsDamaged != isDamaged
+                    || IsVoluminous != isVoluminous
+                    || IsDangerous != isDangerous
+                    || DangerousCode != normalizedDangerousCode
+                    || Classification != normalizedClassification
+                    || IgnitionTemperature != normalizedIgnitionTemperature
+                    || IgnitionTemperatureUnit != normalizedIgnitionTemperatureUnit);
+
             IsDischargeCompleted = isDischargeCompleted;
             TransportTypeId = transportTypeId;
-            TerminalCode = terminalCode.Trim();
+            TerminalCode = normalizedTerminalCode;
             StoreId = storeId;
             ManifestItemId = manifestItemId;
             ManifestContainerId = manifestContainerId;
@@ -235,13 +266,10 @@ namespace TDM.Domain.Entities
             IsVoluminous = isVoluminous;
             IsDangerous = isDangerous;
 
-            DangerousCode = isDangerous ? dangerousCode?.Trim() : null;
-            Classification = classification?.Trim();
-
-            IgnitionTemperature = isDangerous ? ignitionTemperature : 0;
-            IgnitionTemperatureUnit = isDangerous
-                ? ignitionTemperatureUnit?.Trim()
-                : null;
+            DangerousCode = normalizedDangerousCode;
+            Classification = normalizedClassification;
+            IgnitionTemperature = normalizedIgnitionTemperature;
+            IgnitionTemperatureUnit = normalizedIgnitionTemperatureUnit;
 
             IpasVesselDischargeId = ipasVesselDischargeId;
             IpasVesselDischargeReceivedAt = ipasVesselDischargeReceivedAt;
@@ -249,6 +277,9 @@ namespace TDM.Domain.Entities
             Height = height;
             Length = length;
             UnitWeight = unitWeight;
+
+            if (hasIpasChanges)
+                NeedsIpasRevision = true;
         }
 
         private static void Validate(
