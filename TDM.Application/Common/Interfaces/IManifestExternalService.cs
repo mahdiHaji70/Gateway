@@ -10,6 +10,7 @@ namespace TDM.Application.Common.Interfaces
     {
         Task<List<ManifestVoyageNumberDto>> GetManifestVoyageNumbers(string terminalCode, string? search, CancellationToken cancellationToken = default);
         Task<ManifestDto> GetManifestById(Guid id, CancellationToken cancellationToken = default);
+        Task<ManifestDto> GetByVoyageAsync(string terminalCode, string noticeNo, string voyageNo, CancellationToken cancellationToken = default);
         Task<bool> SetManifestApproved(Guid id);
     }
 }

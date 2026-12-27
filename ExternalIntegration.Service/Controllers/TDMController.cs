@@ -161,6 +161,20 @@ namespace ExternalIntegration.Service.Controllers
             return await _tdmSyncService.GetThroughTransportAgreementNumbers(terminalCode, search, cancellationToken);
         }
 
+        [HttpGet("GetThroughTransportById")]
+        public async Task<Response<ThroughTransportDto>> GetThroughTransportById(
+            [FromQuery] Guid id, CancellationToken cancellationToken)
+        {
+            return await _tdmSyncService.GetThroughTransportById(id, cancellationToken);
+        }
+
+        [HttpGet("GetManifestByVoyage")]
+        public async Task<Response<ManifestDto>> GetManifestByVoyage(
+            [FromQuery] string terminalCode, [FromQuery] string noticeNo, [FromQuery] string voyageNo, CancellationToken cancellationToken)
+        {
+            return await _tdmSyncService.GetManifestByVoyage(terminalCode, noticeNo, voyageNo, cancellationToken);
+        }
+
         [HttpGet("GetManifestById")]
         public async Task<Response<ManifestDto>> GetManifestItemsById([FromQuery] Guid id)
         {

@@ -26,6 +26,8 @@ namespace ExternalIntegration.Service.Sync.TDM
         Task<Response<IEnumerable<ThroughTransportDto>>> GetThroughTransportAgreementNumbers(
             string terminalCode, string? search, CancellationToken cancellationToken = default);
         Task<Response<ManifestDto>> GetManifestById(Guid id);
+        Task<Response<ThroughTransportDto>> GetThroughTransportById(Guid id, CancellationToken cancellationToken = default);
+        Task<Response<ManifestDto>> GetManifestByVoyage(string terminalCode, string noticeNo, string voyageNo, CancellationToken cancellationToken = default);
         Task<Response<bool>> ApproveManifestAsync(Guid id);
         Task<Response<IEnumerable<ManifestChangeDto>>> GetManifestChangesByTerminalCode(string terminalCode);
         Task<Response<IEnumerable<TallyQuantityVarianceDto>>> GetTallyQuantityVariance(

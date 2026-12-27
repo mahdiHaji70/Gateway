@@ -49,6 +49,15 @@ namespace ExternalIntegration.Service.Infrastructure.Persistence.Repositories
             return await _manifestDbSet.FirstOrDefaultAsync(x => x.Id == id);
         }
 
+        public async Task<Manifest?> GetByVoyageAsync(
+            string terminalCode, string noticeNo, string voyageNo, CancellationToken cancellationToken = default)
+        {
+            return await _manifestDbSet.AsNoTracking()
+                .SingleOrDefaultAsync(x => x.TerminalCodeDischarge == terminalCode
+                    && x.NoticeNo == noticeNo
+                    && x.VoyageNo == voyageNo, cancellationToken);
+        }
+
         public async Task<bool> ApproveManifestAsync(Guid id)
         {
             var manifest = await _dbSet.FirstOrDefaultAsync(x => x.Id == id);

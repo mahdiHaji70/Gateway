@@ -12,6 +12,17 @@ namespace TDM.Infrastructure.Persistence.Repositories
         {
         }
 
+        public async Task<Manifest?> GetByVoyageAsync(
+            string terminalCode, string noticeNo, string voyageNo, CancellationToken cancellationToken = default)
+        {
+            return await _dbSet
+                .AsNoTracking()
+                .Include(x => x.ManifestItems)
+                .SingleOrDefaultAsync(x => x.TerminalCode == terminalCode
+                    && x.NoticeNo == noticeNo
+                    && x.VoyageNo == voyageNo, cancellationToken);
+        }
+
         public async Task<bool> ExistsByNoticeNo(string noticeNo)
         {
             return await _dbSet.AnyAsync(x => x.NoticeNo == noticeNo);
