@@ -28,7 +28,7 @@ namespace TDM.Application.Operation.VesselDischarges.Commands.SendVesselDischarg
             var vesselDischarges = await _vesselDischargeRepository.GetSentVesselDischargesToIpasAsync(request.ManifestItemId, cancellationToken);
 
             if (vesselDischarges == null || !vesselDischarges.Any())
-                throw new NotFoundException("No previously sent vessel discharge records found for IPAS revision");
+                throw new NotFoundException("No vessel discharge records require IPAS revision.");
 
             var sendVesselDischargeToIpasRequests = SendVesselDischargeRevisionToIpasRequestMapper.Map(vesselDischarges);
             var response = await _vesselDischargeExternalService.SendVesselDischargeRevisionToIpas(sendVesselDischargeToIpasRequests, cancellationToken);
