@@ -49,7 +49,9 @@ namespace TDM.Application.Doc.ThroughTransports.Commands.CreateThroughTransport
             Guid? cargoOwnerRepId = string.IsNullOrWhiteSpace(request.CargoOwnerRepNationalId)
                 ? null : GetCompanyId(request.CargoOwnerRepNationalId, companyIds);
 
-            var voyageShippingAgentId = GetCompanyId(request.VoyageShippingAgentNationalId, companyIds);
+            Guid? voyageShippingAgentId = null;
+            if (!string.IsNullOrWhiteSpace(request.VoyageShippingAgentNationalId))
+                voyageShippingAgentId = GetCompanyId(request.VoyageShippingAgentNationalId, companyIds);
             var arrivalTypes = await _arrivalTypeRepository.GetAllAsync();
             var arrivalType = arrivalTypes?.SingleOrDefault(x => string.Equals(x.Code, request.ArrivalTypeCode.Trim(), StringComparison.OrdinalIgnoreCase))
                 ?? throw new NotFoundException($"Arrival type with code '{request.ArrivalTypeCode}' not found.");

@@ -29,41 +29,6 @@ namespace TDM.Application.Doc.ThroughTransports.Commands.ImportSeaThroughTranspo
             };
         }
 
-        public static CreateThroughTransportCommand MapAgreement(ThroughTransportDto agreement, ManifestItemDto manifestItem)
-        {
-            var billOfLadingId = manifestItem.IpasItemId;
-            var cargoGoods = (agreement.CargoList ?? Enumerable.Empty<ThroughTransportCargoDto>())
-                .Select(good => MapCargoGood(good, billOfLadingId));
-            var bulkGoods = (agreement.BulkList ?? Enumerable.Empty<ThroughTransportBulkDto>())
-                .Select(good => MapBulkGood(good, billOfLadingId));
-
-            return new CreateThroughTransportCommand
-            {
-                TerminalCode = agreement.TerminalCode.Trim(),
-                IpasThroughTransportId = agreement.Id,
-                No = agreement.No.Trim(),
-                CargoTypeId = manifestItem.CargoTypeId,
-                CargoOwnerNationalId = agreement.CargoOwnerIdNumber,
-                CargoOwnerRepNationalId = agreement.CargoOwnerRepIdNumber,
-                ArrivalTypeCode = ((int)ArrivalTypeCode.MarineSide).ToString(),
-                Port = agreement.Port,
-                IssueDate = agreement.Date,
-                FromDate = agreement.FromDate,
-                ToDate = agreement.ToDate,
-                CustomsProcedureCode = agreement.CustomsProcedureCode,
-                CustomsProcedure = agreement.CustomsProcedure,
-                CountryOriginCode = agreement.CountryOriginCode,
-                CityOriginCode = agreement.CityOriginCode,
-                CountryDestinationCode = agreement.CountryDestinationCode,
-                VoyageNoticeNo = agreement.VoyageNoticeNo?.Trim() ?? string.Empty,
-                ArrivalVoyageNo = agreement.ArrivalVoyageNo?.Trim() ?? string.Empty,
-                VoyageShippingAgentNationalId = agreement.VoyageShippingAgentIdNumber,
-                ThroughTransportGoods = cargoGoods.Concat(bulkGoods).ToList(),
-                ThroughTransportContainers = (agreement.ContainerList ?? Enumerable.Empty<ThroughTransportContainerDto>())
-                    .Select(container => MapAgreementContainer(container, billOfLadingId)).ToList()
-            };
-        }
-
         private static CreateManifestItemCommand MapManifestItem(ManifestItemDto item)
         {
             return new CreateManifestItemCommand
@@ -128,7 +93,42 @@ namespace TDM.Application.Doc.ThroughTransports.Commands.ImportSeaThroughTranspo
             };
         }
 
-        private static CreateThroughTransportGoodCommand MapCargoGood(ThroughTransportCargoDto good, Guid billOfLadingId)
+        public static CreateThroughTransportCommand MapAgreement(ThroughTransportDto agreement, ManifestItemDto manifestItem)
+        {
+            var billOfLadingId = manifestItem.IpasItemId;
+            var cargoGoods = (agreement.CargoList ?? Enumerable.Empty<ThroughTransportCargoDto>())
+                .Select(good => MapCargoGood(good, billOfLadingId));
+            var bulkGoods = (agreement.BulkList ?? Enumerable.Empty<ThroughTransportBulkDto>())
+                .Select(good => MapBulkGood(good, billOfLadingId));
+
+            return new CreateThroughTransportCommand
+            {
+                TerminalCode = agreement.TerminalCode.Trim(),
+                IpasThroughTransportId = agreement.Id,
+                No = agreement.No.Trim(),
+                CargoTypeId = manifestItem.CargoTypeId,
+                CargoOwnerNationalId = agreement.CargoOwnerIdNumber,
+                CargoOwnerRepNationalId = agreement.CargoOwnerRepIdNumber,
+                ArrivalTypeCode = ((int)ArrivalTypeCode.MarineSide).ToString(),
+                Port = agreement.Port,
+                IssueDate = agreement.Date,
+                FromDate = agreement.FromDate,
+                ToDate = agreement.ToDate,
+                CustomsProcedureCode = agreement.CustomsProcedureCode,
+                CustomsProcedure = agreement.CustomsProcedure,
+                CountryOriginCode = agreement.CountryOriginCode,
+                CityOriginCode = agreement.CityOriginCode,
+                CountryDestinationCode = agreement.CountryDestinationCode,
+                VoyageNoticeNo = agreement.VoyageNoticeNo?.Trim() ?? string.Empty,
+                ArrivalVoyageNo = agreement.ArrivalVoyageNo?.Trim() ?? string.Empty,
+                VoyageShippingAgentNationalId = agreement.VoyageShippingAgentIdNumber,
+                ThroughTransportGoods = cargoGoods.Concat(bulkGoods).ToList(),
+                ThroughTransportContainers = (agreement.ContainerList ?? Enumerable.Empty<ThroughTransportContainerDto>())
+                    .Select(container => MapAgreementContainer(container, billOfLadingId)).ToList()
+            };
+        }
+
+        private static CreateThroughTransportGoodCommand MapCargoGood(ThroughTransportCargoDto good, Guid? billOfLadingId)
         {
             return new CreateThroughTransportGoodCommand
             {
@@ -142,7 +142,7 @@ namespace TDM.Application.Doc.ThroughTransports.Commands.ImportSeaThroughTranspo
             };
         }
 
-        private static CreateThroughTransportGoodCommand MapBulkGood(ThroughTransportBulkDto good, Guid billOfLadingId)
+        private static CreateThroughTransportGoodCommand MapBulkGood(ThroughTransportBulkDto good, Guid? billOfLadingId)
         {
             return new CreateThroughTransportGoodCommand
             {
@@ -156,7 +156,7 @@ namespace TDM.Application.Doc.ThroughTransports.Commands.ImportSeaThroughTranspo
             };
         }
 
-        private static CreateThroughTransportContainerCommand MapAgreementContainer(ThroughTransportContainerDto container, Guid billOfLadingId)
+        private static CreateThroughTransportContainerCommand MapAgreementContainer(ThroughTransportContainerDto container, Guid? billOfLadingId)
         {
             return new CreateThroughTransportContainerCommand
             {

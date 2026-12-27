@@ -20,7 +20,7 @@ namespace TDM.Infrastructure.Persistence.Configurations
             builder.HasOne(x => x.Voyage).WithMany()
                 .HasForeignKey(x => x.VoyageId).IsRequired(false).OnDelete(DeleteBehavior.Restrict);
             builder.HasOne(x => x.VoyageShippingAgent).WithMany()
-                .HasForeignKey(x => x.VoyageShippingAgentId).OnDelete(DeleteBehavior.Restrict);
+                .HasForeignKey(x => x.VoyageShippingAgentId).IsRequired(false).OnDelete(DeleteBehavior.Restrict);
             builder.HasOne(x => x.CargoOwner).WithMany()
                 .HasForeignKey(x => x.CargoOwnerId).OnDelete(DeleteBehavior.Restrict);
             builder.HasOne(x => x.CargoOwnerRep).WithMany()

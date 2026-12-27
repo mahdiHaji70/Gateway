@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using TDM.API.Common.Models;
 using TDM.Application.Doc.ThroughTransports.Commands.CreateThroughTransport;
 using TDM.Application.Doc.ThroughTransports.Commands.ImportSeaThroughTransport;
+using TDM.Application.Doc.ThroughTransports.Commands.ImportLandThroughTransport;
 using TDM.Application.Doc.ThroughTransports.Queries.GetThroughTransportAgreementNumbers;
 using TDM.Application.Doc.ThroughTransports.Queries.GetExternalThroughTransportAgreements;
 
@@ -37,6 +38,14 @@ namespace TDM.API.Controllers
         [HttpPost("import-sea-through-transport")]
         public async Task<IActionResult> ImportSeaThroughTransport(
             [FromBody] ImportSeaThroughTransportCommand command, CancellationToken cancellationToken)
+        {
+            var result = await _mediator.Send(command, cancellationToken);
+            return Ok(ApiResponse.Success(result));
+        }
+
+        [HttpPost("import-land-through-transport")]
+        public async Task<IActionResult> ImportLandThroughTransport(
+            [FromBody] ImportLandThroughTransportCommand command, CancellationToken cancellationToken)
         {
             var result = await _mediator.Send(command, cancellationToken);
             return Ok(ApiResponse.Success(result));

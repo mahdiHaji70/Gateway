@@ -29,8 +29,8 @@ namespace TDM.Domain.Entities
         public string CustomsProcedure { get; private set; } = null!;
         public Guid? VoyageId { get; private set; }
         public Voyage? Voyage { get; private set; }
-        public Guid VoyageShippingAgentId { get; private set; }
-        public Company VoyageShippingAgent { get; private set; } = null!;
+        public Guid? VoyageShippingAgentId { get; private set; }
+        public Company? VoyageShippingAgent { get; private set; }
         public Company CargoOwner { get; private set; } = null!;
         public Company? CargoOwnerRep { get; private set; }
         public ArrivalType ArrivalType { get; private set; } = null!;
@@ -60,7 +60,7 @@ namespace TDM.Domain.Entities
             string customsProcedureCode,
             string customsProcedure,
             Guid? voyageId,
-            Guid voyageShippingAgentId,
+            Guid? voyageShippingAgentId,
             Guid? manifestItemId = null,
             Guid? declarationId = null)
         {
@@ -105,7 +105,7 @@ namespace TDM.Domain.Entities
             string customsProcedureCode,
             string customsProcedure,
             Guid? voyageId,
-            Guid voyageShippingAgentId,
+            Guid? voyageShippingAgentId,
             Guid? manifestItemId,
             Guid? declarationId)
         {
@@ -165,6 +165,22 @@ namespace TDM.Domain.Entities
             ThroughTransportContainers.Add(throughTransportContainer);
         }
 
+        public void SetDeclaration(Declaration declaration)
+        {
+            if (declaration == null || declaration.Id == Guid.Empty)
+                throw new DomainValidationException("Declaration is required.");
+            if (ManifestItemId.HasValue)
+                throw new DomainValidationException("A through transport cannot reference both a manifest item and a declaration.");
+            if (DeclarationId.HasValue && DeclarationId != declaration.Id)
+                throw new DomainValidationException("A different declaration has already been assigned.");
+            if (declaration.TerminalCode.Trim() != TerminalCode || declaration.ConsigneeId != CargoOwnerId
+                || !string.Equals(declaration.Number.Trim(), No, StringComparison.OrdinalIgnoreCase))
+                throw new DomainValidationException("The declaration must match the agreement number, terminal, and cargo owner.");
+
+            DeclarationId = declaration.Id;
+            Declaration = declaration;
+        }
+
         private void Validate(
             string terminalCode,
             Guid ipasThroughTransportId,
@@ -177,7 +193,7 @@ namespace TDM.Domain.Entities
             DateTime fromDate,
             DateTime toDate,
             Guid? voyageId,
-            Guid voyageShippingAgentId,
+            Guid? voyageShippingAgentId,
             Guid? manifestItemId,
             Guid? declarationId)
         {
@@ -202,7 +218,8 @@ namespace TDM.Domain.Entities
                 throw new DomainValidationException("ArrivalTypeId is required.");
             if (voyageId == Guid.Empty || (manifestItemId.HasValue && !voyageId.HasValue))
                 throw new DomainValidationException("VoyageId is required.");
-            if (voyageShippingAgentId == Guid.Empty)
+            if (voyageShippingAgentId == Guid.Empty
+                || ((voyageId.HasValue || manifestItemId.HasValue) && !voyageShippingAgentId.HasValue))
                 throw new DomainValidationException("VoyageShippingAgentId is required.");
             if (issueDate == default)
                 throw new DomainValidationException("IssueDate is required.");

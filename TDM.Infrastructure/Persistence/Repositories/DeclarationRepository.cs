@@ -14,6 +14,12 @@ namespace TDM.Infrastructure.Persistence.Repositories
         {
         }
 
+        public async Task<bool> ExistsByNumberAsync(string terminalCode, string number, CancellationToken cancellationToken = default)
+        {
+            return await _dbSet.AsNoTracking()
+                .AnyAsync(x => x.TerminalCode == terminalCode && x.Number == number, cancellationToken);
+        }
+
         public async override Task<PagedResult<Declaration>?> GetPagedAsync(int pageNumber, int pageSize)
         {
             var query = _dbSet
