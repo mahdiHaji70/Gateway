@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using Newtonsoft.Json;
 
 namespace TDM.Infrastructure.Integrations.Requests
 {
@@ -18,7 +19,7 @@ namespace TDM.Infrastructure.Integrations.Requests
         public decimal CarrierFullWeight { get; set; }
         public DateTime GateInDateTime { get; set; }
         public DateTime GateOutDateTime { get; set; }
-        public bool IsFullyDischargedNoticed { get; set; }
+             public bool IsDischargeCompleted { get; set; }
         public string? Remark { get; set; }
 
         public List<SendGeneralCargoVesselDischargeToIpasDto> GeneralCargoList { get; set; } = [];
