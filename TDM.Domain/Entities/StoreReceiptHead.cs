@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Text;
 using TDM.Domain.Enums;
@@ -81,6 +81,7 @@ namespace TDM.Domain.Entities
             Guid? manifestItemId,
             Guid? throughTransportId = null)
         {
+            Id = Guid.NewGuid();
             SetProperty(
                 ipasStoreReceiptId,
                 terminalCode,

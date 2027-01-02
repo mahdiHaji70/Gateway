@@ -1,4 +1,4 @@
-using MediatR;
+﻿using MediatR;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -83,6 +83,9 @@ namespace TDM.Application.Doc.StoreReceipts.Commands.CreateStoreReceipt
             var trafficId = await ResolveTrafficIdAsync(request.TrafficId, request.TrafficCode, cancellationToken);
             var stateId = await ResolveStateIdAsync(request.StoreReceiptStateId, request.StoreReceiptStateCode, request.StoreReceiptStateName, cancellationToken);
             var arrivalTypeId = await ResolveArrivalTypeIdAsync(request.ArrivalTypeId, request.ArrivalTypeCode, request.ArrivalTypeName, cancellationToken);
+            var arrivalType = await _arrivalTypeRepository.GetAsync(arrivalTypeId);
+            if (arrivalType == null)
+                throw new NotFoundException($"Arrival type with id '{arrivalTypeId}'");
 
             var goods = request.StoreReceiptGoods ?? new List<CreateStoreReceiptGoodCommand>();
             var containers = request.StoreReceiptContainers ?? new List<CreateStoreReceiptContainerCommand>();
@@ -168,8 +171,9 @@ namespace TDM.Application.Doc.StoreReceipts.Commands.CreateStoreReceipt
                     containerRequest.IgnitionTemperature,
                     containerRequest.IgnitionTemperatureUnit);
 
-                if (!string.IsNullOrWhiteSpace(containerRequest.ContainerNo))
-                    storeReceiptContainerIdsByContainerNo[containerRequest.ContainerNo] = container.Id;
+                if (string.IsNullOrWhiteSpace(containerRequest.ContainerNo))
+                    throw new DomainValidationException("Container number is required.");
+                storeReceiptContainerIdsByContainerNo[containerRequest.ContainerNo] = container.Id;
 
                 foreach (var goodRequest in containerRequest.StoreReceiptContainerGoods ?? new List<CreateStoreReceiptContainerGoodCommand>())
                 {
@@ -196,6 +200,7 @@ namespace TDM.Application.Doc.StoreReceipts.Commands.CreateStoreReceipt
             await AddStoreReceiptOperationsAsync(
                 receipt,
                 request,
+                arrivalType.Code,
                 storeReceiptContainerIdsByContainerNo,
                 cancellationToken);
 
@@ -235,13 +240,14 @@ namespace TDM.Application.Doc.StoreReceipts.Commands.CreateStoreReceipt
         private async Task AddStoreReceiptOperationsAsync(
             StoreReceiptHead receipt,
             CreateStoreReceiptCommand request,
+            string arrivalTypeCode,
             IReadOnlyDictionary<string, Guid> storeReceiptContainerIdsByContainerNo,
             CancellationToken cancellationToken)
         {
             var landSideCode = ((int)ArrivalTypeCode.LandSide).ToString();
             var marineSideCode = ((int)ArrivalTypeCode.MarineSide).ToString();
 
-            if (request.ArrivalTypeCode != landSideCode && request.ArrivalTypeCode != marineSideCode)
+            if (arrivalTypeCode != landSideCode && arrivalTypeCode != marineSideCode)
                 return;
 
             var operationTypeCode = OperationTypeCode.PRT.ToString();
@@ -256,7 +262,7 @@ namespace TDM.Application.Doc.StoreReceipts.Commands.CreateStoreReceipt
             if (service == null)
                 throw new NotFoundException($"Service with code '{serviceCode}'");
 
-            if (request.ArrivalTypeCode == landSideCode)
+            if (arrivalTypeCode == landSideCode)
             {
                 if (!request.DeclarationId.HasValue)
                     throw new InvalidOperationException("Declaration id is required for terminal store receipts.");
@@ -309,10 +315,12 @@ namespace TDM.Application.Doc.StoreReceipts.Commands.CreateStoreReceipt
             foreach (var discharge in vesselDischarges)
             {
                 Guid? storeReceiptContainerId = null;
-                if (discharge.ManifestContainerId.HasValue
-                    && !string.IsNullOrWhiteSpace(discharge.ContainerNo)
-                    && storeReceiptContainerIdsByContainerNo.TryGetValue(discharge.ContainerNo, out var generatedContainerId))
+                if (discharge.ManifestContainerId.HasValue)
                 {
+                    if (string.IsNullOrWhiteSpace(discharge.ContainerNo)
+                        || !storeReceiptContainerIdsByContainerNo.TryGetValue(discharge.ContainerNo, out var generatedContainerId))
+                        throw new DomainValidationException($"Discharge container '{discharge.ContainerNo}' was not found in the store receipt.");
+
                     storeReceiptContainerId = generatedContainerId;
                 }
 

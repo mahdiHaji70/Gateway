@@ -1,4 +1,4 @@
-using FluentValidation;
+﻿using FluentValidation;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -66,8 +66,13 @@ namespace TDM.Application.Doc.StoreReceipts.Commands.CreateStoreReceipt
 
             RuleFor(x => x.DeclarationId)
                 .Must(id => id.HasValue && id.Value != Guid.Empty)
-                .When(x => x.ArrivalTypeCode == "1")
-                .WithMessage("Declaration id is required when arrival type code is '1'.");
+                .When(x => x.ArrivalTypeCode == ((int)ArrivalTypeCode.LandSide).ToString())
+                .WithMessage("Declaration id is required for land arrivals.");
+
+            RuleFor(x => x.ManifestItemId)
+                .Must(id => id.HasValue && id.Value != Guid.Empty)
+                .When(x => x.ArrivalTypeCode == ((int)ArrivalTypeCode.MarineSide).ToString())
+                .WithMessage("Manifest item id is required for marine arrivals.");
 
             RuleFor(x => x)
             .Must(x => x.DeclarationId.HasValue || x.ManifestItemId.HasValue)
