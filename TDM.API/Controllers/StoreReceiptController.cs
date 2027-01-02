@@ -1,4 +1,5 @@
-﻿using TDM.Application.Doc.StoreReceipts.Queries.GetSplitRequests;
+﻿using TDM.Application.Doc.StoreReceipts.Commands.ConfirmWarehouseReceiptRequest;
+using TDM.Application.Doc.StoreReceipts.Queries.GetSplitRequests;
 using TDM.Application.Doc.StoreReceipts.Queries.GetConsolidateRequests;
 using TDM.Application.Doc.StoreReceipts.Queries.GetChangeOwnerRequests;
 using TDM.Application.Doc.StoreReceipts.Commands.SendStoreReceiptDimensionsRevisionToIpas;
@@ -31,6 +32,15 @@ namespace TDM.API.Controllers
         public StoreReceiptController(IMediator mediator)
         {
             _mediator = mediator;
+        }
+
+        [HttpPost("confirm-request")]
+        public async Task<IActionResult> ConfirmWarehouseReceiptRequest(
+            [FromBody] ConfirmWarehouseReceiptRequestCommand command,
+            CancellationToken cancellationToken)
+        {
+            var result = await _mediator.Send(command, cancellationToken);
+            return Ok(ApiResponse.Success(result));
         }
 
         [HttpGet("split-requests")]

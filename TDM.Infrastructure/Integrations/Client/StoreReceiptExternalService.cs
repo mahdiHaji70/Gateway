@@ -17,6 +17,16 @@ namespace TDM.Infrastructure.Integrations.Client
             _requestExecutor = requestExecutor;
         }
 
+        public async Task<bool> ConfirmWarehouseReceiptRequest(
+            WarehouseReceiptRequestConfirmationDto dto, CancellationToken cancellationToken = default)
+        {
+            var response = await _requestExecutor.PostAsync<bool>(
+                "PMO", "ConfirmWarehouseReceiptRequest", dto, cancellationToken);
+
+            ExternalResponseHelper.EnsureSuccess(response, "ConfirmWarehouseReceiptRequest");
+            return response.Data;
+        }
+
         public async Task<List<SplitRequestDto>> GetSplitRequests(
             string terminalCode, bool isApproved = false, CancellationToken cancellationToken = default)
         {
