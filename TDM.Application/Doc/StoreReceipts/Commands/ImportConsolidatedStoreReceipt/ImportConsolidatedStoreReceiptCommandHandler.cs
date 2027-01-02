@@ -60,12 +60,19 @@ namespace TDM.Application.Doc.StoreReceipts.Commands.ImportConsolidatedStoreRece
             var firstParent = parents[0];
             foreach (var parent in parents)
             {
-                if (parent.CargoTypeId != source.CargoTypeId || parent.ConsigneeId != firstParent.ConsigneeId
-                    || parent.ConsigneeRepId != firstParent.ConsigneeRepId || parent.TrafficId != firstParent.TrafficId
-                    || parent.ArrivalTypeId != firstParent.ArrivalTypeId
-                    || parent.DeclarationId != firstParent.DeclarationId || parent.ManifestItemId != firstParent.ManifestItemId
-                    || parent.ThroughTransportId != firstParent.ThroughTransportId)
-                    throw new DomainValidationException("Parent receipts must have compatible cargo, ownership and source documents.");
+                if (parent.CargoTypeId != source.CargoTypeId)
+                    throw new DomainValidationException("Parent receipts must have the same cargo type as the consolidated receipt.");
+
+                var sameOwner = parent.ConsigneeId == firstParent.ConsigneeId
+                    && parent.ConsigneeRepId == firstParent.ConsigneeRepId;
+                var sameSource = parent.DeclarationId == firstParent.DeclarationId
+                    && parent.ManifestItemId == firstParent.ManifestItemId
+                    && parent.ThroughTransportId == firstParent.ThroughTransportId;
+                var sameTraffic = parent.TrafficId == firstParent.TrafficId
+                    && parent.ArrivalTypeId == firstParent.ArrivalTypeId;
+
+                if (!sameOwner || !sameSource || !sameTraffic)
+                    throw new DomainValidationException("Parent receipts must have compatible ownership, source documents and traffic.");
             }
 
             var stateId = source.StoreReceiptStateId;
@@ -88,9 +95,9 @@ namespace TDM.Application.Doc.StoreReceipts.Commands.ImportConsolidatedStoreRece
             // تمام عملیات زیر یک قبض قرار می‌گیرند؛ مقدار و وزن واحد ردیف‌ها تغییر نمی‌کند.
             foreach (var parent in parents)
             {
-                var goodIds = CopyGoods(parent, receipt);
-                var containerIds = CopyContainers(parent, receipt);
-                CopyOperations(parent, receipt, goodIds, containerIds);
+                var goodIdMap = CopyGoods(parent, receipt);
+                var containerIdMap = CopyContainers(parent, receipt);
+                CopyOperations(parent, receipt, goodIdMap, containerIdMap);
             }
 
             receipt.SetOrigin(StoreReceiptStatuses.Consolidated, string.Join(",", parentNumbers), parents);
@@ -105,7 +112,7 @@ namespace TDM.Application.Doc.StoreReceipts.Commands.ImportConsolidatedStoreRece
         private static Dictionary<Guid, Guid> CopyGoods(
             StoreReceiptHead parent, StoreReceiptHead receipt)
         {
-            var goodIds = new Dictionary<Guid, Guid>();
+            var goodIdMap = new Dictionary<Guid, Guid>();
             foreach (var good in parent.StoreReceiptGoods)
             {
                 var newGood = receipt.AddGood(
@@ -114,23 +121,23 @@ namespace TDM.Application.Doc.StoreReceipts.Commands.ImportConsolidatedStoreRece
                     good.IsHeavy, good.IsNonPalletized, good.IsDamaged, good.IsVoluminous,
                     good.IsDangerous, good.DangerousNotNoticed, good.DangerousCode,
                     good.Classification, good.IgnitionTemperature, good.IgnitionTemperatureUnit);
-                goodIds.Add(good.Id, newGood.Id);
+                goodIdMap.Add(good.Id, newGood.Id);
             }
 
-            return goodIds;
+            return goodIdMap;
         }
 
         private static Dictionary<Guid, Guid> CopyContainers(
             StoreReceiptHead parent, StoreReceiptHead receipt)
         {
-            var containerIds = new Dictionary<Guid, Guid>();
+            var containerIdMap = new Dictionary<Guid, Guid>();
             foreach (var container in parent.StoreReceiptContainers)
             {
                 var newContainer = receipt.AddContainer(
                     container.ContainerId, container.SealNumber, container.Remark,
                     container.DangerousCode, container.Classification,
                     container.IgnitionTemperature, container.IgnitionTemperatureUnit);
-                containerIds.Add(container.Id, newContainer.Id);
+                containerIdMap.Add(container.Id, newContainer.Id);
                 foreach (var good in container.StoreReceiptContainerGoods)
                 {
                     var newGood = newContainer.AddGood(
@@ -142,20 +149,20 @@ namespace TDM.Application.Doc.StoreReceipts.Commands.ImportConsolidatedStoreRece
                 }
             }
 
-            return containerIds;
+            return containerIdMap;
         }
 
         private static void CopyOperations(
             StoreReceiptHead parent,
             StoreReceiptHead receipt,
-            Dictionary<Guid, Guid> goodIds,
-            Dictionary<Guid, Guid> containerIds)
+            Dictionary<Guid, Guid> goodIdMap,
+            Dictionary<Guid, Guid> containerIdMap)
         {
             var operations = new Dictionary<Guid, StoreReceiptOperation>();
             foreach (var source in parent.StoreReceiptOperations)
             {
-                Guid? goodId = source.StoreReceiptGoodId.HasValue ? goodIds[source.StoreReceiptGoodId.Value] : null;
-                Guid? containerId = source.StoreReceiptContainerId.HasValue ? containerIds[source.StoreReceiptContainerId.Value] : null;
+                Guid? goodId = source.StoreReceiptGoodId.HasValue ? goodIdMap[source.StoreReceiptGoodId.Value] : null;
+                Guid? containerId = source.StoreReceiptContainerId.HasValue ? containerIdMap[source.StoreReceiptContainerId.Value] : null;
                 var newOperation = receipt.AddOperation(
                     null, containerId, source.OperationTypeId, source.ServiceId,
                     source.StoreId, source.Date, source.PackNb, source.Weight,
