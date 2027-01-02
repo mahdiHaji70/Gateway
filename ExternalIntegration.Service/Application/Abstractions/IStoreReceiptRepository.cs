@@ -8,6 +8,8 @@ namespace ExternalIntegration.Service.Application.Abstractions
     public interface IStoreReceiptRepository : IRepository<StoreReceipt>
     {
       
+        Task<List<StoreReceipt>> GetByRequestIdAsync(
+            Guid requestId, string terminalCode, CancellationToken cancellationToken = default);
         Task<DateTime> GetLastDateAsync(string terminalCode);
         Task<List<StoreReceipt>> GetByStorageAgreementNoAsync(string storageAgreementNo);
         Task<List<StoreReceipt>> GetStoreReceiptByBillOfLadingIdAsync(

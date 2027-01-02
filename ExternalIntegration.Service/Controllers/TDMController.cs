@@ -18,6 +18,15 @@ namespace ExternalIntegration.Service.Controllers
         {
             _tdmSyncService = tdmSyncService;
         }
+        [HttpGet("GetStoreReceiptsByRequestId")]
+        public async Task<Response<IEnumerable<StoreReceiptDto>>> GetStoreReceiptsByRequestId(
+            [FromQuery] Guid requestId,
+            [FromQuery] string terminalCode,
+            CancellationToken cancellationToken)
+        {
+            return await _tdmSyncService.GetStoreReceiptsByRequestId(requestId, terminalCode, cancellationToken);
+        }
+
         [HttpGet("GetChangeOwnerRequests")]
         public async Task<Response<IEnumerable<ChangeOwnerRequestDto>>> GetChangeOwnerRequests(
             [FromQuery] string terminalCode,

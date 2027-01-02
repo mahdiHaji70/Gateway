@@ -9,6 +9,8 @@ namespace TDM.Application.Common.Interfaces
 {
     public interface IStoreReceiptExternalService
     {
+        Task<List<StoreReceiptHeadDto>> GetStoreReceiptsByRequestId(
+            Guid requestId, string terminalCode, CancellationToken cancellationToken = default);
         Task<bool> ConfirmWarehouseReceiptRequest(
             WarehouseReceiptRequestConfirmationDto dto, CancellationToken cancellationToken = default);
         Task<List<SplitRequestDto>> GetSplitRequests(

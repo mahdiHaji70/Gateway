@@ -9,6 +9,9 @@ namespace TDM.Application.Common.Interfaces
 {
     public interface IStoreReceiptHeadRepository:IRepository<StoreReceiptHead>
     {
+        Task<StoreReceiptHead?> GetForSplitAsync(
+            string terminalCode, string receiptNo, CancellationToken cancellationToken = default);
+        Task<bool> ExistsByRequestIdAsync(Guid requestId, string terminalCode, CancellationToken cancellationToken = default);
         Task<StoreReceiptHead?> GetForRevisionSubmissionAsync(Guid id, CancellationToken cancellationToken = default);
         Task<StoreReceiptHead?> GetForRevisionAsync(Guid id, CancellationToken cancellationToken = default);
         Task<List<StoreReceiptHead>> GetParentsAsync(

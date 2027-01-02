@@ -61,6 +61,13 @@ namespace ExternalIntegration.Service.Sync.TDM
             _tallyQuantityVarianceRepository = tallyQuantityVarianceRepository;
             _vesselLoadingListRepository = vesselLoadingListRepository;
         }
+        public async Task<Response<IEnumerable<StoreReceiptDto>>> GetStoreReceiptsByRequestId(
+            Guid requestId, string terminalCode, CancellationToken cancellationToken = default)
+        {
+            var receipts = await _storeReceiptRepository.GetByRequestIdAsync(requestId, terminalCode, cancellationToken);
+            return Response<IEnumerable<StoreReceiptDto>>.Success(_mapper.Map<IEnumerable<StoreReceiptDto>>(receipts));
+        }
+
         public async Task<Response<IEnumerable<SplitRequestDto>>> GetSplitRequests(
             string terminalCode, bool isApproved = false, CancellationToken cancellationToken = default)
         {

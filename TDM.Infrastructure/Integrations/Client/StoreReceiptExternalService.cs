@@ -17,6 +17,16 @@ namespace TDM.Infrastructure.Integrations.Client
             _requestExecutor = requestExecutor;
         }
 
+        public async Task<List<StoreReceiptHeadDto>> GetStoreReceiptsByRequestId(
+            Guid requestId, string terminalCode, CancellationToken cancellationToken = default)
+        {
+            var response = await _requestExecutor.GetAsync<List<IpasStoreReceiptResponseDto>>(
+                "TDM", "GetStoreReceiptsByRequestId", new { requestId, terminalCode }, cancellationToken);
+
+            ExternalResponseHelper.EnsureSuccess(response, "GetStoreReceiptsByRequestId");
+            return StoreReceiptMapper.Map(response.Data ?? new List<IpasStoreReceiptResponseDto>());
+        }
+
         public async Task<bool> ConfirmWarehouseReceiptRequest(
             WarehouseReceiptRequestConfirmationDto dto, CancellationToken cancellationToken = default)
         {

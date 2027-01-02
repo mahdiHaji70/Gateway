@@ -1,4 +1,4 @@
-using ExternalIntegration.Service.Application.Abstractions;
+﻿using ExternalIntegration.Service.Application.Abstractions;
 using ExternalIntegration.Service.Domain.Entities;
 using ExternalIntegration.Service.Infrastructure.Persistence.Context;
 using ExternalIntegration.Service.Sync.DTOs;
@@ -61,6 +61,16 @@ namespace ExternalIntegration.Service.Infrastructure.Persistence.Repositories
                     });
             }
             return newData;
+        }
+
+        public Task<List<StoreReceipt>> GetByRequestIdAsync(
+            Guid requestId, string terminalCode, CancellationToken cancellationToken = default)
+        {
+            return _storeReceiptDbSet.AsNoTracking()
+                .Where(x => x.RequestId == requestId && x.TerminalCode == terminalCode)
+                .OrderBy(x => x.Date)
+                .ThenBy(x => x.No)
+                .ToListAsync(cancellationToken);
         }
 
         public async Task<DateTime> GetLastDateAsync(string terminalCode)

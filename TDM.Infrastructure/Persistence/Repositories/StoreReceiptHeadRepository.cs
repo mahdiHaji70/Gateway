@@ -16,6 +16,28 @@ namespace TDM.Infrastructure.Persistence.Repositories
 
         }
 
+        public Task<StoreReceiptHead?> GetForSplitAsync(
+            string terminalCode, string receiptNo, CancellationToken cancellationToken = default)
+        {
+            return _dbSet
+                .Include(x => x.StoreReceiptGoods).ThenInclude(x => x.Commodity)
+                .Include(x => x.StoreReceiptGoods).ThenInclude(x => x.Package)
+                .Include(x => x.StoreReceiptContainers).ThenInclude(x => x.Container)
+                .Include(x => x.StoreReceiptContainers).ThenInclude(x => x.StoreReceiptContainerGoods).ThenInclude(x => x.Commodity)
+                .Include(x => x.StoreReceiptContainers).ThenInclude(x => x.StoreReceiptContainerGoods).ThenInclude(x => x.Package)
+                .Include(x => x.StoreReceiptOperations).ThenInclude(x => x.Service)
+                .Include(x => x.StoreReceiptOperations).ThenInclude(x => x.StoreExitDocument)
+                .Where(x => x.TerminalCode == terminalCode && x.IPASStoreReceiptNo == receiptNo
+                    && x.StoreReceiptStatusId == TDM.Domain.Enums.StoreReceiptStatuses.Active)
+                .AsSplitQuery()
+                .SingleOrDefaultAsync(cancellationToken);
+        }
+
+        public Task<bool> ExistsByRequestIdAsync(Guid requestId, string terminalCode, CancellationToken cancellationToken = default)
+        {
+            return _dbSet.AnyAsync(x => x.RequestId == requestId && x.TerminalCode == terminalCode, cancellationToken);
+        }
+
         public Task<StoreReceiptHead?> GetForRevisionSubmissionAsync(Guid id, CancellationToken cancellationToken = default)
         {
             return _dbSet.AsTracking()

@@ -206,6 +206,11 @@ namespace TDM.Application.Doc.StoreReceipts.Commands.RegisterStoreReceiptRevisio
                     packNb = discharge.PackNb;
                     weight = discharge.Weight;
                 }
+                var unitWeight = source.UnitWeight;
+                var isRevised = revisions.ContainsKey(source.Id) || dischargeRevisions.ContainsKey(source.Id);
+                if (isRevised && parent.CargoTypeId != CargoTypes.Bulk)
+                    unitWeight = CalculateUnitWeight(packNb, weight);
+
                 Guid? goodId = source.StoreReceiptGoodId.HasValue ? goodIds[source.StoreReceiptGoodId.Value] : null;
                 Guid? containerId = source.StoreReceiptContainerId.HasValue ? containerIds[source.StoreReceiptContainerId.Value] : null;
                 var newOperation = receipt.AddOperation(
@@ -213,7 +218,7 @@ namespace TDM.Application.Doc.StoreReceipts.Commands.RegisterStoreReceiptRevisio
                     storeId, source.Date, packNb, weight,
                     source.Volume, source.IsNonPalletized, source.IsDamaged, source.IsVoluminous,
                     source.IsDangerous, source.DangerousCode, source.Classification,
-                    source.IgnitionTemperature, source.IgnitionTemperatureUnit, source.UnitWeight,
+                    source.IgnitionTemperature, source.IgnitionTemperatureUnit, unitWeight,
                     goodId, source.Width, source.Height, source.Length);
                 if (source.StoreExitDocument != null)
                     newOperation.AttachToStoreExitDocument(source.StoreExitDocument);
@@ -230,6 +235,17 @@ namespace TDM.Application.Doc.StoreReceipts.Commands.RegisterStoreReceiptRevisio
                 operations[source.Id].SetParent(newParent.Id);
             }
 
+        }
+
+        private static decimal CalculateUnitWeight(long packNb, decimal weight)
+        {
+            if (packNb == 0)
+            {
+                if (weight != 0)
+                    throw new DomainValidationException("Package quantity is required to calculate unit weight.");
+                return 0;
+            }
+            return decimal.Round(weight / packNb, 2, MidpointRounding.AwayFromZero);
         }
 
         private sealed class DischargeRevision
