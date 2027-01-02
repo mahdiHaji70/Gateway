@@ -7,6 +7,9 @@ namespace TDM.Domain.Entities
 {
     public class StoreReceiptOperation : BaseEntity
     {
+        public Guid? SourceOperationId { get; private set; }
+        public Guid? SourceContainerGoodId { get; private set; }
+
         public Guid? ParentId { get; private set; }
 
         public Guid StoreReceiptHeadId { get; private set; }
@@ -152,6 +155,14 @@ namespace TDM.Domain.Entities
                 width,
                 height,
                 length);
+        }
+
+        public void SetRevisionSource(Guid sourceOperationId, Guid? sourceContainerGoodId = null)
+        {
+            if (sourceOperationId == Guid.Empty || sourceOperationId == Id || sourceContainerGoodId == Guid.Empty)
+                throw new DomainValidationException("Invalid revision source operation.");
+            SourceOperationId = sourceOperationId;
+            SourceContainerGoodId = sourceContainerGoodId;
         }
 
         public void SetParent(Guid parentId)

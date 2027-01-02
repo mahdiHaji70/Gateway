@@ -1,15 +1,16 @@
+﻿using TDM.Application.Doc.StoreReceipts.DTOs;
 using System;
 using System.Collections.Generic;
 using System.Text;
-using TDM.Application.Doc.StoreReceipts.DTOs;
 using TDM.Application.Doc.StoreReceipts.Queries.GetStoreReceiptByStorageAgreementNo;
 using TDM.Application.Doc.StoreReceipts.Commands.SendIpasStoreAllocation;
-using TDM.Application.Doc.StoreReceipts.DTOs;
 
 namespace TDM.Application.Common.Interfaces
 {
     public interface IStoreReceiptExternalService
     {
+        Task<Guid> SendStoreReceiptDimensionsRevisionToIpas(StoreReceiptDimensionsRevisionDto dto, CancellationToken cancellationToken = default);
+        Task<Guid> SendStoreReceiptRevisionToIpas(StoreReceiptRevisionDto dto, CancellationToken cancellationToken = default);
         Task<List<StoreReceiptHeadDto>> GetStoreReceipts(
             string ipasDeclarationNo,
             CancellationToken cancellationToken = default);
