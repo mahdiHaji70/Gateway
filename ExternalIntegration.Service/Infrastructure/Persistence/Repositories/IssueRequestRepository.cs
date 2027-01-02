@@ -17,6 +17,21 @@ namespace ExternalIntegration.Service.Infrastructure.Persistence.Repositories
             _IssueRequestDbSet = _context.Set<IssueRequest>();
         }
 
+        public async Task UpdateIssueRequestApprovalAsync(Guid requestId, string terminalCode, bool isApproved)
+        {
+            var record = await _dbSet.FirstOrDefaultAsync(x => x.RequestId == requestId && x.TerminalCode == terminalCode);
+            if (record == null)
+                throw new KeyNotFoundException("The request was not found for this terminal.");
+
+            record.IsApproved = isApproved;
+            _dbSet.Update(record);
+        }
+
+        public Task<IssueRequest?> GetByRequestIdAsync(Guid requestId, string terminalCode)
+        {
+            return _dbSet.FirstOrDefaultAsync(x => x.RequestId == requestId && x.TerminalCode == terminalCode);
+        }
+
         public async Task<DateTime> GetLastDateAsync(string terminalCode)
         {
             return await _IssueRequestDbSet

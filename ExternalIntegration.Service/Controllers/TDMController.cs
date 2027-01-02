@@ -1,4 +1,4 @@
-using ExternalIntegration.Service.Application.DTOs;
+﻿using ExternalIntegration.Service.Application.DTOs;
 using ExternalIntegration.Service.Application.Shared;
 using ExternalIntegration.Service.Sync.DTOs;
 using ExternalIntegration.Service.Sync.TDM;
@@ -18,6 +18,33 @@ namespace ExternalIntegration.Service.Controllers
         {
             _tdmSyncService = tdmSyncService;
         }
+        [HttpGet("GetChangeOwnerRequests")]
+        public async Task<Response<IEnumerable<ChangeOwnerRequestDto>>> GetChangeOwnerRequests(
+            [FromQuery] string terminalCode,
+            [FromQuery] bool isApproved = false,
+            CancellationToken cancellationToken = default)
+        {
+            return await _tdmSyncService.GetChangeOwnerRequests(terminalCode, isApproved, cancellationToken);
+        }
+
+        [HttpGet("GetConsolidateRequests")]
+        public async Task<Response<IEnumerable<ConsolidateRequestDto>>> GetConsolidateRequests(
+            [FromQuery] string terminalCode,
+            [FromQuery] bool isApproved = false,
+            CancellationToken cancellationToken = default)
+        {
+            return await _tdmSyncService.GetConsolidateRequests(terminalCode, isApproved, cancellationToken);
+        }
+
+        [HttpGet("GetSplitRequests")]
+        public async Task<Response<IEnumerable<SplitRequestDto>>> GetSplitRequests(
+            [FromQuery] string terminalCode,
+            [FromQuery] bool isApproved = false,
+            CancellationToken cancellationToken = default)
+        {
+            return await _tdmSyncService.GetSplitRequests(terminalCode, isApproved, cancellationToken);
+        }
+
         [HttpGet("GetGoodwayBillByStorageAgreementId")]
         public async Task<Response<IEnumerable<GoodwayBillDto>>> GetGoodwayBillByStorageAgreementId([FromQuery] Guid storageAgreementId, [FromQuery] string terminalCode)
         {

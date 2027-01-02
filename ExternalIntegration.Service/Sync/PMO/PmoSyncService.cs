@@ -1,4 +1,4 @@
-using AutoMapper;
+﻿using AutoMapper;
 using ExternalIntegration.Service.Application.Abstractions;
 using ExternalIntegration.Service.Application.Shared;
 using ExternalIntegration.Service.Domain.Entities;
@@ -28,6 +28,9 @@ namespace ExternalIntegration.Service.Sync.PMO
         private readonly ILoadingPermitRepository _loadingPermitRepository;
         private readonly ITallyQuantityVarianceRepository _tallyQuantityVarianceRepository;
         private readonly IThroughTransportRepository _throughTransportRepository;
+        private readonly IChangeOwnerRequestRepository _changeOwnerRequestRepository;
+        private readonly IConsolidateRequestRepository _consolidateRequestRepository;
+        private readonly ISplitRequestRepository _splitRequestRepository;
         private readonly IUnitOfWork _unitOfWork;
 
         public PmoSyncService(IHttpContextAccessor httpContextAccessor, IPmoClient client
@@ -44,6 +47,9 @@ namespace ExternalIntegration.Service.Sync.PMO
             , IRepository<VesselLoadingList> vesselLoadingListRepository
             , ITallyQuantityVarianceRepository tallyQuantityVarianceRepository
             , IThroughTransportRepository throughTransportRepository
+            , IChangeOwnerRequestRepository changeOwnerRequestRepository
+            , IConsolidateRequestRepository consolidateRequestRepository
+            , ISplitRequestRepository splitRequestRepository
             , ILoadingPermitRepository loadingPermitRepository)
         {
             _httpContextAccessor = httpContextAccessor;
@@ -61,8 +67,89 @@ namespace ExternalIntegration.Service.Sync.PMO
             _vesselLoadingListRepository = vesselLoadingListRepository;
             _tallyQuantityVarianceRepository = tallyQuantityVarianceRepository;
             _throughTransportRepository = throughTransportRepository;
+            _changeOwnerRequestRepository = changeOwnerRequestRepository;
+            _consolidateRequestRepository = consolidateRequestRepository;
+            _splitRequestRepository = splitRequestRepository;
             _loadingPermitRepository = loadingPermitRepository;
         }
+        public async Task<Response<bool>> ConfirmWarehouseReceiptRequest(WarehouseReceiptRequestConfirmationDto dto)
+        {
+            var result = await _client.ConfirmWarehouseReceiptRequest(dto);
+            if (result.Status != ResponseStatuses.Success || result.Data != true)
+                return result;
+
+            var changeOwner = await _changeOwnerRequestRepository.GetByRequestIdAsync(dto.RequestId, dto.TerminalCode);
+            var consolidate = await _consolidateRequestRepository.GetByRequestIdAsync(dto.RequestId, dto.TerminalCode);
+            var split = await _splitRequestRepository.GetByRequestIdAsync(dto.RequestId, dto.TerminalCode);
+            var issue = await _issueRequestRepository.GetByRequestIdAsync(dto.RequestId, dto.TerminalCode);
+
+            if (changeOwner != null)
+                await _changeOwnerRequestRepository.UpdateChangeOwnerRequestApprovalAsync(dto.RequestId, dto.TerminalCode, dto.IsApproved.Value);
+            else if (consolidate != null)
+                await _consolidateRequestRepository.UpdateConsolidateRequestApprovalAsync(dto.RequestId, dto.TerminalCode, dto.IsApproved.Value);
+            else if (split != null)
+                await _splitRequestRepository.UpdateSplitRequestApprovalAsync(dto.RequestId, dto.TerminalCode, dto.IsApproved.Value);
+            else if (issue != null)
+                await _issueRequestRepository.UpdateIssueRequestApprovalAsync(dto.RequestId, dto.TerminalCode, dto.IsApproved.Value);
+
+            await _unitOfWork.SaveChangesAsync();
+            return result;
+        }
+
+        public async Task<Response<IEnumerable<SplitRequestDto>>> GetSplitRequests(SplitRequestQueryDto dto)
+        {
+            var result = await _client.GetSplitRequests(dto);
+            if (result.Status != ResponseStatuses.Success || result.Data == null)
+                return result;
+
+            foreach (var item in result.Data)
+                item.TerminalCode = dto.TerminalCode;
+            var requests = _mapper.Map<List<SplitRequest>>(result.Data);
+            var newRequests = await _splitRequestRepository.FilterUnpersistedAsync(requests, dto.TerminalCode);
+            if (newRequests.Count > 0)
+            {
+                await _splitRequestRepository.InsertBulkAsync(newRequests);
+                await _unitOfWork.SaveChangesAsync();
+            }
+            return result;
+        }
+
+        public async Task<Response<IEnumerable<ConsolidateRequestDto>>> GetConsolidateRequests(ConsolidateRequestQueryDto dto)
+        {
+            var result = await _client.GetConsolidateRequests(dto);
+            if (result.Status != ResponseStatuses.Success || result.Data == null)
+                return result;
+
+            foreach (var item in result.Data)
+                item.TerminalCode = dto.TerminalCode;
+            var requests = _mapper.Map<List<ConsolidateRequest>>(result.Data);
+            var newRequests = await _consolidateRequestRepository.FilterUnpersistedAsync(requests, dto.TerminalCode);
+            if (newRequests.Count > 0)
+            {
+                await _consolidateRequestRepository.InsertBulkAsync(newRequests);
+                await _unitOfWork.SaveChangesAsync();
+            }
+            return result;
+        }
+
+        public async Task<Response<IEnumerable<ChangeOwnerRequestDto>>> GetChangeOwnerRequests(ChangeOwnerRequestQueryDto dto)
+        {
+            var result = await _client.GetChangeOwnerRequests(dto);
+            if (result.Status != ResponseStatuses.Success || result.Data == null)
+                return result;
+
+            foreach (var item in result.Data)
+                item.TerminalCode = dto.TerminalCode;
+            var requests = _mapper.Map<List<ChangeOwnerRequest>>(result.Data);
+            var newRequests = await _changeOwnerRequestRepository.FilterUnpersistedAsync(requests, dto.TerminalCode);
+            if (newRequests.Count > 0)
+            {
+                await _changeOwnerRequestRepository.InsertBulkAsync(newRequests);
+                await _unitOfWork.SaveChangesAsync();
+            }
+            return result;
+        }
+
         public async Task<Response<IEnumerable<GoodwayBillDto>>> GetGoodwayBill(DateRangeDto dto)
         {
             DateTime localFromDate = DateTime.Now;

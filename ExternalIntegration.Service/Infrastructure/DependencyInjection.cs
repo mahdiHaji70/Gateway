@@ -1,4 +1,4 @@
-using ExternalIntegration.Service.Application.Abstractions;
+﻿using ExternalIntegration.Service.Application.Abstractions;
 using ExternalIntegration.Service.Infrastructure.Encryption;
 using ExternalIntegration.Service.Infrastructure.Integrations.PMO.Auth;
 using ExternalIntegration.Service.Infrastructure.Integrations.PMO.Client;
@@ -28,6 +28,9 @@ namespace ExternalIntegration.Service.Infrastructure
             services.AddScoped<ITerminalRepository, TerminalRepository>();
             services.AddScoped<IGoodwayBillRepository, GoodwayBillRepository>();
             services.AddScoped<IDischargePermitRepository, DischargePermitRepository>();
+            services.AddScoped<IChangeOwnerRequestRepository, ChangeOwnerRequestRepository>();
+            services.AddScoped<IConsolidateRequestRepository, ConsolidateRequestRepository>();
+            services.AddScoped<ISplitRequestRepository, SplitRequestRepository>();
             services.AddScoped<IIssueRequestRepository, IssueRequestRepository>();
             services.AddScoped<IVoyageRepository, VoyageRepository>();
             services.AddScoped<IStoreReceiptRepository, StoreReceiptRepository>();

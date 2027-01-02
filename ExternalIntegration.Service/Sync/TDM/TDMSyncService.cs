@@ -1,4 +1,4 @@
-using AutoMapper;
+﻿using AutoMapper;
 using ExternalIntegration.Service.Application.Abstractions;
 using ExternalIntegration.Service.Application.DTOs;
 using ExternalIntegration.Service.Application.Shared;
@@ -21,6 +21,9 @@ namespace ExternalIntegration.Service.Sync.TDM
         private readonly ILoadingPermitRepository _loadingPermitRepository;
         private readonly ITallyQuantityVarianceRepository _tallyQuantityVarianceRepository;
         private readonly IThroughTransportRepository _throughTransportRepository;
+        private readonly IChangeOwnerRequestRepository _changeOwnerRequestRepository;
+        private readonly IConsolidateRequestRepository _consolidateRequestRepository;
+        private readonly ISplitRequestRepository _splitRequestRepository;
         private readonly IUnitOfWork _unitOfWork;
 
         public TDMSyncService(IMapper mapper, IUnitOfWork unitOfWork,
@@ -35,8 +38,14 @@ namespace ExternalIntegration.Service.Sync.TDM
             , ILoadingPermitRepository loadingPermitRepository
             , ITallyQuantityVarianceRepository tallyQuantityVarianceRepository
             , IVesselLoadingListRepository vesselLoadingListRepository
+            , IChangeOwnerRequestRepository changeOwnerRequestRepository
+            , IConsolidateRequestRepository consolidateRequestRepository
+            , ISplitRequestRepository splitRequestRepository
             , IThroughTransportRepository throughTransportRepository)
         {
+            _changeOwnerRequestRepository = changeOwnerRequestRepository;
+            _consolidateRequestRepository = consolidateRequestRepository;
+            _splitRequestRepository = splitRequestRepository;
             _throughTransportRepository = throughTransportRepository;
             _mapper = mapper;
             _unitOfWork = unitOfWork;
@@ -52,6 +61,27 @@ namespace ExternalIntegration.Service.Sync.TDM
             _tallyQuantityVarianceRepository = tallyQuantityVarianceRepository;
             _vesselLoadingListRepository = vesselLoadingListRepository;
         }
+        public async Task<Response<IEnumerable<SplitRequestDto>>> GetSplitRequests(
+            string terminalCode, bool isApproved = false, CancellationToken cancellationToken = default)
+        {
+            var result = await _splitRequestRepository.GetByTerminalCodeAsync(terminalCode, isApproved, cancellationToken);
+            return Response<IEnumerable<SplitRequestDto>>.Success(_mapper.Map<IEnumerable<SplitRequestDto>>(result));
+        }
+
+        public async Task<Response<IEnumerable<ConsolidateRequestDto>>> GetConsolidateRequests(
+            string terminalCode, bool isApproved = false, CancellationToken cancellationToken = default)
+        {
+            var result = await _consolidateRequestRepository.GetByTerminalCodeAsync(terminalCode, isApproved, cancellationToken);
+            return Response<IEnumerable<ConsolidateRequestDto>>.Success(_mapper.Map<IEnumerable<ConsolidateRequestDto>>(result));
+        }
+
+        public async Task<Response<IEnumerable<ChangeOwnerRequestDto>>> GetChangeOwnerRequests(
+            string terminalCode, bool isApproved = false, CancellationToken cancellationToken = default)
+        {
+            var result = await _changeOwnerRequestRepository.GetByTerminalCodeAsync(terminalCode, isApproved, cancellationToken);
+            return Response<IEnumerable<ChangeOwnerRequestDto>>.Success(_mapper.Map<IEnumerable<ChangeOwnerRequestDto>>(result));
+        }
+
         public async Task<Response<IEnumerable<GoodwayBillDto>>> GetGoodwayBillByStorageAgreementId(Guid storageAgreementId, string terminalCode)
         {
             var goodwayBills = await _goodwayBillRepository.GetByStorageAgreementIdAsync(storageAgreementId, terminalCode);

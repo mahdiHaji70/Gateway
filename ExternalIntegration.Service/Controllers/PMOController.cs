@@ -1,4 +1,4 @@
-using ExternalIntegration.Service.Application.Shared;
+﻿using ExternalIntegration.Service.Application.Shared;
 using ExternalIntegration.Service.Sync.DTOs;
 using ExternalIntegration.Service.Sync.PMO;
 using Microsoft.AspNetCore.Authorization;
@@ -16,6 +16,30 @@ namespace ExternalIntegration.Service.Controllers
         public PMOController(IPmoSyncService pmoSyncService)
         {
             _pmoSyncService = pmoSyncService;
+        }
+
+        [HttpPost("ConfirmWarehouseReceiptRequest")]
+        public async Task<Response<bool>> ConfirmWarehouseReceiptRequest([FromBody] WarehouseReceiptRequestConfirmationDto dto)
+        {
+            return await _pmoSyncService.ConfirmWarehouseReceiptRequest(dto);
+        }
+
+        [HttpGet("GetSplitRequests")]
+        public async Task<Response<IEnumerable<SplitRequestDto>>> GetSplitRequests([FromQuery] SplitRequestQueryDto dto)
+        {
+            return await _pmoSyncService.GetSplitRequests(dto);
+        }
+
+        [HttpGet("GetConsolidateRequests")]
+        public async Task<Response<IEnumerable<ConsolidateRequestDto>>> GetConsolidateRequests([FromQuery] ConsolidateRequestQueryDto dto)
+        {
+            return await _pmoSyncService.GetConsolidateRequests(dto);
+        }
+
+        [HttpGet("GetChangeOwnerRequests")]
+        public async Task<Response<IEnumerable<ChangeOwnerRequestDto>>> GetChangeOwnerRequests([FromQuery] ChangeOwnerRequestQueryDto dto)
+        {
+            return await _pmoSyncService.GetChangeOwnerRequests(dto);
         }
 
         [HttpGet("GetGoodwayBill")]

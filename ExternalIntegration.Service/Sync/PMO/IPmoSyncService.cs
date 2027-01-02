@@ -1,4 +1,4 @@
-using ExternalIntegration.Service.Application.Shared;
+﻿using ExternalIntegration.Service.Application.Shared;
 using ExternalIntegration.Service.Infrastructure.Integrations.PMO.Responses;
 using ExternalIntegration.Service.Sync.DTOs;
 using Microsoft.AspNetCore.Mvc;
@@ -7,6 +7,10 @@ namespace ExternalIntegration.Service.Sync.PMO
 {
     public interface IPmoSyncService
     {
+        Task<Response<bool>> ConfirmWarehouseReceiptRequest(WarehouseReceiptRequestConfirmationDto dto);
+        Task<Response<IEnumerable<SplitRequestDto>>> GetSplitRequests(SplitRequestQueryDto dto);
+        Task<Response<IEnumerable<ConsolidateRequestDto>>> GetConsolidateRequests(ConsolidateRequestQueryDto dto);
+        Task<Response<IEnumerable<ChangeOwnerRequestDto>>> GetChangeOwnerRequests(ChangeOwnerRequestQueryDto dto);
         Task<Response<IEnumerable<GoodwayBillDto>>> GetGoodwayBill(DateRangeDto dto);
         Task<Response<CreateStorageAgreementResultDto>> CreateStorageAgreement(CreateStorageAgreementDto dto);
         Task<Response<StorageAgreementResultDto>> GetStorageAgreement(GetStorageAgreementDto agreementNo);

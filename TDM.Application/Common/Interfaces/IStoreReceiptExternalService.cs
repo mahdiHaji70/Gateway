@@ -9,6 +9,12 @@ namespace TDM.Application.Common.Interfaces
 {
     public interface IStoreReceiptExternalService
     {
+        Task<List<SplitRequestDto>> GetSplitRequests(
+            string terminalCode, bool isApproved = false, CancellationToken cancellationToken = default);
+        Task<List<ConsolidateRequestDto>> GetConsolidateRequests(
+            string terminalCode, bool isApproved = false, CancellationToken cancellationToken = default);
+        Task<List<ChangeOwnerRequestDto>> GetChangeOwnerRequests(
+            string terminalCode, bool isApproved = false, CancellationToken cancellationToken = default);
         Task<Guid> SendStoreReceiptDimensionsRevisionToIpas(StoreReceiptDimensionsRevisionDto dto, CancellationToken cancellationToken = default);
         Task<Guid> SendStoreReceiptRevisionToIpas(StoreReceiptRevisionDto dto, CancellationToken cancellationToken = default);
         Task<List<StoreReceiptHeadDto>> GetStoreReceipts(
