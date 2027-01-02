@@ -1,4 +1,7 @@
-﻿using TDM.Application.Doc.StoreReceipts.Commands.ConfirmWarehouseReceiptRequest;
+﻿using TDM.Application.Doc.StoreReceipts.Commands.ImportChangeOwnerStoreReceipts;
+using TDM.Application.Doc.StoreReceipts.Commands.ImportConsolidatedStoreReceipt;
+using TDM.Application.Doc.StoreReceipts.Commands.ImportSplitStoreReceipts;
+using TDM.Application.Doc.StoreReceipts.Commands.ConfirmWarehouseReceiptRequest;
 using TDM.Application.Doc.StoreReceipts.Queries.GetSplitRequests;
 using TDM.Application.Doc.StoreReceipts.Queries.GetConsolidateRequests;
 using TDM.Application.Doc.StoreReceipts.Queries.GetChangeOwnerRequests;
@@ -32,6 +35,30 @@ namespace TDM.API.Controllers
         public StoreReceiptController(IMediator mediator)
         {
             _mediator = mediator;
+        }
+
+        [HttpPost("import-change-owner-request")]
+        public async Task<IActionResult> ImportChangeOwnerStoreReceipts(
+            ImportChangeOwnerStoreReceiptsCommand command, CancellationToken cancellationToken)
+        {
+            var result = await _mediator.Send(command, cancellationToken);
+            return Ok(ApiResponse.Success(result));
+        }
+
+        [HttpPost("import-consolidate-request")]
+        public async Task<IActionResult> ImportConsolidatedStoreReceipt(
+            ImportConsolidatedStoreReceiptCommand command, CancellationToken cancellationToken)
+        {
+            var result = await _mediator.Send(command, cancellationToken);
+            return Ok(ApiResponse.Success(result));
+        }
+
+        [HttpPost("import-split-request")]
+        public async Task<IActionResult> ImportSplitStoreReceipts(
+            ImportSplitStoreReceiptsCommand command, CancellationToken cancellationToken)
+        {
+            var result = await _mediator.Send(command, cancellationToken);
+            return Ok(ApiResponse.Success(result));
         }
 
         [HttpPost("confirm-request")]

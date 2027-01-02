@@ -7,6 +7,8 @@ namespace ExternalIntegration.Service.Sync.TDM
 {
     public interface ITDMSyncService
     {
+        Task<Response<IEnumerable<StoreReceiptDto>>> GetStoreReceiptsByRequestId(
+            Guid requestId, string terminalCode, CancellationToken cancellationToken = default);
         Task<Response<IEnumerable<SplitRequestDto>>> GetSplitRequests(
             string terminalCode, bool isApproved = false, CancellationToken cancellationToken = default);
         Task<Response<IEnumerable<ConsolidateRequestDto>>> GetConsolidateRequests(

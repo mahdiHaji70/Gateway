@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Text;
 using TDM.Application.Doc.IssueRequestStoreReceipt.Queries.GetIssueRequestByStorageAgreementNo;
@@ -130,8 +130,8 @@ namespace TDM.Infrastructure.Integrations.Mapper
                     CommodityName = good.Description,
                     PackageName = good.PackageTypeCode,
                     PackNB = good.PackageQuantity,
-                    GrossWeight = good.Weight,
-                    NetWeight = good.Weight
+                    GrossWeight = good.GrossWeight ?? good.Weight,
+                    NetWeight = good.NetWeight ?? good.GrossWeight ?? good.Weight
                 }).ToList() ?? new List<StoreReceiptContainerGoodDto>()
             }).ToList() ?? new List<StoreReceiptContainerDto>();
         }
