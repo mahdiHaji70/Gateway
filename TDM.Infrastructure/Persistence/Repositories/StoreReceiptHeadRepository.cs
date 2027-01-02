@@ -1,4 +1,4 @@
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -16,12 +16,23 @@ namespace TDM.Infrastructure.Persistence.Repositories
 
         }
 
+        public Task<StoreReceiptHead?> GetForRevisionAsync(Guid id, CancellationToken cancellationToken = default)
+        {
+            return _dbSet
+                .Include(x => x.StoreReceiptGoods)
+                .Include(x => x.StoreReceiptContainers).ThenInclude(x => x.StoreReceiptContainerGoods)
+                .Include(x => x.StoreReceiptOperations).ThenInclude(x => x.Service)
+                .Include(x => x.StoreReceiptOperations).ThenInclude(x => x.StoreExitDocument)
+                .FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
+        }
+
         public Task<List<StoreReceiptHead>> GetParentsAsync(
             string terminalCode, IEnumerable<string> receiptNos,
             CancellationToken cancellationToken = default)
         {
             var numbers = receiptNos.ToList();
             return _dbSet.Where(x => x.TerminalCode == terminalCode
+                && x.StoreReceiptStatusId == TDM.Domain.Enums.StoreReceiptStatuses.Active
                 && numbers.Contains(x.IPASStoreReceiptNo))
                 .ToListAsync(cancellationToken);
         }

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using TDM.Domain.Common;
 using TDM.Domain.Exceptions;
@@ -76,6 +76,7 @@ namespace TDM.Domain.Entities
             decimal? height = null,
             decimal? length = null)
         {
+            Id = Guid.NewGuid();
             SetProperty(
                 parentId,
                 storeReceiptHeadId,
@@ -151,6 +152,13 @@ namespace TDM.Domain.Entities
                 width,
                 height,
                 length);
+        }
+
+        public void SetParent(Guid parentId)
+        {
+            if (parentId == Guid.Empty || parentId == Id)
+                throw new DomainValidationException("Invalid parent operation.");
+            ParentId = parentId;
         }
 
         public void AttachToStoreExitDocument(StoreExitDocument storeExitDocument)

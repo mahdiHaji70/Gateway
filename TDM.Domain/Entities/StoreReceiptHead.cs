@@ -130,6 +130,24 @@ namespace TDM.Domain.Entities
                 _parents.Add(new StoreReceiptParent(this, parent));
         }
 
+        public void SetRevisionOrigin(StoreReceiptHead parent)
+        {
+            if (parent.Id == Guid.Empty || parent.Id == Id)
+                throw new DomainValidationException("Invalid parent store receipt.");
+            if (parent.TerminalCode != TerminalCode)
+                throw new DomainValidationException("Parent receipt must belong to the same terminal.");
+            if (parent.StoreReceiptStatusId != StoreReceiptStatuses.Active)
+                throw new DomainValidationException("Only an active store receipt can be revised.");
+            if (DeclarationId != parent.DeclarationId || ManifestItemId != parent.ManifestItemId
+                || ThroughTransportId != parent.ThroughTransportId)
+                throw new DomainValidationException("A revised receipt must refer to the same source document.");
+
+            SourceWarehouseReceiptNos = parent.IPASStoreReceiptNo;
+            _parents.Clear();
+            _parents.Add(new StoreReceiptParent(this, parent));
+            parent.MarkAsParent(StoreReceiptStatuses.Revised);
+        }
+
         public void MarkAsParent(Guid storeReceiptStatusId)
         {
             if (!StoreReceiptStatuses.IsValid(storeReceiptStatusId) || storeReceiptStatusId == StoreReceiptStatuses.Active)

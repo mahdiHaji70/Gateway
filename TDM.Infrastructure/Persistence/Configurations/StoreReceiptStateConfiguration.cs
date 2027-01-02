@@ -1,4 +1,4 @@
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System;
 using System.Collections.Generic;
@@ -37,6 +37,8 @@ namespace TDM.Infrastructure.Persistence.Configurations
                 new { Id = StoreReceiptStatuses.Consolidated, Name = "تجمیع شده", Code = "TDM_CONSOLIDATED",
                     CreatedAt = new DateTime(2026, 12, 6, 0, 0, 0, DateTimeKind.Utc), CreatedByUserId = Guid.Empty },
                 new { Id = StoreReceiptStatuses.Split, Name = "تفکیک شده", Code = "TDM_SPLIT",
+                    CreatedAt = new DateTime(2026, 12, 6, 0, 0, 0, DateTimeKind.Utc), CreatedByUserId = Guid.Empty },
+                new { Id = StoreReceiptStatuses.Revised, Name = "اصلاح‌شده", Code = "TDM_REVISED",
                     CreatedAt = new DateTime(2026, 12, 6, 0, 0, 0, DateTimeKind.Utc), CreatedByUserId = Guid.Empty });
         }
     }
