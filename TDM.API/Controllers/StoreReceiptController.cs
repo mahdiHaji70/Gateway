@@ -1,4 +1,7 @@
-﻿using TDM.Application.Doc.StoreReceipts.Commands.SendStoreReceiptDimensionsRevisionToIpas;
+﻿using TDM.Application.Doc.StoreReceipts.Queries.GetSplitRequests;
+using TDM.Application.Doc.StoreReceipts.Queries.GetConsolidateRequests;
+using TDM.Application.Doc.StoreReceipts.Queries.GetChangeOwnerRequests;
+using TDM.Application.Doc.StoreReceipts.Commands.SendStoreReceiptDimensionsRevisionToIpas;
 using TDM.Application.Doc.StoreReceipts.Commands.SendStoreReceiptRevisionToIpas;
 using TDM.Application.Doc.StoreReceipts.Commands.RegisterStoreReceiptDimensionsRevision;
 using TDM.Application.Doc.StoreReceipts.Commands.RegisterStoreReceiptRevision;
@@ -28,6 +31,36 @@ namespace TDM.API.Controllers
         public StoreReceiptController(IMediator mediator)
         {
             _mediator = mediator;
+        }
+
+        [HttpGet("split-requests")]
+        public async Task<IActionResult> GetSplitRequests(
+            [FromQuery] string terminalCode,
+            [FromQuery] bool isApproved = false,
+            CancellationToken cancellationToken = default)
+        {
+            var result = await _mediator.Send(new GetSplitRequestsQuery(terminalCode, isApproved), cancellationToken);
+            return Ok(ApiResponse.Success(result));
+        }
+
+        [HttpGet("consolidate-requests")]
+        public async Task<IActionResult> GetConsolidateRequests(
+            [FromQuery] string terminalCode,
+            [FromQuery] bool isApproved = false,
+            CancellationToken cancellationToken = default)
+        {
+            var result = await _mediator.Send(new GetConsolidateRequestsQuery(terminalCode, isApproved), cancellationToken);
+            return Ok(ApiResponse.Success(result));
+        }
+
+        [HttpGet("change-owner-requests")]
+        public async Task<IActionResult> GetChangeOwnerRequests(
+            [FromQuery] string terminalCode,
+            [FromQuery] bool isApproved = false,
+            CancellationToken cancellationToken = default)
+        {
+            var result = await _mediator.Send(new GetChangeOwnerRequestsQuery(terminalCode, isApproved), cancellationToken);
+            return Ok(ApiResponse.Success(result));
         }
 
         [HttpGet("storeReceipt-by-ipasDeclarationNo/{ipasDeclarationNo}")]

@@ -17,6 +17,36 @@ namespace TDM.Infrastructure.Integrations.Client
             _requestExecutor = requestExecutor;
         }
 
+        public async Task<List<SplitRequestDto>> GetSplitRequests(
+            string terminalCode, bool isApproved = false, CancellationToken cancellationToken = default)
+        {
+            var response = await _requestExecutor.GetAsync<List<SplitRequestDto>>(
+                "TDM", "GetSplitRequests", new { terminalCode, isApproved }, cancellationToken);
+
+            ExternalResponseHelper.EnsureSuccess(response, "GetSplitRequests");
+            return response.Data ?? new List<SplitRequestDto>();
+        }
+
+        public async Task<List<ConsolidateRequestDto>> GetConsolidateRequests(
+            string terminalCode, bool isApproved = false, CancellationToken cancellationToken = default)
+        {
+            var response = await _requestExecutor.GetAsync<List<ConsolidateRequestDto>>(
+                "TDM", "GetConsolidateRequests", new { terminalCode, isApproved }, cancellationToken);
+
+            ExternalResponseHelper.EnsureSuccess(response, "GetConsolidateRequests");
+            return response.Data ?? new List<ConsolidateRequestDto>();
+        }
+
+        public async Task<List<ChangeOwnerRequestDto>> GetChangeOwnerRequests(
+            string terminalCode, bool isApproved = false, CancellationToken cancellationToken = default)
+        {
+            var response = await _requestExecutor.GetAsync<List<ChangeOwnerRequestDto>>(
+                "TDM", "GetChangeOwnerRequests", new { terminalCode, isApproved }, cancellationToken);
+
+            ExternalResponseHelper.EnsureSuccess(response, "GetChangeOwnerRequests");
+            return response.Data ?? new List<ChangeOwnerRequestDto>();
+        }
+
         public async Task<Guid> SendStoreReceiptRevisionToIpas(StoreReceiptRevisionDto dto, CancellationToken cancellationToken = default)
         {
             var response = await _requestExecutor.PostAsync<Guid>("PMO", "SendStoreReceiptRevision", dto, cancellationToken);

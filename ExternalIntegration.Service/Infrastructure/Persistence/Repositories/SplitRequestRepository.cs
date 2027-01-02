@@ -11,6 +11,15 @@ namespace ExternalIntegration.Service.Infrastructure.Persistence.Repositories
         {
         }
 
+        public Task<List<SplitRequest>> GetByTerminalCodeAsync(
+            string terminalCode, bool isApproved, CancellationToken cancellationToken = default)
+        {
+            return _dbSet.AsNoTracking()
+                .Where(x => x.TerminalCode == terminalCode && x.IsApproved == isApproved)
+                .OrderByDescending(x => x.Date)
+                .ToListAsync(cancellationToken);
+        }
+
         public async Task UpdateSplitRequestApprovalAsync(Guid requestId, string terminalCode, bool isApproved)
         {
             var record = await _dbSet.FirstOrDefaultAsync(x => x.RequestId == requestId && x.TerminalCode == terminalCode);
