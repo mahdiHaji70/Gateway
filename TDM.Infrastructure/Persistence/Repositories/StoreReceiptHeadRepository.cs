@@ -18,7 +18,7 @@ namespace TDM.Infrastructure.Persistence.Repositories
 
         public Task<StoreReceiptHead?> GetForRevisionSubmissionAsync(Guid id, CancellationToken cancellationToken = default)
         {
-            return _dbSet.AsNoTracking()
+            return _dbSet.AsTracking()
                 .Include(x => x.Parents)
                 .Include(x => x.StoreReceiptGoods).ThenInclude(x => x.Commodity)
                 .Include(x => x.StoreReceiptGoods).ThenInclude(x => x.Package)

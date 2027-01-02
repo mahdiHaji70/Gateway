@@ -10,11 +10,16 @@ namespace TDM.Application.Doc.StoreReceipts.Commands.SendStoreReceiptRevisionToI
     {
         private readonly IStoreReceiptHeadRepository _repository;
         private readonly IStoreReceiptExternalService _externalService;
+        private readonly IUnitOfWork _unitOfWork;
 
-        public SendStoreReceiptRevisionToIpasCommandHandler(IStoreReceiptHeadRepository repository, IStoreReceiptExternalService externalService)
+        public SendStoreReceiptRevisionToIpasCommandHandler(
+            IStoreReceiptHeadRepository repository,
+            IStoreReceiptExternalService externalService,
+            IUnitOfWork unitOfWork)
         {
             _repository = repository;
             _externalService = externalService;
+            _unitOfWork = unitOfWork;
         }
 
         public async Task<Guid> Handle(SendStoreReceiptRevisionToIpasCommand request, CancellationToken cancellationToken)
@@ -32,8 +37,14 @@ namespace TDM.Application.Doc.StoreReceipts.Commands.SendStoreReceiptRevisionToI
                 || parent.IPASStoreReceiptNo != receipt.IPASStoreReceiptNo)
                 throw new DomainValidationException("The receipt and its previous version must identify the same IPAS receipt.");
 
+            if (receipt.IpasStoreReceiptRevisionId.HasValue)
+                return receipt.IpasStoreReceiptRevisionId.Value;
+
             var payload = SendStoreReceiptRevisionToIpasMapper.Map(receipt, parent, request.Date, request.Remark);
-            return await _externalService.SendStoreReceiptRevisionToIpas(payload, cancellationToken);
+            var revisionId = await _externalService.SendStoreReceiptRevisionToIpas(payload, cancellationToken);
+            receipt.SetIpasRevisionReceived(revisionId);
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
+            return revisionId;
         }
     }
 }

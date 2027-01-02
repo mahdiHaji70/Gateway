@@ -20,6 +20,9 @@ namespace TDM.Domain.Entities
         public StoreReceiptState StoreReceiptStatus { get; private set; } = null!;
         public IReadOnlyCollection<StoreReceiptParent> Parents => _parents.AsReadOnly();
 
+        public Guid? IpasStoreReceiptRevisionId { get; private set; }
+        public Guid? IpasStoreReceiptDimensionsRevisionId { get; private set; }
+
         public Guid IPASStoreReceiptId { get; private set; }
         public string TerminalCode { get; private set; }
         public string IPASStoreReceiptNo { get; private set; }
@@ -128,6 +131,22 @@ namespace TDM.Domain.Entities
             _parents.Clear();
             foreach (var parent in parentList)
                 _parents.Add(new StoreReceiptParent(this, parent));
+        }
+
+        public void SetIpasRevisionReceived(Guid revisionId)
+        {
+            if (revisionId == Guid.Empty)
+                throw new DomainValidationException("IPAS receipt revision id is required.");
+            IpasStoreReceiptRevisionId = revisionId;
+            SetUpdatedAudit();
+        }
+
+        public void SetIpasDimensionsRevisionReceived(Guid revisionId)
+        {
+            if (revisionId == Guid.Empty)
+                throw new DomainValidationException("IPAS receipt dimensions revision id is required.");
+            IpasStoreReceiptDimensionsRevisionId = revisionId;
+            SetUpdatedAudit();
         }
 
         public void SetRevisionOrigin(StoreReceiptHead parent)
