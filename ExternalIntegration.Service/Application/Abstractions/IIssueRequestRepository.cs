@@ -8,6 +8,8 @@ namespace ExternalIntegration.Service.Application.Abstractions
     public interface IIssueRequestRepository : IRepository<IssueRequest>
     {
 
+        Task UpdateIssueRequestApprovalAsync(Guid requestId, string terminalCode, bool isApproved);
+        Task<IssueRequest?> GetByRequestIdAsync(Guid requestId, string terminalCode);
         Task<DateTime> GetLastDateAsync(string terminalCode);
         Task<List<IssueRequest>> GetByStorageAgreementNoAsync(string storageAgreementNo);
         Task UpdateIssueRequestApprovalAsync(Guid requestId, bool isApproved);

@@ -1,4 +1,4 @@
-using ExternalIntegration.Service.Application.Shared;
+﻿using ExternalIntegration.Service.Application.Shared;
 using ExternalIntegration.Service.Infrastructure.Integrations.PMO.Requests;
 using ExternalIntegration.Service.Infrastructure.Integrations.PMO.Responses;
 using ExternalIntegration.Service.Sync.DTOs;
@@ -7,6 +7,10 @@ namespace ExternalIntegration.Service.Infrastructure.Integrations.PMO.Client
 {
     public interface IPmoClient
     {
+        Task<Response<bool>> ConfirmWarehouseReceiptRequest(WarehouseReceiptRequestConfirmationDto dto);
+        Task<Response<IEnumerable<SplitRequestDto>>> GetSplitRequests(SplitRequestQueryDto dto);
+        Task<Response<IEnumerable<ConsolidateRequestDto>>> GetConsolidateRequests(ConsolidateRequestQueryDto dto);
+        Task<Response<IEnumerable<ChangeOwnerRequestDto>>> GetChangeOwnerRequests(ChangeOwnerRequestQueryDto dto);
         Task<Response<IEnumerable<GoodwayBillResponseDto>>> GetGoodwayBill(PmoDateRangeDto dto);
         Task<Response<CreateStorageAgreementResponseDto>> CreateStorageAgreement(CreateStorageAgreementRequestDto dto);
         Task<Response<StorageAgreementResponseDto>> GetStorageAgreement(GetStorageAgreementDto dto);

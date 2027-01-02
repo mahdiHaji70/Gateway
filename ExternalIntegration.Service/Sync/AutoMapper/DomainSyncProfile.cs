@@ -1,4 +1,4 @@
-using AutoMapper;
+﻿using AutoMapper;
 using ExternalIntegration.Service.Application.Shared;
 using ExternalIntegration.Service.Domain.Entities;
 using ExternalIntegration.Service.Sync.DTOs;
@@ -11,6 +11,41 @@ namespace ExternalIntegration.Service.Sync.AutoMapper
         public DomainSyncProfile()
         {
             CreateMap(typeof(Response<>), typeof(Response<>));
+            CreateMap<SplitRequest, SplitRequestDto>()
+                .ForMember(dest => dest.Owner, opt => opt.MapFrom(src => JsonConvert.DeserializeObject<SplitRequestOwnerDto>(src.Owner!)))
+                .ForMember(dest => dest.OwnerRep, opt => opt.MapFrom(src => JsonConvert.DeserializeObject<SplitRequestOwnerRepDto>(src.OwnerRep!)))
+                .ForMember(dest => dest.Items, opt => opt.MapFrom(src => JsonConvert.DeserializeObject<List<SplitRequestItemDto>>(src.Items!)))
+                .ReverseMap()
+                .ForMember(dest => dest.Id, opt => opt.Ignore())
+                .ForMember(dest => dest.IsApproved, opt => opt.Ignore())
+                .ForMember(dest => dest.Owner, opt => opt.MapFrom(src => JsonConvert.SerializeObject(src.Owner)))
+                .ForMember(dest => dest.OwnerRep, opt => opt.MapFrom(src => JsonConvert.SerializeObject(src.OwnerRep)))
+                .ForMember(dest => dest.Items, opt => opt.MapFrom(src => JsonConvert.SerializeObject(src.Items)));
+
+            CreateMap<ConsolidateRequest, ConsolidateRequestDto>()
+                .ForMember(dest => dest.Owner, opt => opt.MapFrom(src => JsonConvert.DeserializeObject<List<ConsolidateRequestOwnerDto>>(src.Owner!)))
+                .ForMember(dest => dest.OwnerRep, opt => opt.MapFrom(src => JsonConvert.DeserializeObject<List<ConsolidateRequestOwnerRepDto>>(src.OwnerRep!)))
+                .ForMember(dest => dest.SourceWarehouseReceipts, opt => opt.MapFrom(src => JsonConvert.DeserializeObject<List<ConsolidateRequestReceiptDto>>(src.SourceWarehouseReceipts!)))
+                .ForMember(dest => dest.DestinationWarehouseReceipts, opt => opt.MapFrom(src => JsonConvert.DeserializeObject<List<ConsolidateRequestReceiptDto>>(src.DestinationWarehouseReceipts!)))
+                .ReverseMap()
+                .ForMember(dest => dest.Id, opt => opt.Ignore())
+                .ForMember(dest => dest.IsApproved, opt => opt.Ignore())
+                .ForMember(dest => dest.Owner, opt => opt.MapFrom(src => JsonConvert.SerializeObject(src.Owner)))
+                .ForMember(dest => dest.OwnerRep, opt => opt.MapFrom(src => JsonConvert.SerializeObject(src.OwnerRep)))
+                .ForMember(dest => dest.SourceWarehouseReceipts, opt => opt.MapFrom(src => JsonConvert.SerializeObject(src.SourceWarehouseReceipts)))
+                .ForMember(dest => dest.DestinationWarehouseReceipts, opt => opt.MapFrom(src => JsonConvert.SerializeObject(src.DestinationWarehouseReceipts)));
+
+            CreateMap<ChangeOwnerRequest, ChangeOwnerRequestDto>()
+                .ForMember(dest => dest.NewOwner, opt => opt.MapFrom(src => JsonConvert.DeserializeObject<List<ChangeOwnerRequestOwnerDto>>(src.NewOwner!)))
+                .ForMember(dest => dest.NewOwnerRep, opt => opt.MapFrom(src => JsonConvert.DeserializeObject<List<ChangeOwnerRequestOwnerRepDto>>(src.NewOwnerRep!)))
+                .ForMember(dest => dest.WarehouseReceipts, opt => opt.MapFrom(src => JsonConvert.DeserializeObject<List<ChangeOwnerRequestReceiptDto>>(src.WarehouseReceipts!)))
+                .ReverseMap()
+                .ForMember(dest => dest.Id, opt => opt.Ignore())
+                .ForMember(dest => dest.IsApproved, opt => opt.Ignore())
+                .ForMember(dest => dest.NewOwner, opt => opt.MapFrom(src => JsonConvert.SerializeObject(src.NewOwner)))
+                .ForMember(dest => dest.NewOwnerRep, opt => opt.MapFrom(src => JsonConvert.SerializeObject(src.NewOwnerRep)))
+                .ForMember(dest => dest.WarehouseReceipts, opt => opt.MapFrom(src => JsonConvert.SerializeObject(src.WarehouseReceipts)));
+
             CreateMap<GoodwayBill, GoodwayBillDto>()
                .ForMember(dest => dest.BulkList, opt => opt.MapFrom(src => JsonConvert.DeserializeObject<List<BulkDto>>(src.BulkList)))
                .ForMember(dest => dest.CargoList, opt => opt.MapFrom(src => JsonConvert.DeserializeObject<List<GeneralCargoDto>>(src.CargoList)))

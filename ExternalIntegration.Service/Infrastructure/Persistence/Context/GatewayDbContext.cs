@@ -1,4 +1,4 @@
-using ExternalIntegration.Service.Domain.Entities;
+﻿using ExternalIntegration.Service.Domain.Entities;
 using ExternalIntegration.Service.Infrastructure.Logging.Entities;
 using Microsoft.EntityFrameworkCore;
 
@@ -14,6 +14,9 @@ namespace ExternalIntegration.Service.Infrastructure.Persistence.Context
         public DbSet<Terminal> Terminals => Set<Terminal>();
         public DbSet<GoodwayBill> GoodwayBills => Set<GoodwayBill>();
         public DbSet<DischargePermit> DischargePermits => Set<DischargePermit>();
+        public DbSet<ChangeOwnerRequest> ChangeOwnerRequests => Set<ChangeOwnerRequest>();
+        public DbSet<ConsolidateRequest> ConsolidateRequests => Set<ConsolidateRequest>();
+        public DbSet<SplitRequest> SplitRequests => Set<SplitRequest>();
         public DbSet<IssueRequest> IssueRequests => Set<IssueRequest>();
         public DbSet<Voyage> Voyages => Set<Voyage>();
         public DbSet<StoreReceipt> StoreReceipts => Set<StoreReceipt>();

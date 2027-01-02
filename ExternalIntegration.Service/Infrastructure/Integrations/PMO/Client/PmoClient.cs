@@ -1,4 +1,4 @@
-using ExternalIntegration.Service.Application.Shared;
+﻿using ExternalIntegration.Service.Application.Shared;
 using ExternalIntegration.Service.Domain.Entities;
 using ExternalIntegration.Service.Infrastructure.Integrations.PMO.Config;
 using ExternalIntegration.Service.Infrastructure.Integrations.PMO.Requests;
@@ -27,6 +27,67 @@ namespace ExternalIntegration.Service.Infrastructure.Integrations.PMO.Client
             _userName = configuration["ServiceProviderConfig:PMO:Username"]!;
             _password = configuration["ServiceProviderConfig:PMO:Password"]!;
         }
+        public async Task<Response<bool>> ConfirmWarehouseReceiptRequest(WarehouseReceiptRequestConfirmationDto dto)
+        {
+            var request = new PmoRequestBuilder()
+                .WithCredential(_userName, _password)
+                .WithService(_serviceNames.Confirmation)
+                .WithParameters(new List<Parameter>
+                {
+                    new Parameter { ParameterName = nameof(dto.TerminalCode), ParameterValue = dto.TerminalCode },
+                    new Parameter { ParameterName = nameof(dto.RequestId), ParameterValue = dto.RequestId },
+                    new Parameter { ParameterName = nameof(dto.IsApproved), ParameterValue = dto.IsApproved },
+                    new Parameter { ParameterName = nameof(dto.Description), ParameterValue = dto.Description }
+                }).Build();
+
+            return await _requestExecutor.PostAsync<bool>(request, dto.TerminalCode);
+        }
+
+        public async Task<Response<IEnumerable<SplitRequestDto>>> GetSplitRequests(SplitRequestQueryDto dto)
+        {
+            var request = new PmoRequestBuilder()
+                .WithCredential(_userName, _password)
+                .WithService(_serviceNames.Splitrequests)
+                .WithParameters(new List<Parameter>
+                {
+                    new Parameter { ParameterName = nameof(dto.TerminalCode), ParameterValue = dto.TerminalCode },
+                    new Parameter { ParameterName = nameof(dto.FromDate), ParameterValue = dto.FromDate },
+                    new Parameter { ParameterName = nameof(dto.ToDate), ParameterValue = dto.ToDate }
+                }).Build();
+
+            return await _requestExecutor.PostAsync<IEnumerable<SplitRequestDto>>(request, dto.TerminalCode);
+        }
+
+        public async Task<Response<IEnumerable<ConsolidateRequestDto>>> GetConsolidateRequests(ConsolidateRequestQueryDto dto)
+        {
+            var request = new PmoRequestBuilder()
+                .WithCredential(_userName, _password)
+                .WithService(_serviceNames.Consolidaterequests)
+                .WithParameters(new List<Parameter>
+                {
+                    new Parameter { ParameterName = nameof(dto.TerminalCode), ParameterValue = dto.TerminalCode },
+                    new Parameter { ParameterName = nameof(dto.FromDate), ParameterValue = dto.FromDate },
+                    new Parameter { ParameterName = nameof(dto.ToDate), ParameterValue = dto.ToDate }
+                }).Build();
+
+            return await _requestExecutor.PostAsync<IEnumerable<ConsolidateRequestDto>>(request, dto.TerminalCode);
+        }
+
+        public async Task<Response<IEnumerable<ChangeOwnerRequestDto>>> GetChangeOwnerRequests(ChangeOwnerRequestQueryDto dto)
+        {
+            var request = new PmoRequestBuilder()
+                .WithCredential(_userName, _password)
+                .WithService(_serviceNames.Changeownerrequests)
+                .WithParameters(new List<Parameter>
+                {
+                    new Parameter { ParameterName = nameof(dto.TerminalCode), ParameterValue = dto.TerminalCode },
+                    new Parameter { ParameterName = nameof(dto.FromDate), ParameterValue = dto.FromDate },
+                    new Parameter { ParameterName = nameof(dto.ToDate), ParameterValue = dto.ToDate }
+                }).Build();
+
+            return await _requestExecutor.PostAsync<IEnumerable<ChangeOwnerRequestDto>>(request, dto.TerminalCode);
+        }
+
         public async Task<Response<IEnumerable<GoodwayBillResponseDto>>> GetGoodwayBill(PmoDateRangeDto dto)
         {
             var request = new PmoRequestBuilder()
