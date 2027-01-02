@@ -16,6 +16,36 @@ namespace TDM.Infrastructure.Persistence.Repositories
 
         }
 
+        public Task<List<StoreReceiptHead>> GetForChangeOwnerAsync(
+            string terminalCode, IEnumerable<string> receiptNos, CancellationToken cancellationToken = default)
+        {
+            var numbers = receiptNos.ToList();
+            return _dbSet
+                .Include(x => x.StoreReceiptGoods)
+                .Include(x => x.StoreReceiptContainers).ThenInclude(x => x.StoreReceiptContainerGoods)
+                .Include(x => x.StoreReceiptOperations).ThenInclude(x => x.StoreExitDocument)
+                .Where(x => x.TerminalCode == terminalCode && numbers.Contains(x.IPASStoreReceiptNo)
+                    && x.StoreReceiptStatusId == TDM.Domain.Enums.StoreReceiptStatuses.Active)
+                .OrderBy(x => x.IPASStoreReceiptNo)
+                .AsSplitQuery()
+                .ToListAsync(cancellationToken);
+        }
+
+        public Task<List<StoreReceiptHead>> GetForConsolidationAsync(
+            string terminalCode, IEnumerable<string> receiptNos, CancellationToken cancellationToken = default)
+        {
+            var numbers = receiptNos.ToList();
+            return _dbSet
+                .Include(x => x.StoreReceiptGoods)
+                .Include(x => x.StoreReceiptContainers).ThenInclude(x => x.StoreReceiptContainerGoods)
+                .Include(x => x.StoreReceiptOperations).ThenInclude(x => x.StoreExitDocument)
+                .Where(x => x.TerminalCode == terminalCode && numbers.Contains(x.IPASStoreReceiptNo)
+                    && x.StoreReceiptStatusId == TDM.Domain.Enums.StoreReceiptStatuses.Active)
+                .OrderBy(x => x.IPASStoreReceiptNo)
+                .AsSplitQuery()
+                .ToListAsync(cancellationToken);
+        }
+
         public Task<StoreReceiptHead?> GetForSplitAsync(
             string terminalCode, string receiptNo, CancellationToken cancellationToken = default)
         {

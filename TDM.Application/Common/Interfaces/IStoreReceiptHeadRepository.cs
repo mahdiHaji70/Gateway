@@ -9,6 +9,10 @@ namespace TDM.Application.Common.Interfaces
 {
     public interface IStoreReceiptHeadRepository:IRepository<StoreReceiptHead>
     {
+        Task<List<StoreReceiptHead>> GetForChangeOwnerAsync(
+            string terminalCode, IEnumerable<string> receiptNos, CancellationToken cancellationToken = default);
+        Task<List<StoreReceiptHead>> GetForConsolidationAsync(
+            string terminalCode, IEnumerable<string> receiptNos, CancellationToken cancellationToken = default);
         Task<StoreReceiptHead?> GetForSplitAsync(
             string terminalCode, string receiptNo, CancellationToken cancellationToken = default);
         Task<bool> ExistsByRequestIdAsync(Guid requestId, string terminalCode, CancellationToken cancellationToken = default);
