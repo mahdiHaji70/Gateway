@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Text;
 using TDM.Application.Common.Models;
@@ -9,6 +9,7 @@ namespace TDM.Application.Common.Interfaces
 {
     public interface IStoreReceiptHeadRepository:IRepository<StoreReceiptHead>
     {
+        Task<StoreReceiptHead?> GetForRevisionAsync(Guid id, CancellationToken cancellationToken = default);
         Task<List<StoreReceiptHead>> GetParentsAsync(
             string terminalCode, IEnumerable<string> receiptNos,
             CancellationToken cancellationToken = default);

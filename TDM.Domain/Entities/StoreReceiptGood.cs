@@ -54,6 +54,7 @@ namespace TDM.Domain.Entities
            decimal ignitionTemperature,
            string ignitionTemperatureUnit)
         {
+            Id = Guid.NewGuid();
             SetProperty(
                 storeReceiptHeadId,
                 commodityId,
