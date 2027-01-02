@@ -1,4 +1,6 @@
-﻿using TDM.Application.Doc.StoreReceipts.Commands.RegisterStoreReceiptDimensionsRevision;
+﻿using TDM.Application.Doc.StoreReceipts.Commands.SendStoreReceiptDimensionsRevisionToIpas;
+using TDM.Application.Doc.StoreReceipts.Commands.SendStoreReceiptRevisionToIpas;
+using TDM.Application.Doc.StoreReceipts.Commands.RegisterStoreReceiptDimensionsRevision;
 using TDM.Application.Doc.StoreReceipts.Commands.RegisterStoreReceiptRevision;
 using TDM.Application.Doc.StoreReceipts.Commands.SendVesselLoadingToIpas;
 using TDM.Application.Doc.StoreExitDocuments.Commands.SendSeaExitDeliveryToIpas;
@@ -67,6 +69,20 @@ namespace TDM.API.Controllers
         public async Task<IActionResult> RegisterStoreReceiptDimensionsRevision(
             RegisterStoreReceiptDimensionsRevisionCommand command,
             CancellationToken cancellationToken)
+        {
+            var result = await _mediator.Send(command, cancellationToken);
+            return Ok(ApiResponse.Success(result));
+        }
+
+        [HttpPost("send-store-receipt-revision-to-ipas")]
+        public async Task<IActionResult> SendStoreReceiptRevisionToIpas(SendStoreReceiptRevisionToIpasCommand command, CancellationToken cancellationToken)
+        {
+            var result = await _mediator.Send(command, cancellationToken);
+            return Ok(ApiResponse.Success(result));
+        }
+
+        [HttpPost("send-store-receipt-dimensions-revision-to-ipas")]
+        public async Task<IActionResult> SendStoreReceiptDimensionsRevisionToIpas(SendStoreReceiptDimensionsRevisionToIpasCommand command, CancellationToken cancellationToken)
         {
             var result = await _mediator.Send(command, cancellationToken);
             return Ok(ApiResponse.Success(result));

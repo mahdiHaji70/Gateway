@@ -1,6 +1,6 @@
+﻿using TDM.Application.Doc.StoreReceipts.DTOs;
 using TDM.Application.Common.Interfaces;
 using TDM.Application.Doc.StoreReceipts.Commands.SendIpasStoreAllocation;
-using TDM.Application.Doc.StoreReceipts.DTOs;
 using TDM.Application.Doc.StoreReceipts.Queries.GetStoreReceiptByStorageAgreementNo;
 using TDM.Infrastructure.Integrations.Helpers;
 using TDM.Infrastructure.Integrations.Mapper;
@@ -15,6 +15,24 @@ namespace TDM.Infrastructure.Integrations.Client
         public StoreReceiptExternalService(IRequestExecutor requestExecutor)
         {
             _requestExecutor = requestExecutor;
+        }
+
+        public async Task<Guid> SendStoreReceiptRevisionToIpas(StoreReceiptRevisionDto dto, CancellationToken cancellationToken = default)
+        {
+            var response = await _requestExecutor.PostAsync<Guid>("PMO", "SendStoreReceiptRevision", dto, cancellationToken);
+            ExternalResponseHelper.EnsureSuccess(response, "SendStoreReceiptRevision");
+            if (response.Data == Guid.Empty)
+                throw new InvalidOperationException("The revision service did not return a request id.");
+            return response.Data;
+        }
+
+        public async Task<Guid> SendStoreReceiptDimensionsRevisionToIpas(StoreReceiptDimensionsRevisionDto dto, CancellationToken cancellationToken = default)
+        {
+            var response = await _requestExecutor.PostAsync<Guid>("PMO", "SendStoreReceiptDimensionsRevision", dto, cancellationToken);
+            ExternalResponseHelper.EnsureSuccess(response, "SendStoreReceiptDimensionsRevision");
+            if (response.Data == Guid.Empty)
+                throw new InvalidOperationException("The revision service did not return a request id.");
+            return response.Data;
         }
 
         public async Task<List<StoreReceiptHeadDto>> GetStoreReceipts(

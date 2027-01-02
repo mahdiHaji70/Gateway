@@ -16,6 +16,20 @@ namespace TDM.Infrastructure.Persistence.Repositories
 
         }
 
+        public Task<StoreReceiptHead?> GetForRevisionSubmissionAsync(Guid id, CancellationToken cancellationToken = default)
+        {
+            return _dbSet.AsTracking()
+                .Include(x => x.Parents)
+                .Include(x => x.StoreReceiptGoods).ThenInclude(x => x.Commodity)
+                .Include(x => x.StoreReceiptGoods).ThenInclude(x => x.Package)
+                .Include(x => x.StoreReceiptContainers).ThenInclude(x => x.Container)
+                .Include(x => x.StoreReceiptContainers).ThenInclude(x => x.StoreReceiptContainerGoods).ThenInclude(x => x.Commodity)
+                .Include(x => x.StoreReceiptContainers).ThenInclude(x => x.StoreReceiptContainerGoods).ThenInclude(x => x.Package)
+                .Include(x => x.StoreReceiptOperations).ThenInclude(x => x.Service)
+                .AsSplitQuery()
+                .FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
+        }
+
         public Task<StoreReceiptHead?> GetForRevisionAsync(Guid id, CancellationToken cancellationToken = default)
         {
             return _dbSet

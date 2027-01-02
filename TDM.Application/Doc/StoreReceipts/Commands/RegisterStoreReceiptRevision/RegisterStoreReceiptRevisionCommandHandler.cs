@@ -168,11 +168,12 @@ namespace TDM.Application.Doc.StoreReceipts.Commands.RegisterStoreReceiptRevisio
                 foreach (var good in container.StoreReceiptContainerGoods)
                 {
                     var packageId = packageIdsByGoodId.TryGetValue(good.Id, out var revisedPackageId) ? revisedPackageId : good.PackageId;
-                    newContainer.AddGood(
+                    var newGood = newContainer.AddGood(
                         good.CommodityId, packageId, good.BrandName, good.NoBrandName,
                         good.PackNB, good.GrossWeight, good.NetWeight, good.Volume,
                         good.IsHeavy, good.IsNonPalletized, good.IsDamaged, good.IsVoluminous,
                         good.IsDangerous, good.DangerousNotNoticed);
+                    newGood.SetRevisionSource(good.Id);
                 }
             }
 
@@ -216,6 +217,7 @@ namespace TDM.Application.Doc.StoreReceipts.Commands.RegisterStoreReceiptRevisio
                     goodId, source.Width, source.Height, source.Length);
                 if (source.StoreExitDocument != null)
                     newOperation.AttachToStoreExitDocument(source.StoreExitDocument);
+                newOperation.SetRevisionSource(source.Id, revision?.StoreReceiptContainerGoodId);
                 operations.Add(source.Id, newOperation);
             }
 

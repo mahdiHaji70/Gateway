@@ -8,6 +8,8 @@ namespace TDM.Domain.Entities
 {
     public class StoreReceiptContainerGood:BaseEntity
     {
+        public Guid? SourceGoodId { get; private set; }
+
         public Guid StoreReceiptContainerId { get; private set; } 
         public StoreReceiptContainer StoreReceiptContainer { get; private set; }
         public Guid CommodityId { get; private set; }
@@ -63,6 +65,13 @@ namespace TDM.Domain.Entities
                 isVoluminous,
                 isDangerous,
                 dangerousNotNoticed);
+        }
+
+        public void SetRevisionSource(Guid sourceGoodId)
+        {
+            if (sourceGoodId == Guid.Empty || sourceGoodId == Id)
+                throw new DomainValidationException("Invalid revision source good.");
+            SourceGoodId = sourceGoodId;
         }
 
         public void Update(

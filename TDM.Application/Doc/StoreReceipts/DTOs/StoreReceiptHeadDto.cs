@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Text;
 using TDM.Domain.Enums;
@@ -14,6 +14,8 @@ namespace TDM.Application.Doc.StoreReceipts.DTOs
         public string? StoreReceiptStatusCode { get; set; }
         public string? StoreReceiptStatusName { get; set; }
         public List<Guid> ParentIds { get; set; } = [];
+        public Guid? IpasStoreReceiptRevisionId { get; set; }
+        public Guid? IpasStoreReceiptDimensionsRevisionId { get; set; }
         public Guid IPASStoreReceiptId { get; set; }
         public string TerminalCode { get; set; }
         public string IPASStoreReceiptNo { get; set; }

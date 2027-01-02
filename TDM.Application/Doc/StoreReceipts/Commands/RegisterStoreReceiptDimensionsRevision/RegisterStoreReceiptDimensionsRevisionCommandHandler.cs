@@ -153,11 +153,12 @@ namespace TDM.Application.Doc.StoreReceipts.Commands.RegisterStoreReceiptDimensi
                 containerIds.Add(container.Id, newContainer.Id);
                 foreach (var good in container.StoreReceiptContainerGoods)
                 {
-                    newContainer.AddGood(
+                    var newGood = newContainer.AddGood(
                         good.CommodityId, good.PackageId, good.BrandName, good.NoBrandName,
                         good.PackNB, good.GrossWeight, good.NetWeight, good.Volume,
                         good.IsHeavy, good.IsNonPalletized, good.IsDamaged, good.IsVoluminous,
                         good.IsDangerous, good.DangerousNotNoticed);
+                    newGood.SetRevisionSource(good.Id);
                 }
             }
 
@@ -194,6 +195,7 @@ namespace TDM.Application.Doc.StoreReceipts.Commands.RegisterStoreReceiptDimensi
                     goodId, width, height, length);
                 if (source.StoreExitDocument != null)
                     newOperation.AttachToStoreExitDocument(source.StoreExitDocument);
+                newOperation.SetRevisionSource(source.Id);
                 operations.Add(source.Id, newOperation);
             }
 
