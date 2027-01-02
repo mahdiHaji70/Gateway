@@ -16,13 +16,13 @@ namespace TDM.Application.Doc.StoreReceipts.Commands.ImportSplitStoreReceipts
 
         public ImportSplitStoreReceiptsCommandHandler(
             IStoreReceiptExternalService externalService,
-            IStoreReceiptHeadRepository repository,
-            IRepository<StoreReceiptState> stateRepository,
+            IStoreReceiptHeadRepository storeReceiptRepository,
+            IRepository<StoreReceiptState> storeReceiptStateRepository,
             IUnitOfWork unitOfWork)
         {
             _externalService = externalService;
-            _storeReceiptRepository = repository;
-            _storeReceiptStateRepository = stateRepository;
+            _storeReceiptRepository = storeReceiptRepository;
+            _storeReceiptStateRepository = storeReceiptStateRepository;
             _unitOfWork = unitOfWork;
         }
 
@@ -33,13 +33,10 @@ namespace TDM.Application.Doc.StoreReceipts.Commands.ImportSplitStoreReceipts
             var splitRequest = approvedRequests.SingleOrDefault(x => x.RequestId == request.RequestId)
                 ?? throw new DomainValidationException("The split request has not been approved for this terminal.");
 
-            if (string.IsNullOrWhiteSpace(splitRequest.WarehouseReceiptNo))
-                throw new DomainValidationException("The split request does not identify the parent receipt.");
-
             if (await _storeReceiptRepository.ExistsByRequestIdAsync(request.RequestId, request.TerminalCode, cancellationToken))
                 throw new DomainValidationException("This split request has already been imported.");
 
-            var parent = await _storeReceiptRepository.GetForSplitAsync(request.TerminalCode, splitRequest.WarehouseReceiptNo, cancellationToken)
+            var parent = await _storeReceiptRepository.GetForSplitAsync(request.TerminalCode, splitRequest.WarehouseReceiptNo ?? string.Empty, cancellationToken)
                 ?? throw new DomainValidationException("The active parent receipt was not found in TDM.");
 
             // دریافت و بررسی قبض‌های حاصل از تفکیک
@@ -47,11 +44,11 @@ namespace TDM.Application.Doc.StoreReceipts.Commands.ImportSplitStoreReceipts
             if (splitRequest.Items.Count < 2 || receivedReceipts.Count != splitRequest.Items.Count)
                 throw new DomainValidationException("All child receipts of the approved split request must be available before import.");
 
-            var receiptIds = receivedReceipts.Select(x => x.IPASStoreReceiptId).Distinct().ToList();
-            var receiptNumbers = receivedReceipts.Select(x => x.IPASStoreReceiptNo)
-                .Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+            var uniqueIdCount = receivedReceipts.Select(x => x.IPASStoreReceiptId).Distinct().Count();
+            var uniqueNumberCount = receivedReceipts.Select(x => x.IPASStoreReceiptNo)
+                .Distinct(StringComparer.OrdinalIgnoreCase).Count();
 
-            if (receiptIds.Count != receivedReceipts.Count || receiptNumbers.Count != receivedReceipts.Count)
+            if (uniqueIdCount != receivedReceipts.Count || uniqueNumberCount != receivedReceipts.Count)
                 throw new DomainValidationException("Duplicate child receipts were received.");
 
             foreach (var receipt in receivedReceipts)
@@ -60,11 +57,9 @@ namespace TDM.Application.Doc.StoreReceipts.Commands.ImportSplitStoreReceipts
                     throw new DomainValidationException("A child receipt belongs to another request or terminal.");
                 if (receipt.StoreReceiptStatusId != StoreReceiptStatuses.Split)
                     throw new DomainValidationException("A received receipt is not a split receipt.");
-                if (receipt.IPASStoreReceiptId == Guid.Empty || string.IsNullOrWhiteSpace(receipt.IPASStoreReceiptNo))
+                if (receipt.IPASStoreReceiptId == Guid.Empty)
                     throw new DomainValidationException("The child receipt identity is invalid.");
 
-                if (receipt.IPASStoreReceiptId == parent.IPASStoreReceiptId || receipt.IPASStoreReceiptNo == parent.IPASStoreReceiptNo)
-                    throw new DomainValidationException("The child receipt must be different from the parent receipt.");
                 if (receipt.CargoTypeId != parent.CargoTypeId)
                     throw new DomainValidationException("The child receipt must have the same cargo type as its parent.");
                 var hasGoods = receipt.StoreReceiptGoods != null && receipt.StoreReceiptGoods.Count > 0;
@@ -285,12 +280,12 @@ namespace TDM.Application.Doc.StoreReceipts.Commands.ImportSplitStoreReceipts
         private static void AllocateOperations(SplitCargo cargo, List<OperationBalance> operations)
         {
             var isBulk = cargo.Receipt.CargoTypeId == CargoTypes.Bulk;
-            if ((isBulk && cargo.Weight <= 0) || cargo.UnitWeight < 0)
+            if (isBulk && cargo.Weight == 0)
                 throw new DomainValidationException("The split cargo quantity or weight is invalid.");
 
-            // Entries are already ordered by date; only matching unit weights are allocated.
+            // تخصیص ورودهای انبار به ترتیب تاریخ و با وزن واحد یکسان
             AllocateWarehouseEntries(cargo, operations);
-            // Reserve the remaining warehouse entries before allocating discharge-only cargo.
+            // تخصیص مانده تخلیه پس از کنار گذاشتن سهم ورودهای باقیمانده
             AllocateRemainingDischarges(cargo, operations);
 
             if (!IsComplete(cargo))

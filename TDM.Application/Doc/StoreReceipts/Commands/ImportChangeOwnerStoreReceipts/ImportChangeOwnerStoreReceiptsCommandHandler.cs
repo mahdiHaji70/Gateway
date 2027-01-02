@@ -64,8 +64,11 @@ namespace TDM.Application.Doc.StoreReceipts.Commands.ImportChangeOwnerStoreRecei
                     || source.StoreReceiptStatusId != StoreReceiptStatuses.Renamed)
                     throw new DomainValidationException("The received receipt does not belong to this change-owner request.");
 
-                if (await _storeReceiptRepository.ExistsByIpasStoreReceiptNoAsync(source.IPASStoreReceiptNo, cancellationToken)
-                    || receipts.Any(x => x.IPASStoreReceiptNo == source.IPASStoreReceiptNo || x.IPASStoreReceiptId == source.IPASStoreReceiptId))
+                var alreadyImported = await _storeReceiptRepository.ExistsByIpasStoreReceiptNoAsync(
+                    source.IPASStoreReceiptNo, cancellationToken);
+                var repeatedInResponse = receipts.Any(x => x.IPASStoreReceiptNo == source.IPASStoreReceiptNo
+                    || x.IPASStoreReceiptId == source.IPASStoreReceiptId);
+                if (alreadyImported || repeatedInResponse)
                     throw new DomainValidationException("The renamed receipt has already been imported or was received more than once.");
 
                 var parentNo = source.SourceWarehouseReceiptNos?.Trim();
@@ -84,9 +87,9 @@ namespace TDM.Application.Doc.StoreReceipts.Commands.ImportChangeOwnerStoreRecei
                     parent.CreatorName, parent.TrafficId, parent.StoreReceiptStateId, request.RequestId,
                     parent.VoyageNoticeNo, parent.ArrivalTypeId, parent.DeclarationId, parent.ManifestItemId, parent.ThroughTransportId);
 
-                var goodIds = CopyGoods(parent, receipt);
-                var containerIds = CopyContainers(parent, receipt);
-                CopyOperations(parent, receipt, goodIds, containerIds);
+                var goodIdMap = CopyGoods(parent, receipt);
+                var containerIdMap = CopyContainers(parent, receipt);
+                CopyOperations(parent, receipt, goodIdMap, containerIdMap);
                 receipt.SetOrigin(StoreReceiptStatuses.Renamed, parent.IPASStoreReceiptNo, [parent]);
                 receipts.Add(receipt);
             }
@@ -102,7 +105,7 @@ namespace TDM.Application.Doc.StoreReceipts.Commands.ImportChangeOwnerStoreRecei
         private static Dictionary<Guid, Guid> CopyGoods(
             StoreReceiptHead parent, StoreReceiptHead receipt)
         {
-            var goodIds = new Dictionary<Guid, Guid>();
+            var goodIdMap = new Dictionary<Guid, Guid>();
             foreach (var good in parent.StoreReceiptGoods)
             {
                 var newGood = receipt.AddGood(
@@ -111,23 +114,23 @@ namespace TDM.Application.Doc.StoreReceipts.Commands.ImportChangeOwnerStoreRecei
                     good.IsHeavy, good.IsNonPalletized, good.IsDamaged, good.IsVoluminous,
                     good.IsDangerous, good.DangerousNotNoticed, good.DangerousCode,
                     good.Classification, good.IgnitionTemperature, good.IgnitionTemperatureUnit);
-                goodIds.Add(good.Id, newGood.Id);
+                goodIdMap.Add(good.Id, newGood.Id);
             }
 
-            return goodIds;
+            return goodIdMap;
         }
 
         private static Dictionary<Guid, Guid> CopyContainers(
             StoreReceiptHead parent, StoreReceiptHead receipt)
         {
-            var containerIds = new Dictionary<Guid, Guid>();
+            var containerIdMap = new Dictionary<Guid, Guid>();
             foreach (var container in parent.StoreReceiptContainers)
             {
                 var newContainer = receipt.AddContainer(
                     container.ContainerId, container.SealNumber, container.Remark,
                     container.DangerousCode, container.Classification,
                     container.IgnitionTemperature, container.IgnitionTemperatureUnit);
-                containerIds.Add(container.Id, newContainer.Id);
+                containerIdMap.Add(container.Id, newContainer.Id);
                 foreach (var good in container.StoreReceiptContainerGoods)
                 {
                     var newGood = newContainer.AddGood(
@@ -139,20 +142,20 @@ namespace TDM.Application.Doc.StoreReceipts.Commands.ImportChangeOwnerStoreRecei
                 }
             }
 
-            return containerIds;
+            return containerIdMap;
         }
 
         private static void CopyOperations(
             StoreReceiptHead parent,
             StoreReceiptHead receipt,
-            Dictionary<Guid, Guid> goodIds,
-            Dictionary<Guid, Guid> containerIds)
+            Dictionary<Guid, Guid> goodIdMap,
+            Dictionary<Guid, Guid> containerIdMap)
         {
             var operations = new Dictionary<Guid, StoreReceiptOperation>();
             foreach (var source in parent.StoreReceiptOperations)
             {
-                Guid? goodId = source.StoreReceiptGoodId.HasValue ? goodIds[source.StoreReceiptGoodId.Value] : null;
-                Guid? containerId = source.StoreReceiptContainerId.HasValue ? containerIds[source.StoreReceiptContainerId.Value] : null;
+                Guid? goodId = source.StoreReceiptGoodId.HasValue ? goodIdMap[source.StoreReceiptGoodId.Value] : null;
+                Guid? containerId = source.StoreReceiptContainerId.HasValue ? containerIdMap[source.StoreReceiptContainerId.Value] : null;
                 var newOperation = receipt.AddOperation(
                     null, containerId, source.OperationTypeId, source.ServiceId,
                     source.StoreId, source.Date, source.PackNb, source.Weight,
